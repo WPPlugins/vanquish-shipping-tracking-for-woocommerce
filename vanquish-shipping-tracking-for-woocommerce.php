@@ -4,7 +4,7 @@
  * Plugin Name:          Vanquish Shipping Tracking for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/
  * Description:          Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more.
- * Version:              1.0.2
+ * Version:              1.0.3
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -27,7 +27,7 @@ if ( !defined( 'ABSPATH' ) ) {
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-define( 'VANSTR_VERSION', '1.0.2' );
+define( 'VANSTR_VERSION', '1.0.3' );
 define( 'VANSTR_FILE', __FILE__ );
 define( 'VANSTR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VANSTR_URL', plugin_dir_url( __FILE__ ) );
@@ -138,35 +138,23 @@ function vanstr_notice_missing_woocommerce() {
 }
 
 /**
- * Remove the plugin data on uninstall (Freemius after_uninstall hook).
+ * Clean up on uninstall (Freemius after_uninstall hook).
  *
- * Options, scheduled events and leftover transients are removed. The per-order
- * tracking meta (_vanstr_*) is deliberately KEPT: it is part of the store's order
- * history, and deleting it would silently destroy data the merchant may need
- * (and could not recover) — the same choice WooCommerce itself makes.
+ * NOTHING the merchant created is deleted. Neither the per-order tracking meta
+ * (_vanstr_*), which is part of the store's order history, nor the settings:
+ * custom carriers, message templates and estimator rules can represent hours of
+ * work, and a merchant who removes the plugin to reinstall or troubleshoot it
+ * would silently lose all of it. Reinstalling restores a configured plugin, and
+ * a handful of rows in wp_options is a small price for that.
+ *
+ * Only two things go, and neither is user data: the scheduled event, which would
+ * otherwise keep firing for a plugin that is no longer installed, and the
+ * transients, which are just caches that would expire on their own anyway.
  */
 function vanstr_uninstall_cleanup() {
     global $wpdb;
-    $options = array(
-        // Free.
-        'vanstr_settings',
-        'vanstr_messages',
-        'vanstr_custom_companies',
-        'vanstr_enabled_carriers',
-        'vanstr_migrated_from_legacy',
-        // Premium.
-        'vanstr_premium_settings',
-        'vanstr_estimation_rules',
-        'vanstr_estimator_display',
-        'vanstr_delivery_date',
-        'vanstr_delivery_times',
-        'vanstr_bulk_import',
-        'vanstr_item_tracking_enabled',
-    );
-    foreach ( $options as $option ) {
-        delete_option( $option );
-    }
-    // Scheduled bulk import.
+    // Scheduled bulk import: an orphan cron entry for a removed plugin is a bug,
+    // not data.
     wp_clear_scheduled_hook( 'vanstr_bulk_import_run' );
     // Leftover transients (provider cache, import batches, rate limiting). They
     // all use the vanstr_ prefix and would otherwise expire on their own; this

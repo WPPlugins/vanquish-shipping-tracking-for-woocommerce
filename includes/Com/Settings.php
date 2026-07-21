@@ -70,6 +70,64 @@ class Settings {
 	}
 
 	/**
+	 * Every option holding merchant configuration, as one list.
+	 *
+	 * This is the single place that knows what "the plugin's settings" are, so a
+	 * new option only has to be declared once. Premium appends its own through the
+	 * filter rather than being hardcoded here, because `includes/Premium/` does not
+	 * exist in the free build and this class does.
+	 *
+	 * Internal bookkeeping is deliberately NOT listed (e.g. the legacy-migration
+	 * flag): it is not something the merchant configured, and clearing it would
+	 * just make the migration run again against options that are already gone.
+	 *
+	 * @return string[]
+	 */
+	public static function managed_options() {
+		$options = array(
+			self::OPTION_KEY,
+			'vanstr_messages',
+			'vanstr_custom_companies',
+			'vanstr_enabled_carriers',
+		);
+
+		/**
+		 * Options treated as merchant configuration.
+		 *
+		 * Used by the "reset settings" action; anything added here is wiped by it,
+		 * so only list configuration, never order data.
+		 *
+		 * @param string[] $options Option names.
+		 */
+		return (array) apply_filters( 'vanstr_managed_options', $options );
+	}
+
+	/**
+	 * Delete every managed option, returning the plugin to its defaults.
+	 *
+	 * Only configuration is removed. Per-order tracking meta is never touched: it
+	 * is store history, not settings.
+	 *
+	 * @return int How many options were actually deleted.
+	 */
+	public static function reset() {
+		$deleted = 0;
+
+		foreach ( self::managed_options() as $option ) {
+			if ( delete_option( $option ) ) {
+				++$deleted;
+			}
+		}
+
+		// Drop the per-request cache, or anything reading the settings later in
+		// this same request would still get the values we just deleted — and the
+		// settings page, which re-reads them straight after, would look unchanged.
+		self::$cache = null;
+
+		return $deleted;
+	}
+
+	/**
 	 * Order statuses on which the tracking info is shown. Empty means "always".
 	 *
 	 * @return array Statuses without the "wc-" prefix.

@@ -34,6 +34,20 @@ class SettingsPage {
 	private $saved = false;
 
 	/**
+	 * Whether the settings were just reset.
+	 *
+	 * @var bool
+	 */
+	private $reset = false;
+
+	/**
+	 * Whether a reset was submitted without ticking the confirmation.
+	 *
+	 * @var bool
+	 */
+	private $reset_unconfirmed = false;
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -69,6 +83,9 @@ class SettingsPage {
 			return;
 		}
 
+		// Both run before the settings are read, so the page reflects what just
+		// happened instead of the values it started with.
+		$this->maybe_reset();
 		$this->maybe_save();
 
 		$settings         = new Settings();
@@ -81,6 +98,14 @@ class SettingsPage {
 
 			<?php if ( $this->saved ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p></div>
+			<?php endif; ?>
+
+			<?php if ( $this->reset ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings reset. The tracking on your orders was left untouched.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p></div>
+			<?php endif; ?>
+
+			<?php if ( $this->reset_unconfirmed ) : ?>
+				<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Nothing was reset: tick the confirmation box first.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p></div>
 			<?php endif; ?>
 
 			<form method="post">
@@ -123,8 +148,82 @@ class SettingsPage {
 
 				<?php submit_button(); ?>
 			</form>
+
+			<?php
+			// Its own form: HTML forbids nesting, and a destructive action must not
+			// ride along with the normal Save button.
+			?>
+			<form method="post">
+				<?php wp_nonce_field( 'vanstr_reset_settings', 'vanstr_reset_nonce' ); ?>
+
+				<div class="card" style="max-width:90%;padding:2px 20px 18px;border-left:4px solid #d63638;">
+					<h2><?php esc_html_e( 'Reset settings', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
+
+					<p class="description" style="max-width:640px;">
+						<?php esc_html_e( 'Deletes every setting of this plugin and returns it to its defaults: general options, message templates, custom carriers, enabled carriers, and — with the premium version — providers and API keys, estimate rules, delivery options and import settings.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+					</p>
+
+					<p class="description" style="max-width:640px;">
+						<strong><?php esc_html_e( 'The tracking saved on your orders is not touched.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></strong>
+						<?php esc_html_e( 'Carriers, tracking numbers and dispatch dates stay on every order, exactly as they are. Only the configuration is cleared, and it cannot be undone.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+					</p>
+
+					<p style="margin:14px 0 12px;">
+						<label>
+							<input type="checkbox" name="vanstr_reset_confirm" value="1" />
+							<?php esc_html_e( 'Yes, delete all the settings of this plugin.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+						</label>
+					</p>
+
+					<button type="submit" class="button button-secondary" style="color:#d63638;border-color:#d63638;">
+						<?php esc_html_e( 'Reset settings', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+					</button>
+				</div>
+			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Handle the "reset settings" submission.
+	 *
+	 * Guarded three ways, because it is destructive and cannot be undone: its own
+	 * nonce (so it can never be triggered by the normal Save), the capability, and
+	 * an explicit confirmation checkbox. Order data is not involved — Settings::reset()
+	 * only touches the options declared as merchant configuration.
+	 *
+	 * @return void
+	 */
+	private function maybe_reset() {
+		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['vanstr_reset_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['vanstr_reset_nonce'] ) ), 'vanstr_reset_settings' ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['vanstr_reset_confirm'] ) ) {
+			$this->reset_unconfirmed = true;
+			return;
+		}
+
+		Settings::reset();
+
+		/**
+		 * The plugin settings were reset to their defaults.
+		 *
+		 * Fires after the options are gone, so listeners can drop anything derived
+		 * from them (caches, scheduled events…).
+		 */
+		do_action( 'vanstr_settings_reset' );
+
+		$this->reset = true;
 	}
 
 	/**
