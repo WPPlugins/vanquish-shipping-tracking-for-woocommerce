@@ -1,0 +1,318 @@
+/**
+ * Vanquish Shipping Tracking — admin styles.
+ */
+
+/* --------------------------------------------------------------------------
+ * Toggle switch
+ *
+ * A real checkbox, only painted differently: it stays keyboard operable and
+ * readable by assistive technology, and the form submits exactly as before.
+ * ----------------------------------------------------------------------- */
+.vanstr-toggle {
+	position: relative; /* contains the visually hidden checkbox */
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* WordPress styles labels inside a form-table fieldset as
+ * `.form-table td fieldset label { display:inline-block; margin:… !important }`,
+ * which outranks a single-class rule and breaks the flex layout (the slider and
+ * the text end up on top of each other). These selectors are specific enough to
+ * win, and the margin needs !important because WordPress used it.
+ */
+.form-table td .vanstr-toggle,
+.form-table td fieldset label.vanstr-toggle {
+	display: inline-flex;
+	margin: 0 !important;
+}
+
+/* Kept in the DOM (and focusable), just not painted. The .form-table variant is
+ * there because WordPress paints its own checkbox with a comparably specific
+ * selector, which would otherwise show through next to the slider.
+ */
+.vanstr-toggle input[type="checkbox"],
+.form-table td .vanstr-toggle input[type="checkbox"] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	opacity: 0;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.vanstr-toggle__slider {
+	position: relative;
+	flex: 0 0 auto;
+	width: 38px;
+	height: 20px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	transition: background 0.15s ease-in-out;
+}
+
+.vanstr-toggle__slider::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.15s ease-in-out;
+}
+
+.vanstr-toggle input:checked + .vanstr-toggle__slider {
+	background: #2271b1;
+}
+
+.vanstr-toggle input:checked + .vanstr-toggle__slider::before {
+	transform: translateX(18px);
+}
+
+/* Keyboard focus must stay visible. */
+.vanstr-toggle input:focus + .vanstr-toggle__slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+.vanstr-toggle__label {
+	line-height: 1.4;
+}
+
+/* The order-status toggles line up in columns. */
+.vanstr-toggle-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 10px 16px;
+	max-width: 720px;
+}
+
+/* --------------------------------------------------------------------------
+ * Tracking column of the orders list: one card per shipment.
+ * ----------------------------------------------------------------------- */
+.vanstr-track-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 150px;
+}
+
+.vanstr-track-card {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	padding: 8px 10px;
+	border: 1px solid #e0e0e0;
+	border-radius: 3px;
+	line-height: 1.4;
+	background: #fff;
+}
+
+/* Alternate the background so several parcels stay easy to tell apart. */
+.vanstr-track-card:nth-child(odd) {
+	background: #f0f0f1;
+}
+
+.vanstr-track-card__carrier {
+	font-weight: 600;
+}
+
+.vanstr-track-card__number {
+	word-break: break-all;
+}
+
+.vanstr-track-card__date {
+	font-size: 0.9em;
+	opacity: 0.7;
+}
+
+.vanstr-track-cards__empty {
+	opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+ * Quick assign: one <tbody> per order, with its extra shipments beneath it.
+ * ----------------------------------------------------------------------- */
+.vanstr-order-block {
+	border-bottom: 2px solid #dcdcde;
+}
+
+.vanstr-order-block__shipment td,
+.vanstr-order-block__actions td {
+	background: #fbfbfc;
+	border-top: 1px solid #f0f0f1;
+}
+
+.vanstr-order-block__label {
+	color: #646970;
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.vanstr-order-block__label .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	vertical-align: text-bottom;
+	opacity: 0.5;
+}
+
+.wp-core-ui .vanstr-order-block .vanstr-remove-shipment-row {
+	color: #b32d2e;
+	text-decoration: none;
+}
+
+.vanstr-order-block .vanstr-remove-shipment-row .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	vertical-align: middle;
+}
+
+/* Trash button of an estimation rule card. The .wp-core-ui prefix is needed to
+ * beat WordPress' own `.wp-core-ui .button-link { color:#2271b1; text-decoration:
+ * underline }`, which sets both the blue colour and the underline.
+ */
+.wp-core-ui .vanstr-remove-rule {
+	color: #b32d2e;
+	text-decoration: none;
+}
+
+.wp-core-ui .vanstr-remove-rule:hover,
+.wp-core-ui .vanstr-remove-rule:focus {
+	color: #8a2424;
+	text-decoration: none;
+}
+
+.vanstr-remove-rule .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	vertical-align: middle;
+}
+
+/* Targeting fields (Products / Categories / Tags) inside a rule card.
+ *
+ * selectWoo resolves the select's width once, at init time, and writes it onto
+ * the container as an inline pixel width. When the window (and the card) then
+ * shrinks, that frozen width stays put and the boxes spill past the card edge.
+ * Forcing the container back to 100% — beating the inline px — makes the three
+ * fields shrink together with the card again. Only the select2 boxes are touched,
+ * so the plain inputs in the Schedule table below are left exactly as they were.
+ */
+.vanstr-rule .select2-container {
+	max-width: 100%;
+	width: 100% !important;
+}
+
+/* "+N shipments" badge on the quick assign rows. */
+.vanstr-badge {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	line-height: 1.7;
+	color: #2c3338;
+	background: #dcdcde;
+	cursor: help;
+}
+
+/* Delete button of the custom companies table.
+ *
+ * WordPress styles its own buttons as `.wp-core-ui .button-link { color: #2271b1 }`,
+ * which outranks a single-class rule — hence the extra specificity here, otherwise
+ * the icon stays WordPress blue.
+ */
+#vanstr-custom-companies .vanstr-remove-company,
+.wp-core-ui #vanstr-custom-companies .vanstr-remove-company {
+	color: #b32d2e;
+	text-decoration: none;
+	cursor: pointer;
+	padding: 0;
+	line-height: 1;
+}
+
+#vanstr-custom-companies .vanstr-remove-company:hover,
+#vanstr-custom-companies .vanstr-remove-company:focus,
+.wp-core-ui #vanstr-custom-companies .vanstr-remove-company:hover,
+.wp-core-ui #vanstr-custom-companies .vanstr-remove-company:focus {
+	color: #8a2424;
+}
+
+.vanstr-remove-company .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	vertical-align: middle;
+}
+
+#vanstr-custom-companies td:last-child {
+	text-align: center;
+	vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+ * Shipment fields in the order metabox
+ *
+ * The wide inputs push their label onto its own line on their own, but a narrow
+ * control (the date picker) would otherwise sit next to it — so every label and
+ * control is stacked explicitly.
+ * ----------------------------------------------------------------------- */
+.vanstr-shipment .form-field {
+	margin: 0 0 14px;
+}
+
+.vanstr-shipment .form-field label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.vanstr-shipment .form-field input[type="text"],
+.vanstr-shipment .form-field input[type="date"],
+.vanstr-shipment .form-field textarea,
+.vanstr-shipment .form-field select {
+	display: block;
+}
+
+.vanstr-shipment .form-field textarea {
+	width: 100%;
+	max-width: 340px;
+	min-height: 70px;
+}
+
+.vanstr-shipment .form-field .description {
+	display: block;
+	margin-top: 4px;
+	font-style: italic;
+}
+
+/* "Remove this shipment" is a real button like "+ Add shipment", but red because
+ * it destroys data. The .wp-core-ui prefix is needed to outrank WordPress' own
+ * `.wp-core-ui .button { color: #2271b1 }`.
+ */
+.wp-core-ui .vanstr-shipment .vanstr-remove-shipment {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.wp-core-ui .vanstr-shipment .vanstr-remove-shipment:hover,
+.wp-core-ui .vanstr-shipment .vanstr-remove-shipment:focus {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+	box-shadow: none;
+}
