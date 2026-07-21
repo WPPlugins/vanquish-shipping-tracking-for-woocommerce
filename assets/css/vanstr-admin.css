@@ -281,17 +281,31 @@
 	font-weight: 600;
 }
 
+/* The metabox lives in the order screen's SIDE column (~280px), so every control
+ * fills the available width instead of relying on its intrinsic size: a bare
+ * <select> sizes itself to its longest option, which with carrier names would
+ * spill straight out of the box. border-box keeps padding from doing the same. */
 .vanstr-shipment .form-field input[type="text"],
 .vanstr-shipment .form-field input[type="date"],
 .vanstr-shipment .form-field textarea,
 .vanstr-shipment .form-field select {
 	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
 }
 
 .vanstr-shipment .form-field textarea {
-	width: 100%;
-	max-width: 340px;
 	min-height: 70px;
+}
+
+/* Same selectWoo trap as the estimator rule cards below: the container gets an
+ * inline pixel width at init time, measured before the box is in its final
+ * place, and then overflows the narrow column. Forcing 100% beats the inline
+ * value so the enhanced selects track the box width. */
+.vanstr-shipment .select2-container {
+	max-width: 100%;
+	width: 100% !important;
 }
 
 .vanstr-shipment .form-field .description {

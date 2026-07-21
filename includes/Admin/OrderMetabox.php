@@ -75,9 +75,16 @@ class OrderMetabox {
 			__( 'Shipping tracking', 'vanquish-shipping-tracking-for-woocommerce' ),
 			array( $this, 'render' ),
 			$screen,
-			// Normal (full width) context: the side column is too narrow for the
-			// premium extras (additional shipments, item selection).
-			'normal',
+			// Side column: assigning tracking is the single most frequent thing a
+			// merchant does on this screen, and in the main column it sat below the
+			// items table and the custom fields, far out of sight.
+			//
+			// The trade-off is width (~280px). Moving here REQUIRED two stylesheet
+			// changes, so do not move it back without revisiting them: the fields had
+			// no width of their own (a bare select sized itself to the longest carrier
+			// name and overflowed), and the selectWoo containers needed the same
+			// forced-100% fix the estimator rule cards already carry.
+			'side',
 			'default'
 		);
 	}

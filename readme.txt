@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.1 =
+* The "Shipping tracking" box now sits in the side column of the order screen, where it is visible without scrolling.
+* Timeline: only the most recent events are shown, the older ones fold behind a "show earlier updates" toggle. How many stay visible is configurable.
 
 = 1.0.0 =
 * Initial release.
