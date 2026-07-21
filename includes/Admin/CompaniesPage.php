@@ -202,6 +202,8 @@ class CompaniesPage {
 
 		// Custom companies. Each field is sanitized where it is read below
 		// (sanitize_text_field on the name, the URL through CustomCompanies).
+		$service = new CustomCompanies();
+
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field in the loop below.
 		$submitted = isset( $_POST['vanstr_custom_company'] ) ? (array) wp_unslash( $_POST['vanstr_custom_company'] ) : array();
 

@@ -85,7 +85,7 @@ class OrderMetabox {
 			// name and overflowed), and the selectWoo containers needed the same
 			// forced-100% fix the estimator rule cards already carry.
 			'side',
-			'default'
+			'high'
 		);
 	}
 
