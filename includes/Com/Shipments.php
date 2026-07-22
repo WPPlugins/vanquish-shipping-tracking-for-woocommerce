@@ -34,6 +34,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Shipments {
 
 	/**
+	 * The product names carried by a shipment, comma separated.
+	 *
+	 * Shared so the emails and their templates all describe a parcel's contents
+	 * the same way. An empty shipment list means "the whole order", which has no
+	 * specific products to name, so the result is an empty string.
+	 *
+	 * @param \WC_Order $order    Order.
+	 * @param array     $item_ids Order item ids.
+	 * @return string
+	 */
+	public static function item_names( $order, $item_ids ) {
+		if ( ! $order instanceof \WC_Order || empty( $item_ids ) ) {
+			return '';
+		}
+
+		$names = array();
+
+		foreach ( (array) $item_ids as $item_id ) {
+			$item = $order->get_item( $item_id );
+
+			if ( $item ) {
+				$names[] = $item->get_name();
+			}
+		}
+
+		return implode( ', ', $names );
+	}
+
+	/**
 	 * Get the shipments of an order.
 	 *
 	 * @param int|\WC_Order $order Order id or object.

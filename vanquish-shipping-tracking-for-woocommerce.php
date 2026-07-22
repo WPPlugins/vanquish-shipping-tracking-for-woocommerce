@@ -4,7 +4,7 @@
  * Plugin Name:          Vanquish Shipping Tracking for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/
  * Description:          Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more.
- * Version:              1.0.3
+ * Version:              1.0.4
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -27,7 +27,7 @@ if ( !defined( 'ABSPATH' ) ) {
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-define( 'VANSTR_VERSION', '1.0.3' );
+define( 'VANSTR_VERSION', '1.0.4' );
 define( 'VANSTR_FILE', __FILE__ );
 define( 'VANSTR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VANSTR_URL', plugin_dir_url( __FILE__ ) );
@@ -153,9 +153,10 @@ function vanstr_notice_missing_woocommerce() {
  */
 function vanstr_uninstall_cleanup() {
     global $wpdb;
-    // Scheduled bulk import: an orphan cron entry for a removed plugin is a bug,
-    // not data.
+    // Scheduled events: an orphan cron entry for a removed plugin is a bug,
+    // not data. Every scheduled hook the plugin registers must be listed here.
     wp_clear_scheduled_hook( 'vanstr_bulk_import_run' );
+    wp_clear_scheduled_hook( 'vanstr_monitor_run' );
     // Leftover transients (provider cache, import batches, rate limiting). They
     // all use the vanstr_ prefix and would otherwise expire on their own; this
     // just removes them right away.

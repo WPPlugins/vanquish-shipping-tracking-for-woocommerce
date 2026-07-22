@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,7 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * **Bulk import** — import tracking codes from a CSV (one row per shipment, auto-detected delimiter) with a progress bar, plus an optional scheduled import that fetches a CSV from a URL you configure.
 * **Quick assign** — fill in the tracking of many orders from a single screen, with filters, per-row notifications and an optional status change after saving.
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
+* **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and get told yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately.
 
 == External services ==
 
@@ -79,6 +80,14 @@ Yes, the plugin is fully compatible with HPOS and with the classic order storage
 
 No. Settings are migrated automatically, and each order's tracking data is migrated the first time the order is loaded. Custom companies and additional shipments are preserved.
 
+= Can I change the wording of the emails the plugin sends? =
+
+Yes. Every email is a standard WooCommerce email, so you edit it under **WooCommerce → Settings → Emails**, exactly like the ones WooCommerce sends itself: subject, heading, extra content, the enable switch and your store's branding. The plugin adds "Order shipped", "Shipment status update" and "Shipment needs attention" (the last one goes to you, not the customer, and lets you set the recipient).
+
+The tracking block inside those emails comes from the message you write in **Shipping Tracking → Messages**, where you can use placeholders such as the tracking number, the carrier name, the tracking link and the products carried by that shipment.
+
+On top of that, the two monitoring emails accept placeholders in their **Subject**, **Email heading** and **Additional content** fields: `{order_number}`, `{tracking_number}`, `{carrier}` and `{associated_products}`, plus `{status}` on the status update and `{issue}` on the admin alert. So a subject like `Your {carrier} parcel: {status}` or an extra line saying `This parcel contains: {associated_products}` works without touching any template.
+
 = Can I translate the texts my customers see? =
 
 The plugin ships translation-ready (POT file included). On top of that, if WPML or Polylang is active, the settings pages show one input per language for every customer-facing text (messages, labels, estimates), so you can translate them without extra tools.
@@ -97,6 +106,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: automatic shipment monitoring. Your tracked shipments are checked on a schedule, so customers can be told when their parcel is out for delivery, ready for pickup or delivered, and you can be told when one reports a problem or stops moving. Off until you enable it; each event is announced once per shipment, and delivered parcels are never checked again.
+* New: a "check now" button that runs one pass immediately instead of waiting for the schedule.
+* The email settings screens now list the available placeholders in plain sight instead of hiding them in a tooltip, and accept {tracking_number}, {carrier} and {associated_products} in the subject, heading and additional content.
 
 = 1.0.3 =
 * Uninstalling the plugin no longer deletes your settings. Custom carriers, messages and rules survive a reinstall; the tracking on your orders was never deleted and still isn't.
