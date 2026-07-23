@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,11 @@ Yes, the plugin is fully compatible with HPOS and with the classic order storage
 
 = I am migrating from the CodeCanyon "WooCommerce Shipping Tracking" plugin. Do I lose my data? =
 
-No. Settings are migrated automatically, and each order's tracking data is migrated the first time the order is loaded. Custom companies and additional shipments are preserved.
+No. Your orders keep their tracking: carrier, tracking number and dispatch date are converted the first time each order is loaded, so there is no bulk operation to run. Custom carriers, and the extra shipments and notes if you used them, come across too.
+
+Your settings are migrated as well: the tracking messages (including every language, on a WPML or Polylang site) and the order statuses the tracking is shown on. The placeholders are the same in both plugins, so your wording carries over unchanged. Anything that has no equivalent in the new plugin — most of the old options page was workarounds this plugin no longer needs — is simply left behind, and the advanced features have their own settings pages to fill in.
+
+The migration never overwrites something you have already configured here, and it does not delete the old plugin's data.
 
 = Can I change the wording of the emails the plugin sends? =
 
@@ -106,6 +110,9 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.6 =
+* Migrating from the CodeCanyon plugin now brings your settings across as well: the tracking messages, in every language on a multilingual site, and the order statuses the tracking is shown on. It never overwrites anything you have already configured here, and the old plugin's data is left untouched.
 
 = 1.0.5 =
 * Internal: every settings screen now saves through a separately testable path, covered by an automated test suite. No change in behaviour — groundwork so that a bug like the one fixed in 1.0.2 is caught before a release rather than after it.

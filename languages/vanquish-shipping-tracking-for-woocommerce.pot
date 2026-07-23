@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce 1.0.4\n"
+"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vanquish-shipping-tracking-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-22T08:05:26+00:00\n"
+"POT-Creation-Date: 2026-07-23T14:33:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vanquish-shipping-tracking-for-woocommerce\n"
@@ -635,7 +635,7 @@ msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:241
 #: includes/Premium/BulkImport/BulkImportPage.php:293
-#: includes/Premium/PremiumSettings.php:277
+#: includes/Premium/PremiumSettings.php:292
 #: includes/Premium/Timeline.php:160
 msgid "Not allowed."
 msgstr ""
@@ -1025,93 +1025,93 @@ msgstr ""
 msgid "In the product meta"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:266
+#: includes/Premium/Estimator/RulesPage.php:281
 msgid "Rule name (e.g. Bulky items)"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:267
+#: includes/Premium/Estimator/RulesPage.php:282
 msgid "Remove this rule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:270
+#: includes/Premium/Estimator/RulesPage.php:285
 msgid "Applies to"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:271
+#: includes/Premium/Estimator/RulesPage.php:286
 msgid "Leave everything below empty to make this the default rule for all products."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:275
+#: includes/Premium/Estimator/RulesPage.php:290
 #: templates/premium/emails/shipment-alert.php:61
 msgid "Products"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:277
+#: includes/Premium/Estimator/RulesPage.php:292
 msgid "Search for products…"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:288
+#: includes/Premium/Estimator/RulesPage.php:303
 msgid "Categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:292
+#: includes/Premium/Estimator/RulesPage.php:307
 msgid "Also apply to child categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:297
+#: includes/Premium/Estimator/RulesPage.php:312
 msgid "Tags"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:302
+#: includes/Premium/Estimator/RulesPage.php:317
 msgid "Schedule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:305
+#: includes/Premium/Estimator/RulesPage.php:320
 msgid "Shipping days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:309
+#: includes/Premium/Estimator/RulesPage.php:324
 msgid "Cut-off hour"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:316
+#: includes/Premium/Estimator/RulesPage.php:331
 msgid "Orders placed after this hour are counted from the next day."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:320
+#: includes/Premium/Estimator/RulesPage.php:335
 msgid "Processing days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:323
+#: includes/Premium/Estimator/RulesPage.php:338
 msgid "Working days needed to prepare the order before it ships."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:327
+#: includes/Premium/Estimator/RulesPage.php:342
 msgid "Holidays"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:330
+#: includes/Premium/Estimator/RulesPage.php:345
 msgid "Day/month pairs, comma separated. The shop never ships on these days."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:334
+#: includes/Premium/Estimator/RulesPage.php:349
 msgid "Show a range"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:336
+#: includes/Premium/Estimator/RulesPage.php:351
 msgid "Show a delivery range instead of a single date"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:338
+#: includes/Premium/Estimator/RulesPage.php:353
 msgid "spanning"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:340
+#: includes/Premium/Estimator/RulesPage.php:355
 #: includes/Premium/Monitor/Loader.php:151
 msgid "days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:367
+#: includes/Premium/Estimator/RulesPage.php:382
 msgid "Any"
 msgstr ""
 
@@ -1427,20 +1427,20 @@ msgstr ""
 msgid "Test connection"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:284
+#: includes/Premium/PremiumSettings.php:299
 msgid "Unknown provider."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:288
+#: includes/Premium/PremiumSettings.php:303
 msgid "No API key saved for this provider yet."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:296
+#: includes/Premium/PremiumSettings.php:311
 msgid "The provider did not answer. Check the API key and that the plan allows API access."
 msgstr ""
 
 #. translators: %s: provider name.
-#: includes/Premium/PremiumSettings.php:305
+#: includes/Premium/PremiumSettings.php:320
 #, php-format
 msgid "Connected to %s. This is what your customers would see:"
 msgstr ""
@@ -1651,6 +1651,6 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: vanquish-shipping-tracking-for-woocommerce.php:158
+#: vanquish-shipping-tracking-for-woocommerce.php:157
 msgid "Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
