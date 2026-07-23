@@ -170,15 +170,32 @@ class MessagesPage {
 			return;
 		}
 
-		// Rich-text messages: sanitized with wp_kses_post inside Messages::save()
-		// (per language), so raw here on purpose.
+		// Everything above is the guard; everything below is the logic, and it
+		// lives in its own method so it can be exercised without a request.
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized with wp_kses_post in Messages::save().
-		$order_message = isset( $_POST['vanstr_order_message'] ) ? wp_unslash( $_POST['vanstr_order_message'] ) : '';
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized with wp_kses_post in Messages::save().
-		$email_message = isset( $_POST['vanstr_email_message'] ) ? wp_unslash( $_POST['vanstr_email_message'] ) : '';
-
-		( new Messages() )->save( $order_message, $email_message );
+		$this->save_from( wp_unslash( $_POST ) );
 
 		$this->saved = true;
+	}
+
+	/**
+	 * Persist a submitted form.
+	 *
+	 * Split out of maybe_save() so the part worth testing — reading the fields
+	 * and writing them — can be called with a plain array, without a request, a
+	 * nonce or a logged-in user. The caller is responsible for the nonce, the
+	 * capability and unslashing.
+	 *
+	 * The messages stay raw here on purpose: Messages::save() runs them through
+	 * wp_kses_post, per language.
+	 *
+	 * @param array $input Unslashed form data (the shape of $_POST).
+	 * @return void
+	 */
+	public function save_from( array $input ) {
+		$order_message = isset( $input['vanstr_order_message'] ) ? $input['vanstr_order_message'] : '';
+		$email_message = isset( $input['vanstr_email_message'] ) ? $input['vanstr_email_message'] : '';
+
+		( new Messages() )->save( $order_message, $email_message );
 	}
 }

@@ -188,14 +188,30 @@ class OrderMetabox {
 			return;
 		}
 
-		$tracking_number = isset( $_POST['vanstr_tracking_number'] )
-			? sanitize_text_field( wp_unslash( $_POST['vanstr_tracking_number'] ) )
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in save_from().
+		$this->save_from( $order, wp_unslash( $_POST ) );
+	}
+
+	/**
+	 * Write the submitted tracking onto an order.
+	 *
+	 * Split out of save() so it can be called with an order and a plain array,
+	 * without a request, a nonce or a logged-in user. The caller is responsible
+	 * for the nonce, the capability and unslashing.
+	 *
+	 * @param \WC_Order $order The order being saved.
+	 * @param array     $input Unslashed form data (the shape of $_POST).
+	 * @return void
+	 */
+	public function save_from( $order, array $input ) {
+		$tracking_number = isset( $input['vanstr_tracking_number'] )
+			? sanitize_text_field( $input['vanstr_tracking_number'] )
 			: '';
-		$carrier         = isset( $_POST['vanstr_carrier'] )
-			? sanitize_text_field( wp_unslash( $_POST['vanstr_carrier'] ) )
+		$carrier         = isset( $input['vanstr_carrier'] )
+			? sanitize_text_field( $input['vanstr_carrier'] )
 			: '';
-		$dispatch_date   = isset( $_POST['vanstr_dispatch_date'] )
-			? sanitize_text_field( wp_unslash( $_POST['vanstr_dispatch_date'] ) )
+		$dispatch_date   = isset( $input['vanstr_dispatch_date'] )
+			? sanitize_text_field( $input['vanstr_dispatch_date'] )
 			: '';
 
 		( new Order() )->set_tracking( $order, $tracking_number, $carrier, $dispatch_date );

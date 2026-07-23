@@ -245,15 +245,35 @@ class SettingsPage {
 			return;
 		}
 
-		$statuses = isset( $_POST['vanstr_show_on_statuses'] )
-			? array_map( 'sanitize_key', (array) wp_unslash( $_POST['vanstr_show_on_statuses'] ) )
+		// Everything above is the guard; everything below is the logic, and it
+		// lives in its own method so it can be exercised without a request.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in save_from().
+		$this->save_from( wp_unslash( $_POST ) );
+
+		$this->saved = true;
+	}
+
+	/**
+	 * Persist a submitted form.
+	 *
+	 * Split out of maybe_save() so the part worth testing — reading the fields,
+	 * sanitizing them and writing them — can be called with a plain array,
+	 * without a request, a nonce or a logged-in user. The caller is responsible
+	 * for the nonce, the capability and unslashing.
+	 *
+	 * @param array $input Unslashed form data (the shape of $_POST).
+	 * @return void
+	 */
+	public function save_from( array $input ) {
+		$statuses = isset( $input['vanstr_show_on_statuses'] )
+			? array_map( 'sanitize_key', (array) $input['vanstr_show_on_statuses'] )
 			: array();
 		$statuses = array_values( array_filter( $statuses ) );
 
 		( new Settings() )->save(
 			array(
 				'show_on_statuses' => $statuses,
-				'email_enabled'    => isset( $_POST['vanstr_email_enabled'] ),
+				'email_enabled'    => isset( $input['vanstr_email_enabled'] ),
 			)
 		);
 
@@ -264,7 +284,5 @@ class SettingsPage {
 		 * listeners (premium fields) can read $_POST and save their own options.
 		 */
 		do_action( 'vanstr_settings_saved' );
-
-		$this->saved = true;
 	}
 }

@@ -188,9 +188,29 @@ class CompaniesPage {
 			return;
 		}
 
+		// Everything above is the guard; everything below is the logic, and it
+		// lives in its own method so it can be exercised without a request.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in save_from().
+		$this->save_from( wp_unslash( $_POST ) );
+
+		$this->saved = true;
+	}
+
+	/**
+	 * Persist a submitted form.
+	 *
+	 * Split out of maybe_save() so the part worth testing — reading the fields,
+	 * sanitizing them and writing them — can be called with a plain array,
+	 * without a request, a nonce or a logged-in user. The caller is responsible
+	 * for the nonce, the capability and unslashing.
+	 *
+	 * @param array $input Unslashed form data (the shape of $_POST).
+	 * @return void
+	 */
+	public function save_from( array $input ) {
 		// Enabled carriers (empty selection => offer all).
-		$enabled = isset( $_POST['vanstr_enabled_carriers'] )
-			? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['vanstr_enabled_carriers'] ) )
+		$enabled = isset( $input['vanstr_enabled_carriers'] )
+			? array_map( 'sanitize_text_field', (array) $input['vanstr_enabled_carriers'] )
 			: array();
 		$enabled = array_values( array_filter( $enabled ) );
 
@@ -204,8 +224,7 @@ class CompaniesPage {
 		// (sanitize_text_field on the name, the URL through CustomCompanies).
 		$service = new CustomCompanies();
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field in the loop below.
-		$submitted = isset( $_POST['vanstr_custom_company'] ) ? (array) wp_unslash( $_POST['vanstr_custom_company'] ) : array();
+		$submitted = isset( $input['vanstr_custom_company'] ) ? (array) $input['vanstr_custom_company'] : array();
 
 		// A row removed from the table is simply no longer submitted, so anything
 		// stored that is missing from the form has been deleted by the user.
@@ -230,7 +249,5 @@ class CompaniesPage {
 				$service->update( $key, $name, $url );
 			}
 		}
-
-		$this->saved = true;
 	}
 }
