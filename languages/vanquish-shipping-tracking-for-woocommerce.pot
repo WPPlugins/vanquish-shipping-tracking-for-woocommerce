@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce 1.0.6\n"
+"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vanquish-shipping-tracking-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-23T14:33:29+00:00\n"
+"POT-Creation-Date: 2026-07-31T07:42:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vanquish-shipping-tracking-for-woocommerce\n"
@@ -204,6 +204,77 @@ msgstr ""
 #: includes/Premium/AdditionalShipments.php:346
 #: includes/Premium/QuickAssign/QuickAssignPage.php:224
 msgid "Dispatch date"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:76
+#: includes/Admin/PremiumActivation.php:77
+#: includes/Admin/PremiumActivation.php:94
+#: includes/Admin/PremiumActivation.php:116
+msgid "Activate Premium"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:119
+msgid "Already bought Premium? Here is how to get it"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:122
+msgid "Premium is a separate download rather than a key you type in here. This copy is the free version from WordPress.org, and it does not contain the premium features at all — so activating a licence on it would have nothing to unlock. Installing the Premium package takes about two minutes and keeps everything you have set up."
+msgstr ""
+
+#. translators: %s: link to the Freemius user dashboard.
+#: includes/Admin/PremiumActivation.php:130
+#, php-format
+msgid "Sign in to %s with the email address you used for the purchase."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:136
+msgid "If you converted a CodeCanyon purchase code, use the email address you gave during the conversion."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:139
+msgid "Download the Premium version of this plugin (a .zip file)."
+msgstr ""
+
+#. translators: %s: the WordPress menu path for uploading a plugin.
+#: includes/Admin/PremiumActivation.php:144
+#, php-format
+msgid "In WordPress, go to %s and upload that .zip."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:145
+msgid "Plugins → Add New Plugin → Upload Plugin"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:149
+msgid "WordPress will tell you a version of the plugin is already installed: choose to replace it."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:150
+msgid "Activate it, then enter your licence key when prompted."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:154
+msgid "Nothing is lost in the process."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:155
+msgid "Your settings, your carriers, your messages and the tracking saved on every order all stay exactly where they are: the Premium package is the same plugin with the advanced features included."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:160
+msgid "Open my Freemius account"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:167
+msgid "Not bought it yet?"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:170
+msgid "Premium adds the in-site shipping timeline, multiple shipments per order, shipping and delivery estimates, the requested delivery date at checkout, bulk import, quick assign and automatic shipment monitoring."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:175
+msgid "See the plans"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:54

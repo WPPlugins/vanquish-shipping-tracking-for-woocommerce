@@ -86,6 +86,10 @@ final class Plugin {
             // It hooks the same extension points the premium build uses and bails
             // out on its own when a licence is active, so the two never collide.
             new Admin\ProTeasers();
+            // Tells whoever has already bought how to actually get Premium: the
+            // free package has no licence field, which is correct but leaves a
+            // paying customer with nowhere to go. Only active in the free build.
+            new Admin\PremiumActivation();
         }
     }
 
