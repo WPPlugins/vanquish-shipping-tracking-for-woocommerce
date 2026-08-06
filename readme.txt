@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.8 =
+* You can now choose whether the tracking appears before or after the order table, separately for the emails and for the order details page (Shipping Tracking → Settings).
+* Changed: in emails the tracking is now shown **before** the order table by default, which is where the legacy CodeCanyon plugin put it and where customers look first in a shipping email. If you prefer it at the bottom, set "Position in emails" to "After the order table".
 
 = 1.0.7 =
 * New "Activate Premium" page explaining how to install the Premium package after buying a licence, since Premium is a separate download rather than a key entered in the free version. Also linked from the Plugins screen.

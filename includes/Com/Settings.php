@@ -139,6 +139,48 @@ class Settings {
 	}
 
 	/**
+	 * The WooCommerce hook the tracking is rendered on inside emails.
+	 *
+	 * Defaults to BEFORE the order table: in a "your order has shipped" email the
+	 * tracking is the point of the message, not a footnote after the product
+	 * list. It is also where the legacy CodeCanyon plugin always put it, so a
+	 * migrating merchant finds their emails unchanged.
+	 *
+	 * @return string
+	 */
+	public function get_email_hook() {
+		return 'after' === $this->get( 'email_position', 'before' )
+			? 'woocommerce_email_after_order_table'
+			: 'woocommerce_email_before_order_table';
+	}
+
+	/**
+	 * The WooCommerce hook the tracking is rendered on in the order details page.
+	 *
+	 * Defaults to AFTER the order table, which is both the current behaviour and
+	 * the legacy default — nothing moves for anyone.
+	 *
+	 * @return string
+	 */
+	public function get_order_page_hook() {
+		return 'before' === $this->get( 'order_page_position', 'after' )
+			? 'woocommerce_order_details_before_order_table'
+			: 'woocommerce_order_details_after_order_table';
+	}
+
+	/**
+	 * The positions offered for each context.
+	 *
+	 * @return array position key => label
+	 */
+	public static function positions() {
+		return array(
+			'before' => __( 'Before the order table', 'vanquish-shipping-tracking-for-woocommerce' ),
+			'after'  => __( 'After the order table', 'vanquish-shipping-tracking-for-woocommerce' ),
+		);
+	}
+
+	/**
 	 * Whether the tracking info is injected into WooCommerce emails.
 	 *
 	 * @return bool

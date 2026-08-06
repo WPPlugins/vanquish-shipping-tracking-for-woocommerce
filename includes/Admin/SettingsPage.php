@@ -89,8 +89,10 @@ class SettingsPage {
 		$this->maybe_save();
 
 		$settings         = new Settings();
-		$show_on_statuses = $settings->get_show_on_statuses();
-		$email_enabled    = $settings->is_email_enabled();
+		$show_on_statuses    = $settings->get_show_on_statuses();
+		$email_enabled       = $settings->is_email_enabled();
+		$email_position      = $settings->get( 'email_position', 'before' );
+		$order_page_position = $settings->get( 'order_page_position', 'after' );
 		$statuses         = function_exists( 'wc_get_order_statuses' ) ? wc_get_order_statuses() : array();
 		?>
 		<div class="wrap">
@@ -132,6 +134,30 @@ class SettingsPage {
 						<th scope="row"><?php esc_html_e( 'Emails', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
 						<td>
 							<?php Html::toggle( 'vanstr_email_enabled', $email_enabled, __( 'Add the tracking info to WooCommerce order emails', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><label for="vanstr_email_position"><?php esc_html_e( 'Position in emails', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label></th>
+						<td>
+							<select name="vanstr_email_position" id="vanstr_email_position">
+								<?php foreach ( Settings::positions() as $vanstr_key => $vanstr_label ) : ?>
+									<option value="<?php echo esc_attr( $vanstr_key ); ?>" <?php selected( $email_position, $vanstr_key ); ?>><?php echo esc_html( $vanstr_label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Where the tracking appears inside the order emails. Before the table puts it at the top, which is usually what a customer is looking for in a shipping email.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><label for="vanstr_order_page_position"><?php esc_html_e( 'Position on the order page', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label></th>
+						<td>
+							<select name="vanstr_order_page_position" id="vanstr_order_page_position">
+								<?php foreach ( Settings::positions() as $vanstr_key => $vanstr_label ) : ?>
+									<option value="<?php echo esc_attr( $vanstr_key ); ?>" <?php selected( $order_page_position, $vanstr_key ); ?>><?php echo esc_html( $vanstr_label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Where the tracking appears on the order details / My Account page.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
 						</td>
 					</tr>
 				</table>
@@ -270,10 +296,17 @@ class SettingsPage {
 			: array();
 		$statuses = array_values( array_filter( $statuses ) );
 
+		$positions = array_keys( Settings::positions() );
+
+		$email_position      = isset( $input['vanstr_email_position'] ) ? sanitize_key( $input['vanstr_email_position'] ) : 'before';
+		$order_page_position = isset( $input['vanstr_order_page_position'] ) ? sanitize_key( $input['vanstr_order_page_position'] ) : 'after';
+
 		( new Settings() )->save(
 			array(
-				'show_on_statuses' => $statuses,
-				'email_enabled'    => isset( $input['vanstr_email_enabled'] ),
+				'show_on_statuses'    => $statuses,
+				'email_enabled'       => isset( $input['vanstr_email_enabled'] ),
+				'email_position'      => in_array( $email_position, $positions, true ) ? $email_position : 'before',
+				'order_page_position' => in_array( $order_page_position, $positions, true ) ? $order_page_position : 'after',
 			)
 		);
 

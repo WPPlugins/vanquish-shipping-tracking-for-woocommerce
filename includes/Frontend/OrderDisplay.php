@@ -27,7 +27,9 @@ class OrderDisplay {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_action( 'woocommerce_order_details_after_order_table', array( $this, 'display' ), 10, 1 );
+		// Which hook is a setting: both WooCommerce hooks pass the order, so only
+		// the position on the page changes.
+		add_action( ( new Settings() )->get_order_page_hook(), array( $this, 'display' ), 10, 1 );
 	}
 
 	/**

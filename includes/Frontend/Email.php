@@ -28,7 +28,9 @@ class Email {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_action( 'woocommerce_email_after_order_table', array( $this, 'display' ), 10, 4 );
+		// Which hook is a setting: both WooCommerce hooks pass the same four
+		// arguments, so only the position in the email changes.
+		add_action( ( new Settings() )->get_email_hook(), array( $this, 'display' ), 10, 4 );
 	}
 
 	/**
