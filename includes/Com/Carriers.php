@@ -171,7 +171,13 @@ class Carriers {
 				$first = false;
 			}
 
-			$row = str_getcsv( $line );
+			// Every argument is passed explicitly, including the empty escape
+			// character: PHP 8.4 deprecates relying on the default escape, and
+			// this runs once per line — 1,600+ notices on a single admin page.
+			// Empty escape is also the correct CSV reading (RFC 4180 has no
+			// backslash escaping) and will be the default in PHP 9; verified
+			// against the bundled file that it parses identically.
+			$row = str_getcsv( $line, ',', '"', '' );
 
 			// Need at least name, slug and tracking URL columns.
 			if ( count( $row ) < 8 ) {
