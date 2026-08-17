@@ -1,68 +1,45 @@
-# Copyright (C) 2026 Vanquish
-# This file is distributed under the GPL-2.0-or-later.
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce 1.0.9\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vanquish-shipping-tracking-for-woocommerce\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
+"POT-Creation-Date: 2026-08-17 16:28+0200\n"
+"PO-Revision-Date: 2026-08-17 15:54+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-15T07:26:08+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: vanquish-shipping-tracking-for-woocommerce\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.9\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: vanquish-shipping-tracking-for-woocommerce.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#. Plugin Name of the plugin
-#: vanquish-shipping-tracking-for-woocommerce.php
-msgid "Vanquish Shipping Tracking for WooCommerce"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: vanquish-shipping-tracking-for-woocommerce.php
-msgid "https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/"
-msgstr ""
-
-#. Description of the plugin
-#: vanquish-shipping-tracking-for-woocommerce.php
-msgid "Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more."
-msgstr ""
-
-#. Author of the plugin
-#: vanquish-shipping-tracking-for-woocommerce.php
-msgid "Vanquish"
-msgstr ""
-
-#. Author URI of the plugin
-#: vanquish-shipping-tracking-for-woocommerce.php
-msgid "https://vanquishplugins.com/"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:65
-#: includes/Admin/AdminMenu.php:66
+#: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:66
 #: includes/Admin/CompaniesPage.php:89
 msgid "Shipping Tracking"
 msgstr ""
 
-#: includes/Admin/AdminMenu.php:76
-#: includes/Admin/AdminMenu.php:77
+#: includes/Admin/AdminMenu.php:76 includes/Admin/AdminMenu.php:77
 msgid "Shipping companies"
 msgstr ""
 
-#: includes/Admin/AdminMenu.php:85
-#: includes/Admin/AdminMenu.php:86
+#: includes/Admin/AdminMenu.php:85 includes/Admin/AdminMenu.php:86
 #: includes/Admin/MessagesPage.php:62
 msgid "Messages"
 msgstr ""
 
-#: includes/Admin/AdminMenu.php:94
-#: includes/Admin/AdminMenu.php:95
+#: includes/Admin/AdminMenu.php:94 includes/Admin/AdminMenu.php:95
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:92
-#: includes/Admin/SettingsPage.php:102
+#: includes/Admin/CompaniesPage.php:92 includes/Admin/SettingsPage.php:102
 msgid "Settings saved."
 msgstr ""
 
@@ -71,19 +48,22 @@ msgid "Enabled carriers"
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:101
-msgid "Choose which predefined carriers are available when assigning tracking to an order. Leave empty to offer all of them."
+msgid ""
+"Choose which predefined carriers are available when assigning tracking to an "
+"order. Leave empty to offer all of them."
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:102
-msgid "The value in brackets is the carrier slug — the identifier you can use in the carrier column of a CSV import (the carrier name works there too)."
+msgid ""
+"The value in brackets is the carrier slug — the identifier you can use in "
+"the carrier column of a CSV import (the carrier name works there too)."
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:104
 msgid "All carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:117
-#: includes/Admin/OrderMetabox.php:120
+#: includes/Admin/CompaniesPage.php:117 includes/Admin/OrderMetabox.php:120
 #: includes/Premium/AdditionalShipments.php:395
 #: includes/Premium/QuickAssign/QuickAssignPage.php:143
 msgid "Custom companies"
@@ -92,7 +72,10 @@ msgstr ""
 #. translators: 1: the "%s" token, 2: the "%post_code" token, 3: the "%country_code" token — literal placeholders the merchant types into the tracking URL template, do not translate them.
 #: includes/Admin/CompaniesPage.php:122
 #, php-format
-msgid "Define your own carriers. Use %1$s in the URL as a placeholder for the tracking code (you can also use %2$s and %3$s). Leave the URL empty if the carrier has no tracking page: the name will be shown without a link."
+msgid ""
+"Define your own carriers. Use %1$s in the URL as a placeholder for the "
+"tracking code (you can also use %2$s and %3$s). Leave the URL empty if the "
+"carrier has no tracking page: the name will be shown without a link."
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:133
@@ -112,8 +95,7 @@ msgstr ""
 msgid "Tracking URL"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:145
-#: includes/Admin/CompaniesPage.php:161
+#: includes/Admin/CompaniesPage.php:145 includes/Admin/CompaniesPage.php:161
 msgid "Remove this company"
 msgstr ""
 
@@ -142,7 +124,9 @@ msgid "Order page message"
 msgstr ""
 
 #: includes/Admin/MessagesPage.php:68
-msgid "Shown on the order details / My Account page. Use the Visual or Text (HTML) tab."
+msgid ""
+"Shown on the order details / My Account page. Use the Visual or Text (HTML) "
+"tab."
 msgstr ""
 
 #: includes/Admin/MessagesPage.php:72
@@ -157,8 +141,7 @@ msgstr ""
 msgid "Available placeholders"
 msgstr ""
 
-#: includes/Admin/OrderListColumn.php:86
-#: includes/Admin/OrderListColumn.php:94
+#: includes/Admin/OrderListColumn.php:86 includes/Admin/OrderListColumn.php:94
 msgid "Tracking"
 msgstr ""
 
@@ -168,8 +151,7 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:75
-#: templates/emails/tracking.php:18
+#: includes/Admin/OrderMetabox.php:75 templates/emails/tracking.php:18
 #: templates/order/tracking.php:19
 msgid "Shipping tracking"
 msgstr ""
@@ -206,85 +188,127 @@ msgstr ""
 msgid "Dispatch date"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:76
-#: includes/Admin/PremiumActivation.php:77
-#: includes/Admin/PremiumActivation.php:94
-#: includes/Admin/PremiumActivation.php:116
+#: includes/Admin/PremiumActivation.php:96
+msgid ""
+"Vanquish Shipping Tracking: your Premium licence is active, but the free "
+"version is installed."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:99
+msgid ""
+"The premium features are not part of this package, so they stay unavailable "
+"until you install the Premium one. This usually happens after taking the "
+"update offered on the Plugins screen: that update comes from WordPress.org, "
+"which only ever serves the free version. Your settings and the tracking "
+"saved on your orders are not affected."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:103
+msgid "How to restore Premium"
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:132
+#: includes/Admin/PremiumActivation.php:133
+#: includes/Admin/PremiumActivation.php:150
+#: includes/Admin/PremiumActivation.php:172
 msgid "Activate Premium"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:119
+#: includes/Admin/PremiumActivation.php:175
 msgid "Already bought Premium? Here is how to get it"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:122
-msgid "Premium is a separate download rather than a key you type in here. This copy is the free version from WordPress.org, and it does not contain the premium features at all — so activating a licence on it would have nothing to unlock. Installing the Premium package takes about two minutes and keeps everything you have set up."
+#: includes/Admin/PremiumActivation.php:178
+msgid ""
+"Premium is a separate download rather than a key you type in here. This copy "
+"is the free version from WordPress.org, and it does not contain the premium "
+"features at all — so activating a licence on it would have nothing to "
+"unlock. Installing the Premium package takes about two minutes and keeps "
+"everything you have set up."
 msgstr ""
 
 #. translators: %s: link to the Freemius user dashboard.
-#: includes/Admin/PremiumActivation.php:130
+#: includes/Admin/PremiumActivation.php:186
 #, php-format
 msgid "Sign in to %s with the email address you used for the purchase."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:136
-msgid "If you converted a CodeCanyon purchase code, use the email address you gave during the conversion."
+#: includes/Admin/PremiumActivation.php:192
+msgid ""
+"If you converted a CodeCanyon purchase code, use the email address you gave "
+"during the conversion."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:139
+#: includes/Admin/PremiumActivation.php:195
 msgid "Download the Premium version of this plugin (a .zip file)."
 msgstr ""
 
 #. translators: %s: the WordPress menu path for uploading a plugin.
-#: includes/Admin/PremiumActivation.php:144
+#: includes/Admin/PremiumActivation.php:200
 #, php-format
 msgid "In WordPress, go to %s and upload that .zip."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:145
+#: includes/Admin/PremiumActivation.php:201
 msgid "Plugins → Add New Plugin → Upload Plugin"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:149
-msgid "WordPress will tell you a version of the plugin is already installed: choose to replace it."
+#: includes/Admin/PremiumActivation.php:205
+msgid ""
+"WordPress will tell you a version of the plugin is already installed: choose "
+"to replace it."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:150
+#: includes/Admin/PremiumActivation.php:207
 msgid "Activate it, then enter your licence key when prompted."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:154
+#: includes/Admin/PremiumActivation.php:210
+msgid ""
+"Do not skip this step: the licence is also what delivers Premium updates. "
+"Without it the only update WordPress can offer is the free version from "
+"WordPress.org, and installing that one would put you back on the free build."
+msgstr ""
+
+#: includes/Admin/PremiumActivation.php:216
 msgid "Nothing is lost in the process."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:155
-msgid "Your settings, your carriers, your messages and the tracking saved on every order all stay exactly where they are: the Premium package is the same plugin with the advanced features included."
+#: includes/Admin/PremiumActivation.php:217
+msgid ""
+"Your settings, your carriers, your messages and the tracking saved on every "
+"order all stay exactly where they are: the Premium package is the same "
+"plugin with the advanced features included."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:160
+#: includes/Admin/PremiumActivation.php:222
 msgid "Open my Freemius account"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:167
+#: includes/Admin/PremiumActivation.php:229
 msgid "Not bought it yet?"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:170
-msgid "Premium adds the in-site shipping timeline, multiple shipments per order, shipping and delivery estimates, the requested delivery date at checkout, bulk import, quick assign and automatic shipment monitoring."
+#: includes/Admin/PremiumActivation.php:232
+msgid ""
+"Premium adds the in-site shipping timeline, multiple shipments per order, "
+"shipping and delivery estimates, the requested delivery date at checkout, "
+"bulk import, quick assign and automatic shipment monitoring."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:175
+#: includes/Admin/PremiumActivation.php:237
 msgid "See the plans"
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:54
-#: includes/Premium/Estimator/RulesPage.php:56
+#: includes/Admin/ProTeasers.php:54 includes/Premium/Estimator/RulesPage.php:56
 #: includes/Premium/Estimator/RulesPage.php:57
 msgid "Shipping estimates"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:56
-msgid "Show customers an estimated shipping date on the product page, in the cart, at checkout and in order emails, calculated from your own rules."
+msgid ""
+"Show customers an estimated shipping date on the product page, in the cart, "
+"at checkout and in order emails, calculated from your own rules."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:58
@@ -303,15 +327,16 @@ msgstr ""
 msgid "A custom text for out-of-stock products."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:66
-#: includes/Premium/DeliveryTimes/Page.php:52
+#: includes/Admin/ProTeasers.php:66 includes/Premium/DeliveryTimes/Page.php:52
 #: includes/Premium/DeliveryTimes/Page.php:53
 #: includes/Premium/DeliveryTimes/Page.php:87
 msgid "Delivery estimates"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:68
-msgid "Attach a delivery time to each shipping method, shown next to the method in the cart and at checkout."
+msgid ""
+"Attach a delivery time to each shipping method, shown next to the method in "
+"the cart and at checkout."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:70
@@ -322,24 +347,25 @@ msgstr ""
 msgid "Reads as \"3–5 days\", \"at least 3 days\" or \"up to 5 days\"."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:72
-#: includes/Admin/ProTeasers.php:84
+#: includes/Admin/ProTeasers.php:72 includes/Admin/ProTeasers.php:84
 msgid "Works in both the block and the classic checkout."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:77
-#: includes/Premium/DeliveryDate/Page.php:53
+#: includes/Admin/ProTeasers.php:77 includes/Premium/DeliveryDate/Page.php:53
 #: includes/Premium/DeliveryDate/Page.php:54
 #: includes/Premium/DeliveryDate/Page.php:92
 msgid "Requested delivery date"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:79
-msgid "Let customers choose the delivery date they prefer, and an optional time slot, while they check out."
+msgid ""
+"Let customers choose the delivery date they prefer, and an optional time "
+"slot, while they check out."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:81
-msgid "You define the window: lead time, latest date, excluded weekdays and dates."
+msgid ""
+"You define the window: lead time, latest date, excluded weekdays and dates."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:82
@@ -347,7 +373,9 @@ msgid "Time slots you define yourself, so no arbitrary time gets through."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:83
-msgid "Shown on the order page and in emails, and editable from the admin order screen."
+msgid ""
+"Shown on the order page and in emails, and editable from the admin order "
+"screen."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:89
@@ -358,7 +386,9 @@ msgid "Bulk import"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:91
-msgid "Import the tracking codes of many orders at once from a CSV file, instead of typing them in one by one."
+msgid ""
+"Import the tracking codes of many orders at once from a CSV file, instead of "
+"typing them in one by one."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:93
@@ -370,7 +400,8 @@ msgid "Imported in batches, with a progress bar."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:95
-msgid "An optional scheduled import that fetches a CSV from a URL you configure."
+msgid ""
+"An optional scheduled import that fetches a CSV from a URL you configure."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:96
@@ -385,7 +416,8 @@ msgid "Quick assign"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:103
-msgid "Fill in the tracking of many orders from a single screen, with one save."
+msgid ""
+"Fill in the tracking of many orders from a single screen, with one save."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:105
@@ -397,20 +429,23 @@ msgid "Apply one carrier to every row at once."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:107
-msgid "A notification toggle per row, and an optional status change after saving."
+msgid ""
+"A notification toggle per row, and an optional status change after saving."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:108
 msgid "Add extra shipments inline, without leaving the screen."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:142
-#: includes/Premium/PremiumSettings.php:167
+#: includes/Admin/ProTeasers.php:142 includes/Premium/PremiumSettings.php:167
 msgid "Shipping timeline"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:143
-msgid "Show the live shipment status (picked up, in transit, out for delivery, delivered) as a timeline on the order page and in emails, rendered by your own site. Bring your own API key from AfterShip, TrackingMore or track123."
+msgid ""
+"Show the live shipment status (picked up, in transit, out for delivery, "
+"delivered) as a timeline on the order page and in emails, rendered by your "
+"own site. Bring your own API key from AfterShip, TrackingMore or track123."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:147
@@ -418,7 +453,10 @@ msgid "Multiple shipments and per-product tracking"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:148
-msgid "Split an order into several parcels, each with its own carrier, tracking number, dispatch date, note and the products it contains, and show each tracking link next to the products it actually covers."
+msgid ""
+"Split an order into several parcels, each with its own carrier, tracking "
+"number, dispatch date, note and the products it contains, and show each "
+"tracking link next to the products it actually covers."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:152
@@ -426,7 +464,10 @@ msgid "\"Order shipped\" notification email"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:153
-msgid "Send customers a dedicated shipping notification, configured under WooCommerce → Settings → Emails like every other WooCommerce email, with a per-shipment toggle so you decide when it goes out."
+msgid ""
+"Send customers a dedicated shipping notification, configured under "
+"WooCommerce → Settings → Emails like every other WooCommerce email, with a "
+"per-shipment toggle so you decide when it goes out."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:99
@@ -451,7 +492,9 @@ msgid "Show tracking on statuses"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:123
-msgid "Show the tracking info only when the order has one of these statuses. Leave them all off to always show it."
+msgid ""
+"Show the tracking info only when the order has one of these statuses. Leave "
+"them all off to always show it."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:134
@@ -467,7 +510,10 @@ msgid "Position in emails"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:148
-msgid "Where the tracking appears inside the order emails. Before the table puts it at the top, which is usually what a customer is looking for in a shipping email."
+msgid ""
+"Where the tracking appears inside the order emails. Before the table puts it "
+"at the top, which is usually what a customer is looking for in a shipping "
+"email."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:153
@@ -478,13 +524,16 @@ msgstr ""
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:186
-#: includes/Admin/SettingsPage.php:205
+#: includes/Admin/SettingsPage.php:186 includes/Admin/SettingsPage.php:205
 msgid "Reset settings"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:189
-msgid "Deletes every setting of this plugin and returns it to its defaults: general options, message templates, custom carriers, enabled carriers, and — with the premium version — providers and API keys, estimate rules, delivery options and import settings."
+msgid ""
+"Deletes every setting of this plugin and returns it to its defaults: general "
+"options, message templates, custom carriers, enabled carriers, and — with "
+"the premium version — providers and API keys, estimate rules, delivery "
+"options and import settings."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:193
@@ -492,7 +541,9 @@ msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:194
-msgid "Carriers, tracking numbers and dispatch dates stay on every order, exactly as they are. Only the configuration is cleared, and it cannot be undone."
+msgid ""
+"Carriers, tracking numbers and dispatch dates stay on every order, exactly "
+"as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:200
@@ -500,7 +551,9 @@ msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
 #: includes/Com/Locale.php:278
-msgid "Multilingual site detected: fill in the texts for each language. Empty fields fall back to the default."
+msgid ""
+"Multilingual site detected: fill in the texts for each language. Empty "
+"fields fall back to the default."
 msgstr ""
 
 #: includes/Com/Messages.php:169
@@ -528,20 +581,22 @@ msgid "The dispatch date set on the order"
 msgstr ""
 
 #: includes/Com/Messages.php:209
-msgid "Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]\" target=\"_blank\" rel=\"noopener noreferrer\">[tracking_number]</a>"
+msgid ""
+"Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">[tracking_number]</a>"
 msgstr ""
 
 #: includes/Com/Messages.php:218
-msgid "Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]\">[tracking_number]</a>"
+msgid ""
+"Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]"
+"\">[tracking_number]</a>"
 msgstr ""
 
-#: includes/Com/ProTeaser.php:98
-#: includes/Com/ProTeaser.php:138
+#: includes/Com/ProTeaser.php:98 includes/Com/ProTeaser.php:138
 msgid "Premium feature"
 msgstr ""
 
-#: includes/Com/ProTeaser.php:104
-#: includes/Com/ProTeaser.php:158
+#: includes/Com/ProTeaser.php:104 includes/Com/ProTeaser.php:158
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -562,7 +617,9 @@ msgid "Too many attempts. Please try again later."
 msgstr ""
 
 #: includes/Com/Shortcodes.php:117
-msgid "We could not find that order. Please check the order number and the billing email address."
+msgid ""
+"We could not find that order. Please check the order number and the billing "
+"email address."
 msgstr ""
 
 #: includes/Com/Shortcodes.php:140
@@ -596,7 +653,9 @@ msgid "Additional shipments"
 msgstr ""
 
 #: includes/Premium/AdditionalShipments.php:304
-msgid "Add a shipment for each parcel sent separately. Every shipment is shown to the customer with its own tracking link and timeline."
+msgid ""
+"Add a shipment for each parcel sent separately. Every shipment is shown to "
+"the customer with its own tracking link and timeline."
 msgstr ""
 
 #: includes/Premium/AdditionalShipments.php:314
@@ -633,7 +692,9 @@ msgid "Import a CSV"
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:135
-msgid "One row per shipment. An order with more than one parcel simply has several rows with the same order_id."
+msgid ""
+"One row per shipment. An order with more than one parcel simply has several "
+"rows with the same order_id."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:139
@@ -649,7 +710,9 @@ msgid "Required. The WooCommerce order number."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:144
-msgid "Carrier name or slug (e.g. UPS or ups), or a custom company. Names and slugs are listed under Shipping companies."
+msgid ""
+"Carrier name or slug (e.g. UPS or ups), or a custom company. Names and slugs "
+"are listed under Shipping companies."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:146
@@ -661,7 +724,9 @@ msgid "Optional. Any date, e.g. 2026-07-14."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:148
-msgid "Optional. A note shown to the customer. Wrap it in double quotes if it contains commas."
+msgid ""
+"Optional. A note shown to the customer. Wrap it in double quotes if it "
+"contains commas."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:149
@@ -685,7 +750,9 @@ msgid "Scheduled import"
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:175
-msgid "Automatically fetch a CSV from a URL and import it on a schedule — for a feed published by your warehouse or fulfilment service."
+msgid ""
+"Automatically fetch a CSV from a URL and import it on a schedule — for a "
+"feed published by your warehouse or fulfilment service."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:182
@@ -730,8 +797,7 @@ msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:241
 #: includes/Premium/BulkImport/BulkImportPage.php:293
-#: includes/Premium/PremiumSettings.php:292
-#: includes/Premium/Timeline.php:160
+#: includes/Premium/PremiumSettings.php:292 includes/Premium/Timeline.php:160
 msgid "Not allowed."
 msgstr ""
 
@@ -752,7 +818,8 @@ msgid "The file could not be read."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:270
-msgid "No valid rows were found. Check the header row and that order_id is present."
+msgid ""
+"No valid rows were found. Check the header row and that order_id is present."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:300
@@ -807,7 +874,11 @@ msgid "— No preference —"
 msgstr ""
 
 #: includes/Premium/DeliveryDate/Page.php:94
-msgid "Let customers choose a preferred delivery date (and optionally a time slot) during checkout — in both the block and the classic checkout. Only the valid days in the window below are offered, and WooCommerce shows the choice on the order, the emails and the account."
+msgid ""
+"Let customers choose a preferred delivery date (and optionally a time slot) "
+"during checkout — in both the block and the classic checkout. Only the valid "
+"days in the window below are offered, and WooCommerce shows the choice on "
+"the order, the emails and the account."
 msgstr ""
 
 #: includes/Premium/DeliveryDate/Page.php:98
@@ -921,7 +992,10 @@ msgid "Delivery estimates for shipping methods"
 msgstr ""
 
 #: includes/Premium/DeliveryTimes/Page.php:95
-msgid "Set an estimated delivery time (in days) for each shipping method. It is added to the method label at cart and checkout (works in both the block and the classic checkout)."
+msgid ""
+"Set an estimated delivery time (in days) for each shipping method. It is "
+"added to the method label at cart and checkout (works in both the block and "
+"the classic checkout)."
 msgstr ""
 
 #: includes/Premium/DeliveryTimes/Page.php:99
@@ -976,7 +1050,9 @@ msgid "Delivery:"
 msgstr ""
 
 #: includes/Premium/DeliveryTimes/Page.php:124
-msgid "Shown before the estimate, e.g. \"Delivery: 3–5 days\". Leave empty for no prefix."
+msgid ""
+"Shown before the estimate, e.g. \"Delivery: 3–5 days\". Leave empty for no "
+"prefix."
 msgstr ""
 
 #: includes/Premium/DeliveryTimes/Page.php:153
@@ -1041,7 +1117,13 @@ msgid "Shipping estimates for products"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:111
-msgid "Show customers an estimated shipping (dispatch) date per product, computed from when you ship. For a delivery-time estimate shown under each shipping method at checkout, see Delivery estimates. Rules are matched most-specific first: a rule that targets a product wins over one that targets a category, which wins over a tag, which wins over a rule with no targeting (the default)."
+msgid ""
+"Show customers an estimated shipping (dispatch) date per product, computed "
+"from when you ship. For a delivery-time estimate shown under each shipping "
+"method at checkout, see Delivery estimates. Rules are matched most-specific "
+"first: a rule that targets a product wins over one that targets a category, "
+"which wins over a tag, which wins over a rule with no targeting (the "
+"default)."
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:122
@@ -1073,7 +1155,8 @@ msgid "Position:"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:179
-msgid "You can also place it anywhere with the [vanstr_estimated_date] shortcode."
+msgid ""
+"You can also place it anywhere with the [vanstr_estimated_date] shortcode."
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:183
@@ -1097,7 +1180,9 @@ msgid "When out of stock"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:194
-msgid "Shown instead of the date when a product is out of stock, so you never promise a date it cannot meet. Leave empty to show nothing."
+msgid ""
+"Shown instead of the date when a product is out of stock, so you never "
+"promise a date it cannot meet. Leave empty to show nothing."
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:198
@@ -1133,7 +1218,8 @@ msgid "Applies to"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:286
-msgid "Leave everything below empty to make this the default rule for all products."
+msgid ""
+"Leave everything below empty to make this the default rule for all products."
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:290
@@ -1226,11 +1312,14 @@ msgid "Product table"
 msgstr ""
 
 #: includes/Premium/ItemTracking.php:83
-msgid "Show the tracking link next to each product in the order details and emails"
+msgid ""
+"Show the tracking link next to each product in the order details and emails"
 msgstr ""
 
 #: includes/Premium/ItemTracking.php:84
-msgid "Only affects shipments assigned to specific items. Turn it off to rely on the tracking message or the timeline alone."
+msgid ""
+"Only affects shipments assigned to specific items. Turn it off to rely on "
+"the tracking message or the timeline alone."
 msgstr ""
 
 #. translators: 1: carrier name, 2: tracking number.
@@ -1240,8 +1329,7 @@ msgctxt "carrier and tracking number"
 msgid "%1$s – %2$s"
 msgstr ""
 
-#: includes/Premium/ItemTracking.php:237
-#: includes/Premium/ItemTracking.php:291
+#: includes/Premium/ItemTracking.php:237 includes/Premium/ItemTracking.php:291
 msgid "Tracking:"
 msgstr ""
 
@@ -1250,7 +1338,9 @@ msgid "Shipment needs attention (admin)"
 msgstr ""
 
 #: includes/Premium/Monitor/AlertEmail.php:58
-msgid "Sent to you, not the customer, when a tracked shipment reports a problem or stops moving."
+msgid ""
+"Sent to you, not the customer, when a tracked shipment reports a problem or "
+"stops moving."
 msgstr ""
 
 #: includes/Premium/Monitor/AlertEmail.php:85
@@ -1304,7 +1394,10 @@ msgid "Shipment monitoring"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:83
-msgid "Check your tracked shipments on a schedule and act on what changes: tell customers when their parcel is about to arrive, and tell yourself when one is in trouble. Requires a tracking provider with an API key."
+msgid ""
+"Check your tracked shipments on a schedule and act on what changes: tell "
+"customers when their parcel is about to arrive, and tell yourself when one "
+"is in trouble. Requires a tracking provider with an API key."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:88
@@ -1316,7 +1409,9 @@ msgid "Check tracked shipments automatically"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:94
-msgid "Each check spends one request of your provider quota per shipment still on its way. Delivered parcels are never checked again."
+msgid ""
+"Each check spends one request of your provider quota per shipment still on "
+"its way. Delivered parcels are never checked again."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:110
@@ -1324,7 +1419,9 @@ msgid "Tell the customer when"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:119
-msgid "Wording and branding are in WooCommerce → Settings → Emails → \"Shipment status update\". Each status is announced once per shipment, never twice."
+msgid ""
+"Wording and branding are in WooCommerce → Settings → Emails → \"Shipment "
+"status update\". Each status is announced once per shipment, never twice."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:125
@@ -1342,7 +1439,9 @@ msgid "A shipment has not moved for %s days"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:142
-msgid "Sent to you, not to the customer. The recipient is set in WooCommerce → Settings → Emails → \"Shipment needs attention\"."
+msgid ""
+"Sent to you, not to the customer. The recipient is set in WooCommerce → "
+"Settings → Emails → \"Shipment needs attention\"."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:148
@@ -1350,7 +1449,9 @@ msgid "Stop watching after"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:152
-msgid "Orders older than this are left alone, so a parcel that never reported delivery does not keep consuming your quota forever."
+msgid ""
+"Orders older than this are left alone, so a parcel that never reported "
+"delivery does not keep consuming your quota forever."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:157
@@ -1362,7 +1463,8 @@ msgid "Save and check now"
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:166
-msgid "Monitoring is off: tick \"Check tracked shipments automatically\" above."
+msgid ""
+"Monitoring is off: tick \"Check tracked shipments automatically\" above."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:167
@@ -1370,11 +1472,15 @@ msgid "Nothing is selected to report, so the schedule stays idle."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:168
-msgid "No tracking provider configured. Choose one and save its API key in the Shipping timeline section above."
+msgid ""
+"No tracking provider configured. Choose one and save its API key in the "
+"Shipping timeline section above."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:169
-msgid "No orders to check: none within the age limit have a tracking number, or they are all cancelled or refunded."
+msgid ""
+"No orders to check: none within the age limit have a tracking number, or "
+"they are all cancelled or refunded."
 msgstr ""
 
 #. translators: 1: shipments polled, 2: shipments recorded for the first time, 3: shipments whose status changed, 4: shipments skipped.
@@ -1388,7 +1494,9 @@ msgid "Nothing was announced: no events are selected yet."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:196
-msgid "Runs one pass immediately instead of waiting for the schedule. \"Skipped\" counts shipments already delivered, which are never polled again."
+msgid ""
+"Runs one pass immediately instead of waiting for the schedule. \"Skipped\" "
+"counts shipments already delivered, which are never polled again."
 msgstr ""
 
 #: includes/Premium/Monitor/Monitor.php:110
@@ -1399,18 +1507,15 @@ msgstr ""
 msgid "Every 6 hours (Shipping Tracking)"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:41
-#: includes/Premium/Shipment.php:153
+#: includes/Premium/Monitor/Settings.php:41 includes/Premium/Shipment.php:153
 msgid "Out for delivery"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:42
-#: includes/Premium/Shipment.php:155
+#: includes/Premium/Monitor/Settings.php:42 includes/Premium/Shipment.php:155
 msgid "Available for pickup"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:43
-#: includes/Premium/Shipment.php:156
+#: includes/Premium/Monitor/Settings.php:43 includes/Premium/Shipment.php:156
 msgid "Delivered"
 msgstr ""
 
@@ -1435,7 +1540,10 @@ msgid "Shipment status update"
 msgstr ""
 
 #: includes/Premium/Monitor/StatusEmail.php:53
-msgid "Sent to the customer when a tracked shipment reaches one of the statuses selected in Shipping Tracking → Settings. The tracking block inside the email comes from Shipping Tracking → Messages."
+msgid ""
+"Sent to the customer when a tracked shipment reaches one of the statuses "
+"selected in Shipping Tracking → Settings. The tracking block inside the "
+"email comes from Shipping Tracking → Messages."
 msgstr ""
 
 #: includes/Premium/Monitor/StatusEmail.php:99
@@ -1461,7 +1569,9 @@ msgid "Order shipped"
 msgstr ""
 
 #: includes/Premium/Notification/ShipmentEmail.php:42
-msgid "Sent to the customer when you tick \"Send notification\" on a shipment in the order."
+msgid ""
+"Sent to the customer when you tick \"Send notification\" on a shipment in "
+"the order."
 msgstr ""
 
 #: includes/Premium/Notification/ShipmentEmail.php:58
@@ -1481,7 +1591,10 @@ msgid "Enter and save the API key first."
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:169
-msgid "Show the shipment status as a timeline on your site. Choose a tracking service and enter your own API key — the requests go straight from your site to that service."
+msgid ""
+"Show the shipment status as a timeline on your site. Choose a tracking "
+"service and enter your own API key — the requests go straight from your site "
+"to that service."
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:174
@@ -1501,7 +1614,9 @@ msgid "Show the tracking timeline on orders and emails"
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:191
-msgid "Turn this off to temporarily hide the timeline without removing your provider or API key."
+msgid ""
+"Turn this off to temporarily hide the timeline without removing your "
+"provider or API key."
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:196
@@ -1509,7 +1624,10 @@ msgid "Events shown"
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:199
-msgid "How many of the most recent tracking events to show. The older ones are folded into a \"show earlier updates\" toggle, so a long history stays readable."
+msgid ""
+"How many of the most recent tracking events to show. The older ones are "
+"folded into a \"show earlier updates\" toggle, so a long history stays "
+"readable."
 msgstr ""
 
 #. translators: %s: provider name.
@@ -1531,7 +1649,9 @@ msgid "No API key saved for this provider yet."
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:311
-msgid "The provider did not answer. Check the API key and that the plan allows API access."
+msgid ""
+"The provider did not answer. Check the API key and that the plan allows API "
+"access."
 msgstr ""
 
 #. translators: %s: provider name.
@@ -1557,7 +1677,8 @@ msgid "Remove"
 msgstr ""
 
 #: includes/Premium/QuickAssign/QuickAssignPage.php:185
-msgid "Fill in the tracking of several orders at once, then save them all together."
+msgid ""
+"Fill in the tracking of several orders at once, then save them all together."
 msgstr ""
 
 #. translators: %d: number of orders.
@@ -1602,7 +1723,9 @@ msgid "Leave unchanged"
 msgstr ""
 
 #: includes/Premium/QuickAssign/QuickAssignPage.php:297
-msgid "Only the orders you actually changed are affected. WooCommerce sends its own status email."
+msgid ""
+"Only the orders you actually changed are affected. WooCommerce sends its own "
+"status email."
 msgstr ""
 
 #: includes/Premium/QuickAssign/QuickAssignPage.php:301
@@ -1661,8 +1784,7 @@ msgstr ""
 msgid "Loading tracking details…"
 msgstr ""
 
-#: includes/Premium/Timeline.php:150
-#: includes/Premium/Timeline.php:175
+#: includes/Premium/Timeline.php:150 includes/Premium/Timeline.php:175
 #: includes/Premium/Timeline.php:181
 msgid "No tracking details available."
 msgstr ""
@@ -1746,6 +1868,39 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: vanquish-shipping-tracking-for-woocommerce.php:157
-msgid "Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be installed and active."
+#: vanquish-shipping-tracking-for-woocommerce.php:51
+msgid ""
+"Two copies of Vanquish Shipping Tracking for WooCommerce are installed — the "
+"free one and the Premium one, which live in separate folders. Only one of "
+"them is running. Deactivate and delete the copy you do not want to keep."
+msgstr ""
+
+#: vanquish-shipping-tracking-for-woocommerce.php:197
+msgid ""
+"Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be "
+"installed and active."
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Vanquish Shipping Tracking for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid ""
+"https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Add shipping tracking numbers to WooCommerce orders and emails, and link "
+"customers to the carrier tracking page. Premium adds an in-site shipping "
+"timeline, delivery date estimates and more."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Vanquish"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://vanquishplugins.com/"
 msgstr ""

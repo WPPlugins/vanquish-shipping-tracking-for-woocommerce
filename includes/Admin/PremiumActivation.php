@@ -49,6 +49,62 @@ class PremiumActivation {
 		// the premium build, so it is where someone who has bought will look
 		// first, out of habit.
 		add_filter( 'plugin_action_links_' . VANSTR_BASENAME, array( $this, 'action_link' ) );
+
+		add_action( 'admin_notices', array( $this, 'downgraded_notice' ) );
+	}
+
+	/**
+	 * Tell a paying customer that they are running the free build.
+	 *
+	 * Both packages share the WordPress.org slug, and the SDK only replaces the
+	 * .org entry in the updates transient once it finds a newer premium version
+	 * — which it can only look up with an active licence. Without one, what
+	 * WordPress offers on a premium install is the free build from .org, and
+	 * taking that update silently overwrites Premium with Free. Every premium
+	 * menu disappears at once with nothing to explain it: the first customer it
+	 * happened to reported it as "a totally different plugin".
+	 *
+	 * The licence lives in the options rather than in the package, so the free
+	 * build can still see it and name what happened. Deliberately not
+	 * dismissible: this is a plugin someone is paying for, running without the
+	 * features they are paying for, and that is not a state to let anyone settle
+	 * into — the link ends it in two minutes.
+	 *
+	 * @return void
+	 */
+	public function downgraded_notice() {
+		if ( ! function_exists( 'vanstr_fs' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		// is_paying(): registered, on a paid plan, licence currently valid. An
+		// expired licence is left alone — that merchant needs to renew, which is
+		// a different conversation and one Freemius is already having with them.
+		if ( ! vanstr_fs()->is_paying() ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen is open, not acting on input.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+		if ( self::SLUG === $page ) {
+			return;
+		}
+		?>
+		<div class="notice notice-warning">
+			<p>
+				<strong><?php esc_html_e( 'Vanquish Shipping Tracking: your Premium licence is active, but the free version is installed.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></strong>
+			</p>
+			<p>
+				<?php esc_html_e( 'The premium features are not part of this package, so they stay unavailable until you install the Premium one. This usually happens after taking the update offered on the Plugins screen: that update comes from WordPress.org, which only ever serves the free version. Your settings and the tracking saved on your orders are not affected.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+			</p>
+			<p>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ); ?>" class="button button-primary">
+					<?php esc_html_e( 'How to restore Premium', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+				</a>
+			</p>
+		</div>
+		<?php
 	}
 
 	/**
@@ -128,7 +184,7 @@ class PremiumActivation {
 						printf(
 							/* translators: %s: link to the Freemius user dashboard. */
 							esc_html__( 'Sign in to %s with the email address you used for the purchase.', 'vanquish-shipping-tracking-for-woocommerce' ),
-							'<a href="https://users.freemius.com" target="_blank" rel="noopener"><strong>users.freemius.com</strong></a>'
+							'<a href="https://customers.freemius.com" target="_blank" rel="noopener"><strong>customers.freemius.com</strong></a>'
 						);
 						?>
 						<br />
@@ -147,7 +203,13 @@ class PremiumActivation {
 						?>
 					</li>
 					<li><?php esc_html_e( 'WordPress will tell you a version of the plugin is already installed: choose to replace it.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></li>
-					<li><?php esc_html_e( 'Activate it, then enter your licence key when prompted.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></li>
+					<li>
+						<?php esc_html_e( 'Activate it, then enter your licence key when prompted.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+						<br />
+						<span style="color:#646970;">
+							<?php esc_html_e( 'Do not skip this step: the licence is also what delivers Premium updates. Without it the only update WordPress can offer is the free version from WordPress.org, and installing that one would put you back on the free build.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+						</span>
+					</li>
 				</ol>
 
 				<p style="max-width:700px;font-size:14px;">
@@ -156,7 +218,7 @@ class PremiumActivation {
 				</p>
 
 				<p style="margin-bottom:0;">
-					<a href="https://users.freemius.com" class="button button-primary" target="_blank" rel="noopener">
+					<a href="https://customers.freemius.com" class="button button-primary" target="_blank" rel="noopener">
 						<?php esc_html_e( 'Open my Freemius account', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
 					</a>
 				</p>

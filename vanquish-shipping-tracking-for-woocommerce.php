@@ -4,7 +4,7 @@
  * Plugin Name:          Vanquish Shipping Tracking for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/
  * Description:          Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more.
- * Version:              1.0.9
+ * Version:              1.0.10
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,9 +25,34 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly.
 }
 // ---------------------------------------------------------------------------
+// Another copy already running?
+// ---------------------------------------------------------------------------
+// Freemius keeps the Premium package in its own directory (<slug>-premium), so
+// both builds can sit in wp-content/plugins at the same time — which is exactly
+// what happens when someone who owns Premium installs the free version from
+// WordPress.org. The SDK handles that by deactivating the other version on
+// activation, but it never gets the chance: WordPress includes this file inside
+// plugin_sandbox_scrape() before any hook runs, and redeclaring the functions
+// below while the other copy is loaded is a fatal error. The activation is then
+// rolled back with nothing but "the plugin triggered a fatal error" to go on.
+//
+// Bailing out keeps the file harmless when it is loaded a second time, so the
+// activation completes and the SDK can do its own swap.
+if ( defined( 'VANSTR_VERSION' ) ) {
+    add_action( 'admin_notices', function () {
+        if ( !current_user_can( 'activate_plugins' ) ) {
+            return;
+        }
+        echo '<div class="notice notice-warning"><p>';
+        echo esc_html__( 'Two copies of Vanquish Shipping Tracking for WooCommerce are installed — the free one and the Premium one, which live in separate folders. Only one of them is running. Deactivate and delete the copy you do not want to keep.', 'vanquish-shipping-tracking-for-woocommerce' );
+        echo '</p></div>';
+    } );
+    return;
+}
+// ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-define( 'VANSTR_VERSION', '1.0.9' );
+define( 'VANSTR_VERSION', '1.0.10' );
 define( 'VANSTR_FILE', __FILE__ );
 define( 'VANSTR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VANSTR_URL', plugin_dir_url( __FILE__ ) );
@@ -116,26 +141,36 @@ add_action( 'before_woocommerce_init', function () {
 // Bootstrap
 // ---------------------------------------------------------------------------
 add_action( 'plugins_loaded', 'vanstr_bootstrap' );
-/**
- * Boot the plugin once all plugins are loaded.
- */
-function vanstr_bootstrap() {
-    if ( !class_exists( 'WooCommerce' ) ) {
-        add_action( 'admin_notices', 'vanstr_notice_missing_woocommerce' );
-        return;
+// The function_exists() wrappers are what actually make a second load of this
+// file survivable, and the early return above is not enough on its own: PHP
+// binds unconditional top-level functions while it COMPILES the file, so the
+// redeclare would be fatal before a single statement had run. Declared inside a
+// conditional they are bound at run time instead, which the return never
+// reaches. Anything added below needs the same treatment.
+if ( !function_exists( 'vanstr_bootstrap' ) ) {
+    /**
+     * Boot the plugin once all plugins are loaded.
+     */
+    function vanstr_bootstrap() {
+        if ( !class_exists( 'WooCommerce' ) ) {
+            add_action( 'admin_notices', 'vanstr_notice_missing_woocommerce' );
+            return;
+        }
+        \Vanquish\ShippingTracking\Plugin::instance()->run();
     }
-    \Vanquish\ShippingTracking\Plugin::instance()->run();
-}
 
-/**
- * Admin notice shown when WooCommerce is not active.
- */
-function vanstr_notice_missing_woocommerce() {
-    echo '<div class="notice notice-error"><p>';
-    echo esc_html__( 'Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be installed and active.', 'vanquish-shipping-tracking-for-woocommerce' );
-    echo '</p></div>';
 }
+if ( !function_exists( 'vanstr_notice_missing_woocommerce' ) ) {
+    /**
+     * Admin notice shown when WooCommerce is not active.
+     */
+    function vanstr_notice_missing_woocommerce() {
+        echo '<div class="notice notice-error"><p>';
+        echo esc_html__( 'Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be installed and active.', 'vanquish-shipping-tracking-for-woocommerce' );
+        echo '</p></div>';
+    }
 
+}
 /**
  * Clean up on uninstall (Freemius after_uninstall hook).
  *
@@ -150,15 +185,18 @@ function vanstr_notice_missing_woocommerce() {
  * otherwise keep firing for a plugin that is no longer installed, and the
  * transients, which are just caches that would expire on their own anyway.
  */
-function vanstr_uninstall_cleanup() {
-    global $wpdb;
-    // Scheduled events: an orphan cron entry for a removed plugin is a bug,
-    // not data. Every scheduled hook the plugin registers must be listed here.
-    wp_clear_scheduled_hook( 'vanstr_bulk_import_run' );
-    wp_clear_scheduled_hook( 'vanstr_monitor_run' );
-    // Leftover transients (provider cache, import batches, rate limiting). They
-    // all use the vanstr_ prefix and would otherwise expire on their own; this
-    // just removes them right away.
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup at uninstall, no API for prefix deletes.
-    $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_vanstr\\_%' OR option_name LIKE '\\_transient\\_timeout\\_vanstr\\_%'" );
+if ( !function_exists( 'vanstr_uninstall_cleanup' ) ) {
+    function vanstr_uninstall_cleanup() {
+        global $wpdb;
+        // Scheduled events: an orphan cron entry for a removed plugin is a bug,
+        // not data. Every scheduled hook the plugin registers must be listed here.
+        wp_clear_scheduled_hook( 'vanstr_bulk_import_run' );
+        wp_clear_scheduled_hook( 'vanstr_monitor_run' );
+        // Leftover transients (provider cache, import batches, rate limiting). They
+        // all use the vanstr_ prefix and would otherwise expire on their own; this
+        // just removes them right away.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup at uninstall, no API for prefix deletes.
+        $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_vanstr\\_%' OR option_name LIKE '\\_transient\\_timeout\\_vanstr\\_%'" );
+    }
+
 }
