@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-08-17 16:28+0200\n"
+"POT-Creation-Date: 2026-08-18 19:50+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -63,9 +63,9 @@ msgstr ""
 msgid "All carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:117 includes/Admin/OrderMetabox.php:120
-#: includes/Premium/AdditionalShipments.php:395
-#: includes/Premium/QuickAssign/QuickAssignPage.php:143
+#: includes/Admin/CompaniesPage.php:117 includes/Admin/OrderMetabox.php:127
+#: includes/Premium/AdditionalShipments.php:396
+#: includes/Premium/QuickAssign/QuickAssignPage.php:145
 msgid "Custom companies"
 msgstr ""
 
@@ -151,40 +151,40 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:75 templates/emails/tracking.php:18
+#: includes/Admin/OrderMetabox.php:82 templates/emails/tracking.php:18
 #: templates/order/tracking.php:19
 msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:116
-#: includes/Premium/AdditionalShipments.php:336
-#: includes/Premium/QuickAssign/QuickAssignPage.php:222
+#: includes/Admin/OrderMetabox.php:123
+#: includes/Premium/AdditionalShipments.php:337
+#: includes/Premium/QuickAssign/QuickAssignPage.php:224
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:118
-#: includes/Premium/AdditionalShipments.php:393
-#: includes/Premium/QuickAssign/QuickAssignPage.php:115
+#: includes/Admin/OrderMetabox.php:125
+#: includes/Premium/AdditionalShipments.php:394
+#: includes/Premium/QuickAssign/QuickAssignPage.php:117
 msgid "— Select a carrier —"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:127
-#: includes/Premium/AdditionalShipments.php:402
-#: includes/Premium/QuickAssign/QuickAssignPage.php:157
+#: includes/Admin/OrderMetabox.php:134
+#: includes/Premium/AdditionalShipments.php:403
+#: includes/Premium/QuickAssign/QuickAssignPage.php:159
 msgid "Carriers"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:136
-#: includes/Premium/AdditionalShipments.php:341
-#: includes/Premium/QuickAssign/QuickAssignPage.php:223
+#: includes/Admin/OrderMetabox.php:143
+#: includes/Premium/AdditionalShipments.php:342
+#: includes/Premium/QuickAssign/QuickAssignPage.php:225
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:141
-#: includes/Premium/AdditionalShipments.php:346
-#: includes/Premium/QuickAssign/QuickAssignPage.php:224
+#: includes/Admin/OrderMetabox.php:148
+#: includes/Premium/AdditionalShipments.php:347
+#: includes/Premium/QuickAssign/QuickAssignPage.php:226
 msgid "Dispatch date"
 msgstr ""
 
@@ -409,9 +409,9 @@ msgid "Can change the order status and notify customers as it goes."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:101
-#: includes/Premium/QuickAssign/QuickAssignPage.php:68
 #: includes/Premium/QuickAssign/QuickAssignPage.php:69
-#: includes/Premium/QuickAssign/QuickAssignPage.php:184
+#: includes/Premium/QuickAssign/QuickAssignPage.php:70
+#: includes/Premium/QuickAssign/QuickAssignPage.php:186
 msgid "Quick assign"
 msgstr ""
 
@@ -626,44 +626,44 @@ msgstr ""
 msgid "No tracking information is available for this order yet."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:212
+#: includes/Premium/AdditionalShipments.php:213
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:213
+#: includes/Premium/AdditionalShipments.php:214
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:276
-#: includes/Premium/AdditionalShipments.php:351
+#: includes/Premium/AdditionalShipments.php:277
+#: includes/Premium/AdditionalShipments.php:352
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:281
-#: includes/Premium/AdditionalShipments.php:356
+#: includes/Premium/AdditionalShipments.php:282
+#: includes/Premium/AdditionalShipments.php:357
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:283
+#: includes/Premium/AdditionalShipments.php:284
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:302
+#: includes/Premium/AdditionalShipments.php:303
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:304
+#: includes/Premium/AdditionalShipments.php:305
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:314
+#: includes/Premium/AdditionalShipments.php:315
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:374
-#: includes/Premium/QuickAssign/QuickAssignPage.php:562
+#: includes/Premium/AdditionalShipments.php:375
+#: includes/Premium/QuickAssign/QuickAssignPage.php:564
 msgid "Remove this shipment"
 msgstr ""
 
@@ -842,13 +842,13 @@ msgstr ""
 msgid "Order %s had nothing to import."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/AdminOrder.php:70
+#: includes/Premium/DeliveryDate/AdminOrder.php:72
 #: includes/Premium/DeliveryDate/Display.php:86
 #: includes/Premium/DeliveryDate/Display.php:108
 msgid "Requested delivery"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/AdminOrder.php:82
+#: includes/Premium/DeliveryDate/AdminOrder.php:84
 msgid "— None —"
 msgstr ""
 
@@ -1672,83 +1672,83 @@ msgstr ""
 msgid "Copy the API key from your TrackingMore account (Settings → API keys)."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:116
+#: includes/Premium/QuickAssign/QuickAssignPage.php:118
 msgid "Remove"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:185
+#: includes/Premium/QuickAssign/QuickAssignPage.php:187
 msgid ""
 "Fill in the tracking of several orders at once, then save them all together."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/Premium/QuickAssign/QuickAssignPage.php:193
+#: includes/Premium/QuickAssign/QuickAssignPage.php:195
 #, php-format
 msgid "%d order updated."
 msgid_plural "%d orders updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:207
+#: includes/Premium/QuickAssign/QuickAssignPage.php:209
 msgid "No orders match these filters."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:212
+#: includes/Premium/QuickAssign/QuickAssignPage.php:214
 msgid "Set this carrier on every row:"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:220
+#: includes/Premium/QuickAssign/QuickAssignPage.php:222
 msgid "Order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:221
+#: includes/Premium/QuickAssign/QuickAssignPage.php:223
 #: templates/premium/emails/shipment-alert.php:52
 msgid "Customer"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:225
+#: includes/Premium/QuickAssign/QuickAssignPage.php:227
 msgid "Notify"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:272
+#: includes/Premium/QuickAssign/QuickAssignPage.php:274
 msgid "+ Add a shipment to this order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:288
+#: includes/Premium/QuickAssign/QuickAssignPage.php:290
 msgid "After saving, set these orders to:"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:290
+#: includes/Premium/QuickAssign/QuickAssignPage.php:292
 msgid "Leave unchanged"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:297
+#: includes/Premium/QuickAssign/QuickAssignPage.php:299
 msgid ""
 "Only the orders you actually changed are affected. WooCommerce sends its own "
 "status email."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:301
+#: includes/Premium/QuickAssign/QuickAssignPage.php:303
 msgid "Save tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:514
+#: includes/Premium/QuickAssign/QuickAssignPage.php:516
 msgid "Any status"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:520
+#: includes/Premium/QuickAssign/QuickAssignPage.php:522
 msgid "Search orders…"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:523
+#: includes/Premium/QuickAssign/QuickAssignPage.php:525
 msgid "Only orders without tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:526
+#: includes/Premium/QuickAssign/QuickAssignPage.php:528
 msgid "Filter"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:550
+#: includes/Premium/QuickAssign/QuickAssignPage.php:552
 msgid "Extra shipment"
 msgstr ""
 

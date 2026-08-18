@@ -8,6 +8,8 @@
 namespace Vanquish\ShippingTracking\Admin;
 
 use Vanquish\ShippingTracking\Com\Carriers;
+use Vanquish\ShippingTracking\Com\AdminAssets;
+use Vanquish\ShippingTracking\Com\DateField;
 use Vanquish\ShippingTracking\Com\CustomCompanies;
 use Vanquish\ShippingTracking\Com\Order;
 
@@ -57,6 +59,11 @@ class OrderMetabox {
 			array(),
 			VANSTR_VERSION
 		);
+
+		// Every date field on this screen comes from DateField, including the
+		// premium ones (extra shipments, requested delivery date), so the picker
+		// is loaded once here for the whole screen.
+		AdminAssets::enqueue_datepicker();
 	}
 
 	/**
@@ -139,7 +146,7 @@ class OrderMetabox {
 
 			<p class="form-field">
 				<label for="vanstr_dispatch_date"><?php esc_html_e( 'Dispatch date', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<input type="date" id="vanstr_dispatch_date" name="vanstr_dispatch_date" value="<?php echo esc_attr( $current_dispatch ); ?>" />
+				<?php DateField::render( 'vanstr_dispatch_date', $current_dispatch, array( 'id' => 'vanstr_dispatch_date' ) ); ?>
 			</p>
 
 			<?php
@@ -210,8 +217,11 @@ class OrderMetabox {
 		$carrier         = isset( $input['vanstr_carrier'] )
 			? sanitize_text_field( $input['vanstr_carrier'] )
 			: '';
+		// The field is a text input driven by a date picker now, so what arrives
+		// is only as good as what was typed: normalize() keeps a real 'Y-m-d' and
+		// drops anything else, where the browser used to guarantee the format.
 		$dispatch_date   = isset( $input['vanstr_dispatch_date'] )
-			? sanitize_text_field( $input['vanstr_dispatch_date'] )
+			? DateField::normalize( $input['vanstr_dispatch_date'] )
 			: '';
 
 		( new Order() )->set_tracking( $order, $tracking_number, $carrier, $dispatch_date );

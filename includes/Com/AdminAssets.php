@@ -47,4 +47,46 @@ class AdminAssets {
 			wp_enqueue_style( 'select2' );
 		}
 	}
+
+	/**
+	 * Load the date picker used by DateField.
+	 *
+	 * jQuery UI's datepicker ships with WordPress, so this adds no dependency.
+	 * What it does need is a theme, and WordPress enqueues none in the admin:
+	 * WooCommerce registers `jquery-ui-style` for its own date fields, so that is
+	 * what gets used when it is there. An unstyled picker is a bare pile of
+	 * links, which reads as broken rather than as plain.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_datepicker() {
+		wp_enqueue_script( 'jquery-ui-datepicker' );
+
+		wp_enqueue_script(
+			'vanstr-datepicker',
+			VANSTR_URL . 'assets/js/datepicker.js',
+			array( 'jquery', 'jquery-ui-datepicker' ),
+			VANSTR_VERSION,
+			true
+		);
+
+		wp_localize_script(
+			'vanstr-datepicker',
+			'vanstrDatepicker',
+			array(
+				'format'   => DateField::js_format( get_option( 'date_format' ) ),
+				'firstDay' => (int) get_option( 'start_of_week', 1 ),
+			)
+		);
+
+		if ( wp_style_is( 'jquery-ui-style', 'registered' ) ) {
+			wp_enqueue_style( 'jquery-ui-style' );
+		}
+
+		// The calendar pops over admin chrome that creates its own stacking
+		// contexts; without this it can end up behind the metabox it belongs to.
+		wp_register_style( 'vanstr-datepicker', false, array(), VANSTR_VERSION );
+		wp_enqueue_style( 'vanstr-datepicker' );
+		wp_add_inline_style( 'vanstr-datepicker', '#ui-datepicker-div{z-index:9999}' );
+	}
 }
