@@ -89,6 +89,7 @@ class Settings {
 			'vanstr_messages',
 			'vanstr_custom_companies',
 			'vanstr_enabled_carriers',
+			'vanstr_default_carrier',
 		);
 
 		/**

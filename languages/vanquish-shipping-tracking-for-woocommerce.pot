@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-08-18 19:50+0200\n"
+"POT-Creation-Date: 2026-08-27 08:54+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
 #: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:66
-#: includes/Admin/CompaniesPage.php:89
+#: includes/Admin/CompaniesPage.php:95
 msgid "Shipping Tracking"
 msgstr ""
 
@@ -39,38 +39,60 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:92 includes/Admin/SettingsPage.php:102
+#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:102
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:99
+#: includes/Admin/CompaniesPage.php:105
 msgid "Enabled carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:101
+#: includes/Admin/CompaniesPage.php:107
 msgid ""
 "Choose which predefined carriers are available when assigning tracking to an "
 "order. Leave empty to offer all of them."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:102
+#: includes/Admin/CompaniesPage.php:108
 msgid ""
 "The value in brackets is the carrier slug — the identifier you can use in "
 "the carrier column of a CSV import (the carrier name works there too)."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:104
+#: includes/Admin/CompaniesPage.php:110
 msgid "All carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:117 includes/Admin/OrderMetabox.php:127
+#: includes/Admin/CompaniesPage.php:123
+msgid "Default carrier"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:125
+msgid ""
+"Optional. The carrier already selected when you open an order that has no "
+"tracking yet — useful when nearly everything ships with the same courier. It "
+"does not change any order on its own: it is only what the dropdown starts on."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:128
+msgid "— No default —"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:130 includes/Admin/CompaniesPage.php:146
+#: includes/Admin/OrderMetabox.php:150
 #: includes/Premium/AdditionalShipments.php:396
 #: includes/Premium/QuickAssign/QuickAssignPage.php:145
 msgid "Custom companies"
 msgstr ""
 
+#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:157
+#: includes/Premium/AdditionalShipments.php:403
+#: includes/Premium/QuickAssign/QuickAssignPage.php:159
+msgid "Carriers"
+msgstr ""
+
 #. translators: 1: the "%s" token, 2: the "%post_code" token, 3: the "%country_code" token — literal placeholders the merchant types into the tracking URL template, do not translate them.
-#: includes/Admin/CompaniesPage.php:122
+#: includes/Admin/CompaniesPage.php:151
 #, php-format
 msgid ""
 "Define your own carriers. Use %1$s in the URL as a placeholder for the "
@@ -78,36 +100,36 @@ msgid ""
 "carrier has no tracking page: the name will be shown without a link."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:133
+#: includes/Admin/CompaniesPage.php:162
 msgid "The identifier to use in a CSV import (the name works too)"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:133
+#: includes/Admin/CompaniesPage.php:162
 msgid "ID"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:134
+#: includes/Admin/CompaniesPage.php:163
 #: includes/Premium/DeliveryTimes/Page.php:173
 msgid "Name"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:135
+#: includes/Admin/CompaniesPage.php:164
 msgid "Tracking URL"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:145 includes/Admin/CompaniesPage.php:161
+#: includes/Admin/CompaniesPage.php:174 includes/Admin/CompaniesPage.php:190
 msgid "Remove this company"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:152
+#: includes/Admin/CompaniesPage.php:181
 msgid "+ Add company"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:153
+#: includes/Admin/CompaniesPage.php:182
 msgid "Added and removed rows take effect when you save."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:159
+#: includes/Admin/CompaniesPage.php:188
 msgid "e.g. My Courier"
 msgstr ""
 
@@ -151,38 +173,36 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:82 templates/emails/tracking.php:18
+#: includes/Admin/OrderMetabox.php:95 templates/emails/tracking.php:18
 #: templates/order/tracking.php:19
 msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:123
+#: includes/Admin/OrderMetabox.php:146
 #: includes/Premium/AdditionalShipments.php:337
 #: includes/Premium/QuickAssign/QuickAssignPage.php:224
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:125
+#: includes/Admin/OrderMetabox.php:148
 #: includes/Premium/AdditionalShipments.php:394
 #: includes/Premium/QuickAssign/QuickAssignPage.php:117
 msgid "— Select a carrier —"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:134
-#: includes/Premium/AdditionalShipments.php:403
-#: includes/Premium/QuickAssign/QuickAssignPage.php:159
-msgid "Carriers"
-msgstr ""
-
-#: includes/Admin/OrderMetabox.php:143
+#: includes/Admin/OrderMetabox.php:166
 #: includes/Premium/AdditionalShipments.php:342
 #: includes/Premium/QuickAssign/QuickAssignPage.php:225
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:148
+#: includes/Admin/OrderMetabox.php:173
+msgid "Track this shipment"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:180
 #: includes/Premium/AdditionalShipments.php:347
 #: includes/Premium/QuickAssign/QuickAssignPage.php:226
 msgid "Dispatch date"
@@ -600,11 +620,11 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/Com/Settings.php:178
+#: includes/Com/Settings.php:179
 msgid "Before the order table"
 msgstr ""
 
-#: includes/Com/Settings.php:179
+#: includes/Com/Settings.php:180
 msgid "After the order table"
 msgstr ""
 

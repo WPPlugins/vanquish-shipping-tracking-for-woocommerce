@@ -84,6 +84,12 @@ class CompaniesPage {
 		$enabled      = get_option( Carriers::ENABLED_OPTION, null );
 		$enabled      = is_array( $enabled ) ? $enabled : array();
 		$custom       = ( new CustomCompanies() )->get_all();
+
+		// The default-carrier list offers what the order screen will actually
+		// offer: the enabled carriers, or all of them when nothing is enabled
+		// (which is what an empty selection means everywhere else here).
+		$offered_carriers = ( new Carriers() )->get_enabled();
+		$default_carrier  = Carriers::get_default();
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Shipping Tracking', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h1>
@@ -110,6 +116,29 @@ class CompaniesPage {
 							?>
 						</option>
 					<?php endforeach; ?>
+				</select>
+				</div>
+
+				<div class="card" style="max-width:90%;padding:2px 20px 14px;">
+				<h2><?php esc_html_e( 'Default carrier', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
+				<p class="description">
+					<?php esc_html_e( 'Optional. The carrier already selected when you open an order that has no tracking yet — useful when nearly everything ships with the same courier. It does not change any order on its own: it is only what the dropdown starts on.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+				</p>
+				<select name="vanstr_default_carrier" class="vanstr-enhanced-select" style="width:100%;max-width:420px;">
+					<option value=""><?php esc_html_e( '— No default —', 'vanquish-shipping-tracking-for-woocommerce' ); ?></option>
+					<?php if ( ! empty( $custom ) ) : ?>
+						<optgroup label="<?php esc_attr_e( 'Custom companies', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+							<?php foreach ( $custom as $company_id => $company ) : ?>
+								<?php if ( empty( $company['name'] ) ) { continue; } ?>
+								<option value="<?php echo esc_attr( $company_id ); ?>" <?php selected( $default_carrier, (string) $company_id ); ?>><?php echo esc_html( $company['name'] ); ?></option>
+							<?php endforeach; ?>
+						</optgroup>
+					<?php endif; ?>
+					<optgroup label="<?php esc_attr_e( 'Carriers', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+						<?php foreach ( $offered_carriers as $slug => $carrier ) : ?>
+							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $default_carrier, (string) $slug ); ?>><?php echo esc_html( $carrier['name'] ); ?></option>
+						<?php endforeach; ?>
+					</optgroup>
 				</select>
 				</div>
 
@@ -218,6 +247,20 @@ class CompaniesPage {
 			delete_option( Carriers::ENABLED_OPTION );
 		} else {
 			update_option( Carriers::ENABLED_OPTION, $enabled );
+		}
+
+		// Default carrier, preselected on orders that have none yet. Stored even
+		// when it is not in the enabled list: the merchant may enable it again
+		// later, and silently dropping their choice would be worse than keeping
+		// a setting that currently shows nothing.
+		$default = isset( $input['vanstr_default_carrier'] )
+			? sanitize_text_field( (string) $input['vanstr_default_carrier'] )
+			: '';
+
+		if ( '' === $default ) {
+			delete_option( Carriers::DEFAULT_OPTION );
+		} else {
+			update_option( Carriers::DEFAULT_OPTION, $default );
 		}
 
 		// Custom companies. Each field is sanitized where it is read below

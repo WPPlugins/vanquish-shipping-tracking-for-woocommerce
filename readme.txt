@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * Tracking column in the admin orders list.
 * Customer tracking form shortcode (order number + billing email), with rate limiting.
 * Control on which order statuses the tracking info is shown, and whether it is added to emails.
+* Optional default carrier, preselected on orders that have no tracking yet.
 * HPOS (High-Performance Order Storage) compatible.
 * Multilingual ready: with WPML or Polylang active, every customer-facing text can be entered per language, right on the plugin's settings pages.
 * Automatic, lossless migration of settings and per-order tracking data from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
@@ -82,7 +83,9 @@ No. Your orders keep their tracking: carrier, tracking number and dispatch date 
 
 Your settings are migrated as well: the tracking messages (including every language, on a WPML or Polylang site) and the order statuses the tracking is shown on. The placeholders are the same in both plugins, so your wording carries over unchanged. Anything that has no equivalent in the new plugin — most of the old options page was workarounds this plugin no longer needs — is simply left behind, and the advanced features have their own settings pages to fill in.
 
-The migration never overwrites something you have already configured here, and it does not delete the old plugin's data.
+The migration never overwrites something you have already configured here. It does, however, clear the old plugin's data as it converts each piece — the custom companies once they have been imported, and each order's old tracking fields once that order has been converted — because that is how it knows not to run twice. Your messages and the order-status setting are left untouched.
+
+So nothing is lost, but going back to the old plugin is not clean: it would find its custom companies gone and no tracking on the orders you had opened. If you want a way back, take a database backup before you start.
 
 = Can I change the wording of the emails the plugin sends? =
 
@@ -110,6 +113,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.12 =
+* New: a default carrier. Pick one under Shipping Tracking > Shipping companies and it is already selected when you open an order that has no tracking yet — the legacy CodeCanyon plugin had this and the rewrite had lost it. It only preselects the dropdown; nothing is written to an order until you save it.
+* New: a "Track this shipment" link in the order screen, next to the tracking you have saved. The orders list had one, the order itself did not.
+* Fixed the migration FAQ, which claimed the old plugin's data was never deleted. The custom companies and each converted order's old tracking fields are in fact cleared, since that is how the migration knows it has already run.
 
 = 1.0.11 =
 * Dates in the admin now follow your own settings. The dispatch date, the extra shipments, the requested delivery date and Quick assign show the format from Settings > General > Date Format, and their calendars start on the day set in "Week starts on". Until now those fields were drawn by the browser, so they showed the date format of the computer's language rather than the one the shop uses — a European store on an English-language computer got 08/17/2026 and weeks starting on Sunday, with no setting anywhere that could change it.

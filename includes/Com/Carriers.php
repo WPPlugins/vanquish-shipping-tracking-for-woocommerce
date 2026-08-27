@@ -33,6 +33,11 @@ class Carriers {
 	const ENABLED_OPTION = 'vanstr_enabled_carriers';
 
 	/**
+	 * Carrier preselected on a new shipment ('' = none).
+	 */
+	const DEFAULT_OPTION = 'vanstr_default_carrier';
+
+	/**
 	 * Per-request memoized carriers list (slug => data).
 	 *
 	 * @var array|null
@@ -201,5 +206,26 @@ class Carriers {
 		}
 
 		return $carriers;
+	}
+
+	/**
+	 * The carrier preselected when a shipment has none yet ('' when unset).
+	 *
+	 * Restores something the legacy CodeCanyon plugin had and this rewrite did
+	 * not carry over: a shop that ships nearly everything with one courier had to
+	 * pick it from a list of 1,600 on every single order.
+	 *
+	 * The id can be either a predefined carrier slug or a custom company id — the
+	 * two share one namespace everywhere else in the plugin, so they do here too.
+	 * It is NOT validated against the enabled list on read: a carrier disabled
+	 * after being set as the default would otherwise fail silently, and the
+	 * select on the order screen shows what is actually stored either way.
+	 *
+	 * @return string
+	 */
+	public static function get_default() {
+		$stored = get_option( self::DEFAULT_OPTION, '' );
+
+		return is_scalar( $stored ) ? (string) $stored : '';
 	}
 }

@@ -12,6 +12,7 @@ use Vanquish\ShippingTracking\Com\AdminAssets;
 use Vanquish\ShippingTracking\Com\DateField;
 use Vanquish\ShippingTracking\Com\CustomCompanies;
 use Vanquish\ShippingTracking\Com\Order;
+use Vanquish\ShippingTracking\Com\TrackingLink;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -37,6 +38,18 @@ class OrderMetabox {
 	 */
 	public function __construct() {
 		add_action( 'add_meta_boxes', array( $this, 'add_metabox' ) );
+		// Priority 10 is load-bearing, not a default left in place. WooCommerce
+		// applies the order's status change later in this same hook, and the
+		// status email is composed at that moment: tracking written after it is
+		// simply not in the message. The legacy plugin learned this the hard way
+		// and left the finding in a comment next to its own registration —
+		// "using 99 info are not embedded into emails". Verified again on a live
+		// order: number and carrier set while switching to Completed in one save,
+		// and the tracking block is in the email.
+		//
+		// So: do not move this later, and be careful adding work that defers the
+		// write (a scheduled job, an async task). The failure is quiet — the mail
+		// still arrives, only without the tracking.
 		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'save' ), 10, 1 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 	}
@@ -116,6 +129,16 @@ class OrderMetabox {
 		$custom     = ( new CustomCompanies() )->get_all();
 		$predefined = ( new Carriers() )->get_enabled();
 
+		// An order with no carrier yet starts on the default one, if the merchant
+		// set it. Only the DROPDOWN is preselected: nothing is written until they
+		// save, so opening an order changes nothing on its own.
+		$selected_carrier = '' !== $current_carrier ? $current_carrier : Carriers::get_default();
+
+		// The link to the carrier's own tracking page, built from what is SAVED
+		// rather than from what is currently typed in the boxes — following a link
+		// to a number that was never stored would be a small lie.
+		$tracking_url = ( new TrackingLink() )->get_url_for_order( $order );
+
 		wp_nonce_field( 'vanstr_save_order_tracking', 'vanstr_tracking_nonce' );
 		?>
 		<div class="vanstr-shipment vanstr-shipment--main">
@@ -127,13 +150,13 @@ class OrderMetabox {
 						<optgroup label="<?php esc_attr_e( 'Custom companies', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
 							<?php foreach ( $custom as $id => $company ) : ?>
 								<?php if ( empty( $company['name'] ) ) { continue; } ?>
-								<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $current_carrier, (string) $id ); ?>><?php echo esc_html( $company['name'] ); ?></option>
+								<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $selected_carrier, (string) $id ); ?>><?php echo esc_html( $company['name'] ); ?></option>
 							<?php endforeach; ?>
 						</optgroup>
 					<?php endif; ?>
 					<optgroup label="<?php esc_attr_e( 'Carriers', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
 						<?php foreach ( $predefined as $slug => $carrier ) : ?>
-							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $current_carrier, (string) $slug ); ?>><?php echo esc_html( $carrier['name'] ); ?></option>
+							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $selected_carrier, (string) $slug ); ?>><?php echo esc_html( $carrier['name'] ); ?></option>
 						<?php endforeach; ?>
 					</optgroup>
 				</select>
@@ -143,6 +166,15 @@ class OrderMetabox {
 				<label for="vanstr_tracking_number"><?php esc_html_e( 'Tracking number', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
 				<input type="text" id="vanstr_tracking_number" name="vanstr_tracking_number" value="<?php echo esc_attr( $current_number ); ?>" style="width:100%;max-width:340px;" />
 			</p>
+
+			<?php if ( '' !== $tracking_url ) : ?>
+				<p class="form-field" style="margin-top:-6px;">
+					<a href="<?php echo esc_url( $tracking_url ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Track this shipment', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+						<span class="dashicons dashicons-external" style="font-size:14px;width:14px;height:14px;vertical-align:text-top;"></span>
+					</a>
+				</p>
+			<?php endif; ?>
 
 			<p class="form-field">
 				<label for="vanstr_dispatch_date"><?php esc_html_e( 'Dispatch date', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
