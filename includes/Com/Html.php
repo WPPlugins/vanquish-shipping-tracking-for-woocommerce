@@ -29,13 +29,14 @@ class Html {
 	 * @param string $value   Submitted value.
 	 * @return void
 	 */
-	public static function toggle( $name, $checked, $label = '', $value = '1' ) {
+	public static function toggle( $name, $checked, $label = '', $value = '1', $input_class = '' ) {
 		?>
 		<label class="vanstr-toggle">
 			<input
 				type="checkbox"
 				name="<?php echo esc_attr( $name ); ?>"
 				value="<?php echo esc_attr( $value ); ?>"
+				<?php echo '' !== $input_class ? 'class="' . esc_attr( $input_class ) . '" ' : ''; ?>
 				<?php checked( (bool) $checked ); ?> />
 			<span class="vanstr-toggle__slider" aria-hidden="true"></span>
 			<?php if ( '' !== $label ) : ?>

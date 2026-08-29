@@ -91,6 +91,7 @@ class SettingsPage {
 		$settings         = new Settings();
 		$show_on_statuses    = $settings->get_show_on_statuses();
 		$email_enabled       = $settings->is_email_enabled();
+		$complete_on_save    = $settings->completes_on_save();
 		$email_position      = $settings->get( 'email_position', 'before' );
 		$order_page_position = $settings->get( 'order_page_position', 'after' );
 		$statuses         = function_exists( 'wc_get_order_statuses' ) ? wc_get_order_statuses() : array();
@@ -134,6 +135,16 @@ class SettingsPage {
 						<th scope="row"><?php esc_html_e( 'Emails', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
 						<td>
 							<?php Html::toggle( 'vanstr_email_enabled', $email_enabled, __( 'Add the tracking info to WooCommerce order emails', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Order screen', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
+						<td>
+							<?php Html::toggle( 'vanstr_complete_on_save', $complete_on_save, __( 'Tick "Mark this order as completed" by default on the order screen', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?>
+							<p class="description">
+								<?php esc_html_e( 'For warehouses that complete an order as soon as the tracking is entered: with this on, typing the tracking number and pressing Update is enough. Leave it off if you open orders for other reasons — the toggle is always there on the order itself either way.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+							</p>
 						</td>
 					</tr>
 
@@ -305,6 +316,7 @@ class SettingsPage {
 			array(
 				'show_on_statuses'    => $statuses,
 				'email_enabled'       => isset( $input['vanstr_email_enabled'] ),
+				'complete_on_save'    => isset( $input['vanstr_complete_on_save'] ),
 				'email_position'      => in_array( $email_position, $positions, true ) ? $email_position : 'before',
 				'order_page_position' => in_array( $order_page_position, $positions, true ) ? $order_page_position : 'after',
 			)

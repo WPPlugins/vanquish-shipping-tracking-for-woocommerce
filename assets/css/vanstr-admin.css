@@ -54,6 +54,11 @@
 
 .vanstr-toggle__slider {
 	position: relative;
+	/* inline-block, not just the flex item it usually is: a host context that
+	 * takes the flex away from the label (see the .vanstr-shipment rule below)
+	 * would otherwise leave this span display:inline, where width and height do
+	 * nothing at all and the switch collapses to a bare dot. */
+	display: inline-block;
 	flex: 0 0 auto;
 	width: 38px;
 	height: 20px;
@@ -279,6 +284,18 @@
 	display: block;
 	margin-bottom: 4px;
 	font-weight: 600;
+}
+
+/* ...except a toggle, which IS a label and needs its flex row back. The rule
+ * above is two classes plus an element, so it outranks the single-class
+ * .vanstr-toggle and turns the switch into a stack. Second time this exact
+ * trap has caught this component (the first was WordPress styling labels
+ * inside .form-table td fieldset) — hence the defensive display on the slider
+ * itself, so the next host that does this only makes it plain, not broken. */
+.vanstr-shipment .form-field label.vanstr-toggle {
+	display: inline-flex;
+	margin-bottom: 0;
+	font-weight: 400;
 }
 
 /* The metabox lives in the order screen's SIDE column (~280px), so every control

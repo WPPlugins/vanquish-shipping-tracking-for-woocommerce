@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-08-27 08:54+0200\n"
+"POT-Creation-Date: 2026-08-27 17:15+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:102
+#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:103
 msgid "Settings saved."
 msgstr ""
 
@@ -79,13 +79,13 @@ msgid "— No default —"
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:130 includes/Admin/CompaniesPage.php:146
-#: includes/Admin/OrderMetabox.php:150
+#: includes/Admin/OrderMetabox.php:165
 #: includes/Premium/AdditionalShipments.php:396
 #: includes/Premium/QuickAssign/QuickAssignPage.php:145
 msgid "Custom companies"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:157
+#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:172
 #: includes/Premium/AdditionalShipments.php:403
 #: includes/Premium/QuickAssign/QuickAssignPage.php:159
 msgid "Carriers"
@@ -173,36 +173,40 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:95 templates/emails/tracking.php:18
+#: includes/Admin/OrderMetabox.php:104 templates/emails/tracking.php:18
 #: templates/order/tracking.php:19
 msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:146
+#: includes/Admin/OrderMetabox.php:161
 #: includes/Premium/AdditionalShipments.php:337
 #: includes/Premium/QuickAssign/QuickAssignPage.php:224
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:148
+#: includes/Admin/OrderMetabox.php:163
 #: includes/Premium/AdditionalShipments.php:394
 #: includes/Premium/QuickAssign/QuickAssignPage.php:117
 msgid "— Select a carrier —"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:166
+#: includes/Admin/OrderMetabox.php:181
 #: includes/Premium/AdditionalShipments.php:342
 #: includes/Premium/QuickAssign/QuickAssignPage.php:225
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:173
+#: includes/Admin/OrderMetabox.php:188
 msgid "Track this shipment"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:180
+#: includes/Admin/OrderMetabox.php:200
+msgid "Mark this order as completed"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:207
 #: includes/Premium/AdditionalShipments.php:347
 #: includes/Premium/QuickAssign/QuickAssignPage.php:226
 msgid "Dispatch date"
@@ -490,65 +494,81 @@ msgid ""
 "per-shipment toggle so you decide when it goes out."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:99
+#: includes/Admin/SettingsPage.php:100
 msgid "Shipping Tracking — Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:106
+#: includes/Admin/SettingsPage.php:107
 msgid "Settings reset. The tracking on your orders was left untouched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:110
+#: includes/Admin/SettingsPage.php:111
 msgid "Nothing was reset: tick the confirmation box first."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:118
 #: includes/Premium/DeliveryDate/Page.php:107
 msgid "General"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:120
+#: includes/Admin/SettingsPage.php:121
 msgid "Show tracking on statuses"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:123
+#: includes/Admin/SettingsPage.php:124
 msgid ""
 "Show the tracking info only when the order has one of these statuses. Leave "
 "them all off to always show it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:134
+#: includes/Admin/SettingsPage.php:135
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:136
+#: includes/Admin/SettingsPage.php:137
 msgid "Add the tracking info to WooCommerce order emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:141
+#: includes/Admin/SettingsPage.php:142
+msgid "Order screen"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:144
+msgid "Tick \"Mark this order as completed\" by default on the order screen"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:146
+msgid ""
+"For warehouses that complete an order as soon as the tracking is entered: "
+"with this on, typing the tracking number and pressing Update is enough. "
+"Leave it off if you open orders for other reasons — the toggle is always "
+"there on the order itself either way."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:152
 msgid "Position in emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:148
+#: includes/Admin/SettingsPage.php:159
 msgid ""
 "Where the tracking appears inside the order emails. Before the table puts it "
 "at the top, which is usually what a customer is looking for in a shipping "
 "email."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:153
+#: includes/Admin/SettingsPage.php:164
 msgid "Position on the order page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:160
+#: includes/Admin/SettingsPage.php:171
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:186 includes/Admin/SettingsPage.php:205
+#: includes/Admin/SettingsPage.php:197 includes/Admin/SettingsPage.php:216
 msgid "Reset settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:189
+#: includes/Admin/SettingsPage.php:200
 msgid ""
 "Deletes every setting of this plugin and returns it to its defaults: general "
 "options, message templates, custom carriers, enabled carriers, and — with "
@@ -556,17 +576,17 @@ msgid ""
 "options and import settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:204
 msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:194
+#: includes/Admin/SettingsPage.php:205
 msgid ""
 "Carriers, tracking numbers and dispatch dates stay on every order, exactly "
 "as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:200
+#: includes/Admin/SettingsPage.php:211
 msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
@@ -620,11 +640,11 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/Com/Settings.php:179
+#: includes/Com/Settings.php:193
 msgid "Before the order table"
 msgstr ""
 
-#: includes/Com/Settings.php:180
+#: includes/Com/Settings.php:194
 msgid "After the order table"
 msgstr ""
 
@@ -789,7 +809,7 @@ msgid "CSV URL"
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:190
-#: includes/Premium/Monitor/Loader.php:99
+#: includes/Premium/Monitor/Loader.php:104
 msgid "How often"
 msgstr ""
 
@@ -1255,64 +1275,64 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:307
+#: includes/Premium/Estimator/RulesPage.php:311
 msgid "Also apply to child categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:312
+#: includes/Premium/Estimator/RulesPage.php:318
 msgid "Tags"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:317
+#: includes/Premium/Estimator/RulesPage.php:323
 msgid "Schedule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:320
+#: includes/Premium/Estimator/RulesPage.php:326
 msgid "Shipping days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:324
+#: includes/Premium/Estimator/RulesPage.php:330
 msgid "Cut-off hour"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:331
+#: includes/Premium/Estimator/RulesPage.php:337
 msgid "Orders placed after this hour are counted from the next day."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:335
+#: includes/Premium/Estimator/RulesPage.php:341
 msgid "Processing days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:338
+#: includes/Premium/Estimator/RulesPage.php:344
 msgid "Working days needed to prepare the order before it ships."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:342
+#: includes/Premium/Estimator/RulesPage.php:348
 msgid "Holidays"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:345
+#: includes/Premium/Estimator/RulesPage.php:351
 msgid "Day/month pairs, comma separated. The shop never ships on these days."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:349
+#: includes/Premium/Estimator/RulesPage.php:355
 msgid "Show a range"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:351
+#: includes/Premium/Estimator/RulesPage.php:363
 msgid "Show a delivery range instead of a single date"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:353
+#: includes/Premium/Estimator/RulesPage.php:369
 msgid "spanning"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:355
-#: includes/Premium/Monitor/Loader.php:151
+#: includes/Premium/Estimator/RulesPage.php:371
+#: includes/Premium/Monitor/Loader.php:171
 msgid "days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:382
+#: includes/Premium/Estimator/RulesPage.php:398
 msgid "Any"
 msgstr ""
 
@@ -1409,111 +1429,111 @@ msgstr ""
 msgid "Example: %s"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:81
+#: includes/Premium/Monitor/Loader.php:83
 msgid "Shipment monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:83
+#: includes/Premium/Monitor/Loader.php:85
 msgid ""
 "Check your tracked shipments on a schedule and act on what changes: tell "
 "customers when their parcel is about to arrive, and tell yourself when one "
 "is in trouble. Requires a tracking provider with an API key."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:88
+#: includes/Premium/Monitor/Loader.php:90
 msgid "Monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:92
+#: includes/Premium/Monitor/Loader.php:96
 msgid "Check tracked shipments automatically"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:94
+#: includes/Premium/Monitor/Loader.php:99
 msgid ""
 "Each check spends one request of your provider quota per shipment still on "
 "its way. Delivered parcels are never checked again."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:110
+#: includes/Premium/Monitor/Loader.php:115
 msgid "Tell the customer when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:119
+#: includes/Premium/Monitor/Loader.php:130
 msgid ""
 "Wording and branding are in WooCommerce → Settings → Emails → \"Shipment "
 "status update\". Each status is announced once per shipment, never twice."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:125
+#: includes/Premium/Monitor/Loader.php:136
 msgid "Tell me when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:130
+#: includes/Premium/Monitor/Loader.php:144
 msgid "A shipment reports a problem or a failed delivery"
 msgstr ""
 
 #. translators: %s: number input for the days without movement.
-#: includes/Premium/Monitor/Loader.php:137
+#: includes/Premium/Monitor/Loader.php:156
 #, php-format
 msgid "A shipment has not moved for %s days"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:142
+#: includes/Premium/Monitor/Loader.php:162
 msgid ""
 "Sent to you, not to the customer. The recipient is set in WooCommerce → "
 "Settings → Emails → \"Shipment needs attention\"."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:148
+#: includes/Premium/Monitor/Loader.php:168
 msgid "Stop watching after"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:152
+#: includes/Premium/Monitor/Loader.php:172
 msgid ""
 "Orders older than this are left alone, so a parcel that never reported "
 "delivery does not keep consuming your quota forever."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:157
+#: includes/Premium/Monitor/Loader.php:177
 msgid "Check now"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:160
+#: includes/Premium/Monitor/Loader.php:180
 msgid "Save and check now"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:166
+#: includes/Premium/Monitor/Loader.php:186
 msgid ""
 "Monitoring is off: tick \"Check tracked shipments automatically\" above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:167
+#: includes/Premium/Monitor/Loader.php:187
 msgid "Nothing is selected to report, so the schedule stays idle."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:168
+#: includes/Premium/Monitor/Loader.php:188
 msgid ""
 "No tracking provider configured. Choose one and save its API key in the "
 "Shipping timeline section above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:169
+#: includes/Premium/Monitor/Loader.php:189
 msgid ""
 "No orders to check: none within the age limit have a tracking number, or "
 "they are all cancelled or refunded."
 msgstr ""
 
 #. translators: 1: shipments polled, 2: shipments recorded for the first time, 3: shipments whose status changed, 4: shipments skipped.
-#: includes/Premium/Monitor/Loader.php:182
+#: includes/Premium/Monitor/Loader.php:202
 #, php-format
 msgid "Checked %1$d — first seen %2$d, changed %3$d, skipped %4$d."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:190
+#: includes/Premium/Monitor/Loader.php:210
 msgid "Nothing was announced: no events are selected yet."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:196
+#: includes/Premium/Monitor/Loader.php:216
 msgid ""
 "Runs one pass immediately instead of waiting for the schedule. \"Skipped\" "
 "counts shipments already delivered, which are never polled again."
@@ -1574,12 +1594,12 @@ msgstr ""
 msgid "An update on your delivery"
 msgstr ""
 
-#: includes/Premium/Notification/Notifier.php:91
+#: includes/Premium/Notification/Notifier.php:94
 msgid "Send the shipment notification email when the order is updated"
 msgstr ""
 
 #. translators: %s: tracking number.
-#: includes/Premium/Notification/Notifier.php:185
+#: includes/Premium/Notification/Notifier.php:189
 #, php-format
 msgid "Shipment notification email sent for tracking number %s."
 msgstr ""

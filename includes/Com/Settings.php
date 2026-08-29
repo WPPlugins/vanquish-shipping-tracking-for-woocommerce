@@ -133,6 +133,20 @@ class Settings {
 	 *
 	 * @return array Statuses without the "wc-" prefix.
 	 */
+	/**
+	 * Whether the "mark as completed" toggle on the order screen starts on.
+	 *
+	 * Off by default, and that matters: pre-ticked, opening an order for any
+	 * unrelated reason and pressing Update would silently complete it. Shops
+	 * whose flow really is "tracking entered = shipped = completed" turn it on
+	 * once and save a click on every order; everybody else never meets it.
+	 *
+	 * @return bool
+	 */
+	public function completes_on_save() {
+		return (bool) $this->get( 'complete_on_save', false );
+	}
+
 	public function get_show_on_statuses() {
 		$value = $this->get( 'show_on_statuses', array() );
 

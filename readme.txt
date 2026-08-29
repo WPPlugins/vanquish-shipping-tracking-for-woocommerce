@@ -2,10 +2,10 @@
 Contributors: vanquish83, freemius
 Tags: woocommerce, shipping, tracking, order tracking, delivery
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * Customer tracking form shortcode (order number + billing email), with rate limiting.
 * Control on which order statuses the tracking info is shown, and whether it is added to emails.
 * Optional default carrier, preselected on orders that have no tracking yet.
+* One-switch "mark as completed" on the order screen, for shops that complete an order as soon as the tracking is in.
 * HPOS (High-Performance Order Storage) compatible.
 * Multilingual ready: with WPML or Polylang active, every customer-facing text can be entered per language, right on the plugin's settings pages.
 * Automatic, lossless migration of settings and per-order tracking data from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
@@ -113,6 +114,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.13 =
+* New: a "Mark this order as completed" switch on the order screen, right below the tracking. For a warehouse entering tracking numbers all day it replaces opening the status dropdown, finding the entry and clicking it — type the number, flick the switch, press Update. It is off on every order unless you turn on "Tick it by default" under Shipping Tracking > Settings, so it can never complete an order you only opened to look at.
+* Updated the carrier list: 30 carriers added, none removed.
+* The tick boxes on the settings and monitoring screens are now the same switches used elsewhere in the plugin, including the shipment notification one on the order screen.
 
 = 1.0.12 =
 * New: a default carrier. Pick one under Shipping Tracking > Shipping companies and it is already selected when you open an order that has no tracking yet — the legacy CodeCanyon plugin had this and the rewrite had lost it. It only preselects the dropdown; nothing is written to an order until you save it.

@@ -8,6 +8,8 @@
 namespace Vanquish\ShippingTracking\Admin;
 
 use Vanquish\ShippingTracking\Com\Carriers;
+use Vanquish\ShippingTracking\Com\Html;
+use Vanquish\ShippingTracking\Com\Settings;
 use Vanquish\ShippingTracking\Com\AdminAssets;
 use Vanquish\ShippingTracking\Com\DateField;
 use Vanquish\ShippingTracking\Com\CustomCompanies;
@@ -51,6 +53,13 @@ class OrderMetabox {
 		// write (a scheduled job, an async task). The failure is quiet — the mail
 		// still arrives, only without the tracking.
 		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'save' ), 10, 1 );
+
+		// The status change goes LAST, on purpose, and for a different reason than
+		// the one above. By 99 WooCommerce has already applied whatever the status
+		// dropdown said, so ours is the final word instead of the two fighting —
+		// and the tracking saved at 10 is in place, so the completed email carries
+		// it. The legacy plugin landed on exactly this pair of priorities.
+		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'maybe_complete' ), 99, 1 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 	}
 
@@ -139,6 +148,12 @@ class OrderMetabox {
 		// to a number that was never stored would be a small lie.
 		$tracking_url = ( new TrackingLink() )->get_url_for_order( $order );
 
+		// Offered only when there is somewhere to go: on an order that is already
+		// completed the toggle would be a switch that does nothing.
+		$settings       = new Settings();
+		$can_complete   = ! $order->has_status( 'completed' );
+		$complete_start = $settings->completes_on_save();
+
 		wp_nonce_field( 'vanstr_save_order_tracking', 'vanstr_tracking_nonce' );
 		?>
 		<div class="vanstr-shipment vanstr-shipment--main">
@@ -173,6 +188,18 @@ class OrderMetabox {
 						<?php esc_html_e( 'Track this shipment', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
 						<span class="dashicons dashicons-external" style="font-size:14px;width:14px;height:14px;vertical-align:text-top;"></span>
 					</a>
+				</p>
+			<?php endif; ?>
+
+			<?php if ( $can_complete ) : ?>
+				<p class="form-field">
+					<?php
+					Html::toggle(
+						'vanstr_complete_order',
+						$complete_start,
+						__( 'Mark this order as completed', 'vanquish-shipping-tracking-for-woocommerce' )
+					);
+					?>
 				</p>
 			<?php endif; ?>
 
@@ -229,6 +256,71 @@ class OrderMetabox {
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized field by field in save_from().
 		$this->save_from( $order, wp_unslash( $_POST ) );
+	}
+
+	/**
+	 * Apply the "mark as completed" toggle, late in the save.
+	 *
+	 * Same guard as save(): same form, same nonce, same capability.
+	 *
+	 * @param int $order_id Order id.
+	 * @return void
+	 */
+	public function maybe_complete( $order_id ) {
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['vanstr_tracking_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['vanstr_tracking_nonce'] ) ), 'vanstr_save_order_tracking' ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'edit_shop_orders' ) ) {
+			return;
+		}
+
+		$order = wc_get_order( $order_id );
+		if ( ! $order ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only a presence check below.
+		$this->complete_from( $order, wp_unslash( $_POST ) );
+	}
+
+	/**
+	 * Complete the order when the toggle was on.
+	 *
+	 * Restores a shortcut the legacy CodeCanyon plugin had. It saves a merchant
+	 * two gestures per order — one tick instead of opening the status dropdown,
+	 * finding the entry and clicking it, with the eyes crossing the screen in
+	 * between. Irrelevant once, worth having on two hundred orders a day, which
+	 * is how the warehouse staff who asked for it back put it.
+	 *
+	 * Returns whether the status was changed, so a test can tell "did nothing"
+	 * from "did something".
+	 *
+	 * @param \WC_Order $order Order.
+	 * @param array     $input Unslashed form data.
+	 * @return bool
+	 */
+	public function complete_from( $order, array $input ) {
+		if ( empty( $input['vanstr_complete_order'] ) ) {
+			return false;
+		}
+
+		// Already completed: nothing to do, and re-running the transition would
+		// send the completed email a second time.
+		if ( $order->has_status( 'completed' ) ) {
+			return false;
+		}
+
+		// Manual, like the legacy plugin did: the note then reads as changed by
+		// the person who ticked it rather than by the system, which is the truth.
+		$order->update_status( 'completed', '', true );
+
+		return true;
 	}
 
 	/**
