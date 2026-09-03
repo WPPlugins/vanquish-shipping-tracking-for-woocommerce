@@ -92,6 +92,20 @@ class MessagesPage {
 				</table>
 				</div>
 
+				<div class="card" style="max-width:90%;padding:2px 20px 14px;">
+				<h2><?php esc_html_e( 'Customer tracking form', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
+				<p class="description">
+					<?php
+					printf(
+						/* translators: 1: the shortcode, 2: the same shortcode with a title attribute. */
+						esc_html__( 'Put %1$s on any page and customers can look up their own tracking: they enter an order number and the billing email of that order, and get back the order page message above. Failed attempts are rate limited, so the form cannot be used to fish for order numbers. Add a heading with %2$s.', 'vanquish-shipping-tracking-for-woocommerce' ),
+						'<code>[vanstr_tracking_form]</code>',
+						'<code>[vanstr_tracking_form title="Track your order"]</code>'
+					);
+					?>
+				</p>
+				</div>
+
 				<?php submit_button(); ?>
 			</form>
 		</div>
