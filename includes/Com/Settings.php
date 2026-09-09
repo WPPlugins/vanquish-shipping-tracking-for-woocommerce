@@ -147,6 +147,25 @@ class Settings {
 		return (bool) $this->get( 'complete_on_save', false );
 	}
 
+	/**
+	 * Whether the dispatch date box starts on today's date.
+	 *
+	 * The legacy CodeCanyon plugin had this ("Automatic dispatch date field
+	 * filling") and the rewrite had lost it. A warehouse entering tracking all
+	 * day types today's date on every single order, which is the same
+	 * cost-per-repetition argument that brought back the "mark as completed"
+	 * switch in 1.0.13.
+	 *
+	 * Off by default, like the legacy option was: it only makes sense for shops
+	 * that enter the tracking on the day they ship, and a date silently filled in
+	 * for everyone else would be a claim the merchant never made.
+	 *
+	 * @return bool
+	 */
+	public function prefills_dispatch_date() {
+		return (bool) $this->get( 'prefill_dispatch_date', false );
+	}
+
 	public function get_show_on_statuses() {
 		$value = $this->get( 'show_on_statuses', array() );
 

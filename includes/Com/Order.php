@@ -112,14 +112,81 @@ class Order {
 			return;
 		}
 
-		$order->update_meta_data( self::META_TRACKING_NUMBER, sanitize_text_field( $tracking_number ) );
-		$order->update_meta_data( self::META_CARRIER, sanitize_text_field( $carrier ) );
+		$number  = sanitize_text_field( $tracking_number );
+		$carrier = sanitize_text_field( $carrier );
+
+		// Read the previous values here and not a line earlier: resolve() is where
+		// an order still holding the old CodeCanyon meta gets converted, and
+		// reading before that would make every migrated order look like a brand
+		// new shipment and log a note for something that happened months ago.
+		$was_number  = (string) $order->get_meta( self::META_TRACKING_NUMBER, true );
+		$was_carrier = (string) $order->get_meta( self::META_CARRIER, true );
+
+		$order->update_meta_data( self::META_TRACKING_NUMBER, $number );
+		$order->update_meta_data( self::META_CARRIER, $carrier );
 
 		if ( null !== $dispatch_date ) {
 			$order->update_meta_data( self::META_DISPATCH_DATE, sanitize_text_field( $dispatch_date ) );
 		}
 
 		$order->save();
+
+		$this->note_tracking_change( $order, $was_number, $was_carrier, $number, $carrier );
+	}
+
+	/**
+	 * Record a tracking change in the order notes.
+	 *
+	 * Asked for by a merchant who cross-references the moment a parcel was booked
+	 * with their security-camera footage: what they needed was the TIME, and a
+	 * dispatch date cannot carry one. An order note already has a timestamp, to
+	 * the minute, so this costs no new field, no setting, and nothing for anyone
+	 * who does not care to understand.
+	 *
+	 * A NEW note every time, never an edit of the previous one. If a number is
+	 * corrected at 15:10 the trail has to show both moments; with one rewritten
+	 * note there is no way to tell which of the two the camera should be showing.
+	 *
+	 * The dispatch date deliberately does not trigger a note. It is a date the
+	 * merchant DECLARES, while the note's timestamp is the moment something was
+	 * actually recorded here — logging a correction to it would only add noise to
+	 * a panel the merchant reads for other reasons too.
+	 *
+	 * @param \WC_Order $order       Order object.
+	 * @param string    $was_number  Tracking number before the save.
+	 * @param string    $was_carrier Carrier before the save.
+	 * @param string    $number      Tracking number after the save.
+	 * @param string    $carrier     Carrier after the save.
+	 * @return void
+	 */
+	private function note_tracking_change( \WC_Order $order, $was_number, $was_carrier, $number, $carrier ) {
+		// Saving an order without touching the tracking must stay silent, or every
+		// unrelated Update would add a line.
+		if ( $was_number === $number && $was_carrier === $carrier ) {
+			return;
+		}
+
+		if ( ! method_exists( $order, 'add_order_note' ) ) {
+			return;
+		}
+
+		if ( '' === $number ) {
+			$order->add_order_note( __( 'Shipping tracking removed.', 'vanquish-shipping-tracking-for-woocommerce' ) );
+			return;
+		}
+
+		$carrier_name = ( new TrackingLink() )->get_carrier_name( $carrier );
+		$label        = '' !== $carrier_name
+			? sprintf( '%1$s (%2$s)', $number, $carrier_name )
+			: $number;
+
+		$note = '' === $was_number
+			/* translators: %s: tracking number, followed by the carrier name in brackets. */
+			? sprintf( __( 'Shipping tracking added: %s', 'vanquish-shipping-tracking-for-woocommerce' ), $label )
+			/* translators: %s: tracking number, followed by the carrier name in brackets. */
+			: sprintf( __( 'Shipping tracking updated: %s', 'vanquish-shipping-tracking-for-woocommerce' ), $label );
+
+		$order->add_order_note( $note );
 	}
 
 	/**

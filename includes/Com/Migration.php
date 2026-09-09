@@ -161,6 +161,11 @@ class Migration {
 	 * @return void
 	 */
 	private function migrate_general( array $legacy ) {
+		// Independent of the statuses below, and deliberately before the early
+		// return: a merchant could have set one and not the other, and this must
+		// not be swallowed by a missing email_options key.
+		$this->migrate_dispatch_prefill( $legacy );
+
 		if ( ! isset( $legacy['email_options']['show_tracking_info_by_order_statuses'] ) ) {
 			return;
 		}
@@ -192,5 +197,36 @@ class Migration {
 		}
 
 		$settings->save( array( 'show_on_statuses' => $statuses ) );
+	}
+
+	/**
+	 * Bring across the legacy "Automatic dispatch date field filling" option.
+	 *
+	 * It sat at the top level of wcst_general_options as the string "yes"/"no".
+	 * A merchant who had it on had it on for a reason, and making them find the
+	 * equivalent switch here would be the fourth legacy habit this rewrite asked
+	 * them to rebuild by hand.
+	 *
+	 * @param array $legacy Raw legacy option.
+	 * @return void
+	 */
+	private function migrate_dispatch_prefill( array $legacy ) {
+		if ( ! isset( $legacy['dispatch_date_automatic_fill_with_today_date'] ) ) {
+			return;
+		}
+
+		$settings = new Settings();
+
+		// Never overwrite a choice already made here. null means "never set",
+		// which false does not: false is a merchant who turned it off.
+		if ( null !== $settings->get( 'prefill_dispatch_date', null ) ) {
+			return;
+		}
+
+		$settings->save(
+			array(
+				'prefill_dispatch_date' => 'yes' === $legacy['dispatch_date_automatic_fill_with_today_date'],
+			)
+		);
 	}
 }

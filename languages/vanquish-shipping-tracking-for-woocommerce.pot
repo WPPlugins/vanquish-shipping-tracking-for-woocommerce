@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-09-03 11:04+0200\n"
+"POT-Creation-Date: 2026-09-07 08:31+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:103
+#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:104
 msgid "Settings saved."
 msgstr ""
 
@@ -79,13 +79,13 @@ msgid "— No default —"
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:130 includes/Admin/CompaniesPage.php:146
-#: includes/Admin/OrderMetabox.php:165
+#: includes/Admin/OrderMetabox.php:166
 #: includes/Premium/AdditionalShipments.php:396
 #: includes/Premium/QuickAssign/QuickAssignPage.php:145
 msgid "Custom companies"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:172
+#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:173
 #: includes/Premium/AdditionalShipments.php:403
 #: includes/Premium/QuickAssign/QuickAssignPage.php:159
 msgid "Carriers"
@@ -192,35 +192,35 @@ msgstr ""
 msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:161
+#: includes/Admin/OrderMetabox.php:162
 #: includes/Premium/AdditionalShipments.php:337
 #: includes/Premium/QuickAssign/QuickAssignPage.php:224
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:163
+#: includes/Admin/OrderMetabox.php:164
 #: includes/Premium/AdditionalShipments.php:394
 #: includes/Premium/QuickAssign/QuickAssignPage.php:117
 msgid "— Select a carrier —"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:181
+#: includes/Admin/OrderMetabox.php:182
 #: includes/Premium/AdditionalShipments.php:342
 #: includes/Premium/QuickAssign/QuickAssignPage.php:225
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:188
+#: includes/Admin/OrderMetabox.php:189
 msgid "Track this shipment"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:200
+#: includes/Admin/OrderMetabox.php:201
 msgid "Mark this order as completed"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:207
+#: includes/Admin/OrderMetabox.php:208
 #: includes/Premium/AdditionalShipments.php:347
 #: includes/Premium/QuickAssign/QuickAssignPage.php:226
 msgid "Dispatch date"
@@ -508,50 +508,50 @@ msgid ""
 "per-shipment toggle so you decide when it goes out."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:100
+#: includes/Admin/SettingsPage.php:101
 msgid "Shipping Tracking — Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:107
+#: includes/Admin/SettingsPage.php:108
 msgid "Settings reset. The tracking on your orders was left untouched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:111
+#: includes/Admin/SettingsPage.php:112
 msgid "Nothing was reset: tick the confirmation box first."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:118
+#: includes/Admin/SettingsPage.php:119
 #: includes/Premium/DeliveryDate/Page.php:107
 msgid "General"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:121
+#: includes/Admin/SettingsPage.php:122
 msgid "Show tracking on statuses"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:124
+#: includes/Admin/SettingsPage.php:125
 msgid ""
 "Show the tracking info only when the order has one of these statuses. Leave "
 "them all off to always show it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:135
+#: includes/Admin/SettingsPage.php:136
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:137
+#: includes/Admin/SettingsPage.php:138
 msgid "Add the tracking info to WooCommerce order emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:142
+#: includes/Admin/SettingsPage.php:143
 msgid "Order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:144
+#: includes/Admin/SettingsPage.php:145
 msgid "Tick \"Mark this order as completed\" by default on the order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:146
+#: includes/Admin/SettingsPage.php:147
 msgid ""
 "For warehouses that complete an order as soon as the tracking is entered: "
 "with this on, typing the tracking number and pressing Update is enough. "
@@ -559,30 +559,41 @@ msgid ""
 "there on the order itself either way."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:152
+#: includes/Admin/SettingsPage.php:151
+msgid "Start the dispatch date on today's date"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:154
+msgid ""
+"Only on orders that have no dispatch date yet, and only in the box: nothing "
+"is written to the order until you press Update. Turn it on if you enter the "
+"tracking on the day you ship."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:160
 msgid "Position in emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:159
+#: includes/Admin/SettingsPage.php:167
 msgid ""
 "Where the tracking appears inside the order emails. Before the table puts it "
 "at the top, which is usually what a customer is looking for in a shipping "
 "email."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:164
+#: includes/Admin/SettingsPage.php:172
 msgid "Position on the order page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:171
+#: includes/Admin/SettingsPage.php:179
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:197 includes/Admin/SettingsPage.php:216
+#: includes/Admin/SettingsPage.php:205 includes/Admin/SettingsPage.php:224
 msgid "Reset settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:200
+#: includes/Admin/SettingsPage.php:208
 msgid ""
 "Deletes every setting of this plugin and returns it to its defaults: general "
 "options, message templates, custom carriers, enabled carriers, and — with "
@@ -590,17 +601,17 @@ msgid ""
 "options and import settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:204
+#: includes/Admin/SettingsPage.php:212
 msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:205
+#: includes/Admin/SettingsPage.php:213
 msgid ""
 "Carriers, tracking numbers and dispatch dates stay on every order, exactly "
 "as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:211
+#: includes/Admin/SettingsPage.php:219
 msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
@@ -646,6 +657,22 @@ msgid ""
 "\">[tracking_number]</a>"
 msgstr ""
 
+#: includes/Com/Order.php:174
+msgid "Shipping tracking removed."
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Com/Order.php:185
+#, php-format
+msgid "Shipping tracking added: %s"
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Com/Order.php:187
+#, php-format
+msgid "Shipping tracking updated: %s"
+msgstr ""
+
 #: includes/Com/ProTeaser.php:98 includes/Com/ProTeaser.php:138
 msgid "Premium feature"
 msgstr ""
@@ -654,11 +681,11 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/Com/Settings.php:193
+#: includes/Com/Settings.php:212
 msgid "Before the order table"
 msgstr ""
 
-#: includes/Com/Settings.php:194
+#: includes/Com/Settings.php:213
 msgid "After the order table"
 msgstr ""
 

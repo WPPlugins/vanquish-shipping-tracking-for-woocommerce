@@ -153,6 +153,7 @@ class OrderMetabox {
 		$settings       = new Settings();
 		$can_complete   = ! $order->has_status( 'completed' );
 		$complete_start = $settings->completes_on_save();
+		$dispatch_start = $this->dispatch_start( $current_dispatch, $settings );
 
 		wp_nonce_field( 'vanstr_save_order_tracking', 'vanstr_tracking_nonce' );
 		?>
@@ -205,7 +206,7 @@ class OrderMetabox {
 
 			<p class="form-field">
 				<label for="vanstr_dispatch_date"><?php esc_html_e( 'Dispatch date', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<?php DateField::render( 'vanstr_dispatch_date', $current_dispatch, array( 'id' => 'vanstr_dispatch_date' ) ); ?>
+				<?php DateField::render( 'vanstr_dispatch_date', $dispatch_start, array( 'id' => 'vanstr_dispatch_date' ) ); ?>
 			</p>
 
 			<?php
@@ -321,6 +322,27 @@ class OrderMetabox {
 		$order->update_status( 'completed', '', true );
 
 		return true;
+	}
+
+	/**
+	 * What the dispatch date box starts on.
+	 *
+	 * Its own method rather than three lines inside render(), so the rule can be
+	 * tested: rendering is the one part of this class the harness cannot reach.
+	 *
+	 * An order that already has a dispatch date always wins — prefilling over a
+	 * stored value would quietly rewrite history on any order opened to look at.
+	 *
+	 * @param string   $current  Dispatch date stored on the order (Y-m-d, or empty).
+	 * @param Settings $settings Settings service.
+	 * @return string
+	 */
+	public function dispatch_start( $current, Settings $settings ) {
+		if ( '' !== (string) $current ) {
+			return (string) $current;
+		}
+
+		return $settings->prefills_dispatch_date() ? current_time( 'Y-m-d' ) : '';
 	}
 
 	/**

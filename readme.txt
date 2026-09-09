@@ -1,11 +1,11 @@
 === Vanquish Shipping Tracking for WooCommerce ===
 Contributors: vanquish83, freemius
-Tags: woocommerce, shipping, tracking, order tracking, delivery
+Tags: dispatch date, carrier tracking link, parcel tracking, shipment tracking, custom carrier
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,8 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * A shortcode that lets customers look up their own tracking with an order number and billing email, rate limited: `[vanstr_tracking_form]`.
 * Choose which order statuses show the tracking, whether it goes into the emails, and where it appears — before or after the order table, separately for the emails and the order page.
 * Optional default carrier, preselected on orders that have no tracking yet.
+* Optionally start the dispatch date on today's date, for shops that enter the tracking on the day they ship.
+* An order note every time the tracking is added or changed, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
 * Mark an order as completed from the order screen with one switch, right under the tracking. It appears on orders that are not completed yet, for shops that complete an order as soon as the tracking is in.
 * HPOS (High-Performance Order Storage) compatible.
 * Multilingual ready: with WPML or Polylang active, every customer-facing message can be entered in each language, right on the plugin's settings pages.
@@ -123,6 +125,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.15 =
+* New: an order note whenever the tracking is added, changed or removed. WooCommerce timestamps its own notes to the minute, so this is a record of *when* each parcel was booked — asked for by a merchant who cross-references it with their security-camera footage. A correction adds a second note instead of rewriting the first, so the trail keeps both moments, and saving an order without touching the tracking adds nothing.
+* New: an option to start the dispatch date on today's date, under Shipping Tracking > Settings. The legacy CodeCanyon plugin had this ("Automatic dispatch date field filling") and the rewrite had lost it; if you migrate with it turned on, it comes across. Off by default, and it only fills the box — nothing is written to the order until you press Update.
 
 = 1.0.14 =
 * The Messages screen now tells you about `[vanstr_tracking_form]`, the shortcode that lets a customer look up their own tracking with an order number and the billing email of that order. The shortcode has been there since the first release and was written down nowhere, so the only way to find it was to read the source.
