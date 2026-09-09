@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * An order note every time the tracking is added or changed, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
 * Mark an order as completed from the order screen with one switch, right under the tracking. It appears on orders that are not completed yet, for shops that complete an order as soon as the tracking is in.
 * HPOS (High-Performance Order Storage) compatible.
+* A documented function, `vanstr_set_tracking()`, for attaching tracking from your own code when your warehouse software or carrier plugin books the parcel.
 * Multilingual ready: with WPML or Polylang active, every customer-facing message can be entered in each language, right on the plugin's settings pages.
 * Migrates your settings and each order's tracking automatically from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
 
@@ -95,6 +96,16 @@ The migration never overwrites anything you have already configured here. It doe
 
 So nothing is lost, but going back to the old plugin is not clean: it would find its custom companies gone and no tracking on the orders you had opened. If you want a way back, take a database backup before you start.
 
+= Can I add tracking to an order from my own code? =
+
+Yes, with `vanstr_set_tracking()`:
+
+`vanstr_set_tracking( $order_id, '1Z999AA10123456784', 'ups', '2026-09-09' );`
+
+The arguments are the order (an id or a `WC_Order`), the tracking number, the carrier, and an optional dispatch date as `Y-m-d`. For the carrier, use the slug shown in brackets under **Shipping Tracking → Shipping companies**, or the id of one of your own custom companies. A date in any other format is refused rather than stored in a shape the plugin cannot read back, and omitting it leaves whatever the order already had.
+
+Call it any time after `plugins_loaded`, and wrap it in `function_exists( 'vanstr_set_tracking' )` so your code survives the plugin being deactivated. It returns true when the tracking was written, false when WooCommerce is unavailable or the order does not exist. Each call also leaves an order note, so shipments booked by an integration leave the same timestamped trail as the ones entered by hand.
+
 = Can I change the wording of the emails the plugin sends? =
 
 Yes. Every email is a standard WooCommerce email, so you edit it under **WooCommerce → Settings → Emails**, exactly like the ones WooCommerce sends itself: subject, heading, extra content, the enable switch and your store's branding. The plugin adds "Order shipped", "Shipment status update" and "Shipment needs attention (admin)" (the last one goes to you, not the customer, and lets you set the recipient).
@@ -125,6 +136,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: set a delivery estimate for each shipping method of each shipping zone.
 
 == Changelog ==
+
+= 1.0.16 =
+* New: `vanstr_set_tracking()`, a documented function for attaching tracking to an order from your own code — for shops whose warehouse software or carrier plugin books the parcel. It was already possible by calling an internal class, but that tied an integration to a class name we might refactor one day; this signature is the one that stays. See the FAQ for an example.
+* The "Support Forum" entry in the plugin menu now sends premium customers to our own support page. Nothing changes in the free version, where it still points at the WordPress.org forum.
 
 = 1.0.15 =
 * New: an order note whenever the tracking is added, changed or removed. WooCommerce timestamps its own notes to the minute, so this is a record of *when* each parcel was booked — asked for by a merchant who cross-references it with their security-camera footage. A correction adds a second note instead of rewriting the first, so the trail keeps both moments, and saving an order without touching the tracking adds nothing.

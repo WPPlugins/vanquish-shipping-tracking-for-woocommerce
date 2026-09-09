@@ -4,7 +4,7 @@
  * Plugin Name:          Vanquish Shipping Tracking for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/
  * Description:          Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more.
- * Version:              1.0.15
+ * Version:              1.0.16
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -52,7 +52,7 @@ if ( defined( 'VANSTR_VERSION' ) ) {
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-define( 'VANSTR_VERSION', '1.0.15' );
+define( 'VANSTR_VERSION', '1.0.16' );
 define( 'VANSTR_FILE', __FILE__ );
 define( 'VANSTR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VANSTR_URL', plugin_dir_url( __FILE__ ) );
@@ -128,6 +128,32 @@ if ( !function_exists( 'vanstr_fs' ) && file_exists( VANSTR_DIR . 'vendor/freemi
     vanstr_fs()->add_filter( 'plugin_icon', function () {
         return VANSTR_DIR . 'assets/img/icon-plugin.png';
     } );
+    // Where the SDK's "Support Forum" menu item points.
+    //
+    // The SDK builds that URL from the slug alone (get_support_forum_url(), which
+    // hardcodes https://wordpress.org/support/<type>/<slug>), so the support URL
+    // configured on the Freemius plans is never read for this item and paying
+    // customers were being sent to the WordPress.org forum — where we are under
+    // no obligation to answer them and they have no licence to prove. This filter
+    // is the only supported way to change it.
+    //
+    // Premium only, on purpose: the free build must keep pointing at wp.org,
+    // which is where the plugin reviewer expects that link to go.
+    //
+    // is_premium() and NOT can_use_premium_code(): the former asks which PACKAGE
+    // is running, the latter whether the licence is currently valid. Someone whose
+    // licence lapsed still paid for the plugin, and bouncing them back to the
+    // public forum would be a petty way to ask them to renew.
+    //
+    // Deliberately no premium-only suffix on this: the choice is made at run time,
+    // so the filter has to exist in the free build too — where is_premium() is
+    // false and it hands the URL back untouched.
+    vanstr_fs()->add_filter( 'support_forum_url', function ( $vanstr_url ) {
+        if ( vanstr_fs()->is_premium() ) {
+            $vanstr_url = 'https://vanquishplugins.com/support/';
+        }
+        return $vanstr_url;
+    } );
 }
 // ---------------------------------------------------------------------------
 // HPOS (High-Performance Order Storage) compatibility
@@ -168,6 +194,71 @@ if ( !function_exists( 'vanstr_notice_missing_woocommerce' ) ) {
         echo '<div class="notice notice-error"><p>';
         echo esc_html__( 'Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be installed and active.', 'vanquish-shipping-tracking-for-woocommerce' );
         echo '</p></div>';
+    }
+
+}
+if ( !function_exists( 'vanstr_set_tracking' ) ) {
+    /**
+     * Attach tracking to an order from your own code.
+     *
+     * The supported way to do this from another plugin. It exists because the
+     * alternatives both age badly: the meta keys (_vanstr_*) are internal and may
+     * change, and calling the Com\Order class directly ties somebody else's
+     * integration to the name of one of our internal classes, so a refactor here
+     * would break their site and we would get the blame. This signature is the
+     * contract that stays.
+     *
+     * Safe to call at any point after `plugins_loaded`. Guard the call with
+     * function_exists( 'vanstr_set_tracking' ) so your code survives the plugin
+     * being deactivated.
+     *
+     * Since 1.0.15 every call also leaves an order note, so shipments booked by an
+     * integration leave the same timestamped trail as the ones typed by hand.
+     *
+     * Example:
+     *
+     *     if ( function_exists( 'vanstr_set_tracking' ) ) {
+     *         vanstr_set_tracking( $order_id, '1Z999AA10123456784', 'ups', '2026-09-09' );
+     *     }
+     *
+     * @param int|WC_Order $order           Order id or object.
+     * @param string       $tracking_number Tracking number.
+     * @param string       $carrier         Carrier slug (see Shipping Tracking >
+     *                                      Shipping companies, in brackets), or the
+     *                                      id of one of your custom companies.
+     * @param string|null  $dispatch_date   Dispatch date as Y-m-d. Null leaves the
+     *                                      stored one untouched; any other format is
+     *                                      rejected and stored empty rather than
+     *                                      written through in a shape nothing here
+     *                                      can read back.
+     * @return bool True when the tracking was written, false when WooCommerce is
+     *              unavailable or the order does not exist.
+     */
+    function vanstr_set_tracking(
+        $order,
+        $tracking_number,
+        $carrier,
+        $dispatch_date = null
+    ) {
+        // Never fatal in someone else's plugin: WooCommerce may be inactive, and
+        // Com\Order calls wc_get_order() without a guard of its own.
+        if ( !function_exists( 'wc_get_order' ) ) {
+            return false;
+        }
+        $vanstr_order = ( $order instanceof WC_Order ? $order : wc_get_order( $order ) );
+        if ( !$vanstr_order instanceof WC_Order ) {
+            return false;
+        }
+        if ( null !== $dispatch_date ) {
+            $dispatch_date = \Vanquish\ShippingTracking\Com\DateField::normalize( $dispatch_date );
+        }
+        ( new \Vanquish\ShippingTracking\Com\Order() )->set_tracking(
+            $vanstr_order,
+            $tracking_number,
+            $carrier,
+            $dispatch_date
+        );
+        return true;
     }
 
 }
