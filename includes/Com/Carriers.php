@@ -54,9 +54,33 @@ class Carriers {
 			return self::$cache;
 		}
 
-		self::$cache = $this->parse( VANSTR_DIR . 'data/couriers.csv' );
+		self::$cache = $this->apply_link_overrides( $this->parse( VANSTR_DIR . 'data/couriers.csv' ) );
 
 		return self::$cache;
+	}
+
+	/**
+	 * Replace the home-page links of a few carriers with direct ones.
+	 *
+	 * See data/carrier-link-overrides.php: links to the parcel itself for
+	 * carriers the catalogue only links to the home page of. Applied here, at
+	 * load, rather than written into couriers.csv, which is regenerated from
+	 * TrackingMore at every release.
+	 *
+	 * @param array $carriers Carriers keyed by slug.
+	 * @return array
+	 */
+	private function apply_link_overrides( array $carriers ) {
+		$file      = VANSTR_DIR . 'data/carrier-link-overrides.php';
+		$overrides = is_readable( $file ) ? (array) include $file : array();
+
+		foreach ( $overrides as $slug => $url ) {
+			if ( isset( $carriers[ $slug ] ) ) {
+				$carriers[ $slug ]['tracking_url'] = (string) $url;
+			}
+		}
+
+		return $carriers;
 	}
 
 	/**

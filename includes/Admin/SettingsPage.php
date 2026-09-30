@@ -8,6 +8,7 @@
 namespace Vanquish\ShippingTracking\Admin;
 
 use Vanquish\ShippingTracking\Com\Html;
+use Vanquish\ShippingTracking\Com\ProTeaser;
 use Vanquish\ShippingTracking\Com\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -155,6 +156,19 @@ class SettingsPage {
 							</p>
 						</td>
 					</tr>
+
+					<?php if ( ProTeaser::should_show() ) : ?>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Trackings from shipping services', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
+							<td>
+								<input type="hidden" name="vanstr_held_digest_shown" value="1" />
+								<?php Html::toggle( 'vanstr_held_digest', $settings->sends_held_digest(), __( 'Email me a daily summary of the trackings my customers cannot see', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?>
+								<p class="description">
+									<?php esc_html_e( 'When a shipping service sends a second tracking for an order, the free version keeps it on the order but shows your customer only the first one. The summary lists those orders, at most once a day, and only when it happens.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+								</p>
+							</td>
+						</tr>
+					<?php endif; ?>
 
 					<tr>
 						<th scope="row"><label for="vanstr_email_position"><?php esc_html_e( 'Position in emails', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label></th>
@@ -320,16 +334,23 @@ class SettingsPage {
 		$email_position      = isset( $input['vanstr_email_position'] ) ? sanitize_key( $input['vanstr_email_position'] ) : 'before';
 		$order_page_position = isset( $input['vanstr_order_page_position'] ) ? sanitize_key( $input['vanstr_order_page_position'] ) : 'after';
 
-		( new Settings() )->save(
-			array(
-				'show_on_statuses'    => $statuses,
-				'email_enabled'       => isset( $input['vanstr_email_enabled'] ),
-				'complete_on_save'    => isset( $input['vanstr_complete_on_save'] ),
-				'prefill_dispatch_date' => isset( $input['vanstr_prefill_dispatch_date'] ),
-				'email_position'      => in_array( $email_position, $positions, true ) ? $email_position : 'before',
-				'order_page_position' => in_array( $order_page_position, $positions, true ) ? $order_page_position : 'after',
-			)
+		$values = array(
+			'show_on_statuses'    => $statuses,
+			'email_enabled'       => isset( $input['vanstr_email_enabled'] ),
+			'complete_on_save'    => isset( $input['vanstr_complete_on_save'] ),
+			'prefill_dispatch_date' => isset( $input['vanstr_prefill_dispatch_date'] ),
+			'email_position'      => in_array( $email_position, $positions, true ) ? $email_position : 'before',
+			'order_page_position' => in_array( $order_page_position, $positions, true ) ? $order_page_position : 'after',
 		);
+
+		// The summary switch is only on the page in the free version. Read it
+		// only when it was there, or saving the page in premium would turn it
+		// off behind the merchant's back (an absent checkbox reads as "off").
+		if ( isset( $input['vanstr_held_digest_shown'] ) ) {
+			$values['held_digest'] = isset( $input['vanstr_held_digest'] );
+		}
+
+		( new Settings() )->save( $values );
 
 		/**
 		 * Settings form submitted and accepted.

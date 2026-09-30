@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-09-30 18:05+0200\n"
+"POT-Creation-Date: 2026-09-30 19:15+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -23,6 +23,7 @@ msgstr ""
 
 #: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:66
 #: includes/Admin/CompaniesPage.php:110
+#: includes/Integrations/HeldTrackings.php:288
 msgid "Shipping Tracking"
 msgstr ""
 
@@ -75,7 +76,7 @@ msgstr ""
 msgid "Carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:104
+#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:105
 msgid "Settings saved."
 msgstr ""
 
@@ -314,14 +315,14 @@ msgid "On: %s"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:159
-#: includes/Premium/AdditionalShipments.php:368
+#: includes/Premium/AdditionalShipments.php:382
 #: includes/Premium/QuickAssign/QuickAssignPage.php:219
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:373
+#: includes/Premium/AdditionalShipments.php:387
 #: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
@@ -336,7 +337,7 @@ msgid "Mark this order as completed"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:190
-#: includes/Premium/AdditionalShipments.php:378
+#: includes/Premium/AdditionalShipments.php:392
 #: includes/Premium/QuickAssign/QuickAssignPage.php:221
 msgid "Dispatch date"
 msgstr ""
@@ -652,50 +653,50 @@ msgid ""
 "per-shipment toggle so you decide when it goes out."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:101
+#: includes/Admin/SettingsPage.php:102
 msgid "Shipping Tracking — Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:108
+#: includes/Admin/SettingsPage.php:109
 msgid "Settings reset. The tracking on your orders was left untouched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:112
+#: includes/Admin/SettingsPage.php:113
 msgid "Nothing was reset: tick the confirmation box first."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:119
+#: includes/Admin/SettingsPage.php:120
 #: includes/Premium/DeliveryDate/Page.php:102
 msgid "General"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:122
+#: includes/Admin/SettingsPage.php:123
 msgid "Show tracking on statuses"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:125
+#: includes/Admin/SettingsPage.php:126
 msgid ""
 "Show the tracking info only when the order has one of these statuses. Leave "
 "them all off to always show it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:136
+#: includes/Admin/SettingsPage.php:137
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:138
+#: includes/Admin/SettingsPage.php:139
 msgid "Add the tracking info to WooCommerce order emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:143
+#: includes/Admin/SettingsPage.php:144
 msgid "Order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:145
+#: includes/Admin/SettingsPage.php:146
 msgid "Tick \"Mark this order as completed\" by default on the order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:147
+#: includes/Admin/SettingsPage.php:148
 msgid ""
 "For warehouses that complete an order as soon as the tracking is entered: "
 "with this on, typing the tracking number and pressing Update is enough. "
@@ -703,41 +704,56 @@ msgid ""
 "there on the order itself either way."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:151
+#: includes/Admin/SettingsPage.php:152
 msgid "Start the dispatch date on today's date"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:154
+#: includes/Admin/SettingsPage.php:155
 msgid ""
 "Only on orders that have no dispatch date yet, and only in the box: nothing "
 "is written to the order until you press Update. Turn it on if you enter the "
 "tracking on the day you ship."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:160
-msgid "Position in emails"
+#: includes/Admin/SettingsPage.php:162
+msgid "Trackings from shipping services"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:165
+msgid "Email me a daily summary of the trackings my customers cannot see"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:167
+msgid ""
+"When a shipping service sends a second tracking for an order, the free "
+"version keeps it on the order but shows your customer only the first one. "
+"The summary lists those orders, at most once a day, and only when it happens."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:174
+msgid "Position in emails"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:181
 msgid ""
 "Where the tracking appears inside the order emails. Before the table puts it "
 "at the top, which is usually what a customer is looking for in a shipping "
 "email."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:172
+#: includes/Admin/SettingsPage.php:186
 msgid "Position on the order page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:179
+#: includes/Admin/SettingsPage.php:193
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:205 includes/Admin/SettingsPage.php:224
+#: includes/Admin/SettingsPage.php:219 includes/Admin/SettingsPage.php:238
 msgid "Reset settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:208
+#: includes/Admin/SettingsPage.php:222
 msgid ""
 "Deletes every setting of this plugin and returns it to its defaults: general "
 "options, message templates, custom carriers, enabled carriers, and — with "
@@ -745,17 +761,17 @@ msgid ""
 "options and import settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:212
+#: includes/Admin/SettingsPage.php:226
 msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:213
+#: includes/Admin/SettingsPage.php:227
 msgid ""
 "Carriers, tracking numbers and dispatch dates stay on every order, exactly "
 "as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:219
+#: includes/Admin/SettingsPage.php:233
 msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
@@ -823,18 +839,18 @@ msgstr ""
 msgid "Track shipment"
 msgstr ""
 
-#: includes/Com/Order.php:176
+#: includes/Com/Order.php:193
 msgid "Shipping tracking removed."
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Com/Order.php:187
+#: includes/Com/Order.php:204
 #, php-format
 msgid "Shipping tracking added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Com/Order.php:189
+#: includes/Com/Order.php:206
 #, php-format
 msgid "Shipping tracking updated: %s"
 msgstr ""
@@ -847,11 +863,11 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/Com/Settings.php:212
+#: includes/Com/Settings.php:225
 msgid "Before the order table"
 msgstr ""
 
-#: includes/Com/Settings.php:213
+#: includes/Com/Settings.php:226
 msgid "After the order table"
 msgstr ""
 
@@ -873,54 +889,226 @@ msgstr ""
 msgid "No tracking information is available for this order yet."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:227
+#. translators: 1: site name, 2: number of trackings.
+#: includes/Integrations/HeldTrackings.php:145
+#, php-format
+msgid "[%1$s] %2$d tracking your customers cannot see"
+msgid_plural "[%1$s] %2$d trackings your customers cannot see"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Integrations/HeldTrackings.php:152
+msgid ""
+"Since the last summary, this tracking arrived from a shipping service for an "
+"order that already had one."
+msgid_plural ""
+"Since the last summary, these trackings arrived from a shipping service for "
+"orders that already had one."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Integrations/HeldTrackings.php:157
+msgid ""
+"The free version of Shipping Tracking shows one tracking per order, so your "
+"customers do not see them. They are kept on each order, nothing is lost."
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/Integrations/HeldTrackings.php:164
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#. translators: %d: number of orders not listed.
+#: includes/Integrations/HeldTrackings.php:179
+#, php-format
+msgid "…and %d more orders."
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:184
+msgid ""
+"The premium version shows every parcel to your customer, each with its own "
+"tracking link, and the ones kept so far appear by themselves once it is "
+"active:"
+msgstr ""
+
+#. translators: %s: URL of the plugin's settings page.
+#: includes/Integrations/HeldTrackings.php:190
+#, php-format
+msgid "You can turn this summary off under Shipping Tracking > Settings: %s"
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:217
+msgid "Also received for this order, not shown to your customer:"
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:239
+msgid "The free version shows one tracking per order."
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:241
+msgid ""
+"With Premium every parcel gets its own link, and these appear by themselves."
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:242
+msgid "Upgrade to Premium"
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:294
+#, php-format
+msgid ""
+"%d tracking arrived from a shipping service for an order that already had "
+"one. The free version shows one tracking per order, so your customer does "
+"not see it; it is kept on the order."
+msgid_plural ""
+"%d trackings arrived from a shipping service for orders that already had "
+"one. The free version shows one tracking per order, so your customers do not "
+"see them; they are kept on each order."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Integrations/HeldTrackings.php:305
+msgid "Orders:"
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:310
+msgid "Show every parcel with Premium"
+msgstr ""
+
+#: includes/Integrations/HeldTrackings.php:312
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Integrations/Intake.php:332
+#, php-format
+msgid ""
+"Another tracking arrived for this order: %s. The free version of Shipping "
+"Tracking shows one tracking per order, so your customer does not see this "
+"one. It is kept here, and the premium version shows every parcel with its "
+"own link."
+msgstr ""
+
+#. translators: %s: list of tracking numbers, each followed by the carrier name in brackets.
+#: includes/Integrations/OfficialImport.php:161
+#, php-format
+msgid "Tracking brought over from WooCommerce Shipment Tracking: %s."
+msgstr ""
+
+#: includes/Integrations/RestController.php:173
+msgid "Sorry, you cannot list resources."
+msgstr ""
+
+#: includes/Integrations/RestController.php:183
+msgid "Sorry, you are not allowed to create resources."
+msgstr ""
+
+#: includes/Integrations/RestController.php:193
+msgid "Sorry, you cannot view this resource."
+msgstr ""
+
+#: includes/Integrations/RestController.php:203
+msgid "Sorry, you are not allowed to delete this resource."
+msgstr ""
+
+#: includes/Integrations/RestController.php:261
+msgid "Cannot create existing order shipment tracking."
+msgstr ""
+
+#: includes/Integrations/RestController.php:293
+msgid "A tracking number is required."
+msgstr ""
+
+#: includes/Integrations/RestController.php:348
+msgid "The shipment tracking cannot be deleted."
+msgstr ""
+
+#: includes/Integrations/RestController.php:449
+msgid "Invalid order ID."
+msgstr ""
+
+#: includes/Integrations/RestController.php:461
+msgid "Invalid shipment tracking ID."
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:241
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:228
+#: includes/Premium/AdditionalShipments.php:242
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:263
+#: includes/Premium/AdditionalShipments.php:277
 msgid "Two parcels, sent together."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:264
+#: includes/Premium/AdditionalShipments.php:278
 msgid "Blue T-shirt, Coffee mug"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:308
-#: includes/Premium/AdditionalShipments.php:383
+#: includes/Premium/AdditionalShipments.php:322
+#: includes/Premium/AdditionalShipments.php:397
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:313
-#: includes/Premium/AdditionalShipments.php:388
+#: includes/Premium/AdditionalShipments.php:327
+#: includes/Premium/AdditionalShipments.php:402
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:315
+#: includes/Premium/AdditionalShipments.php:329
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:334
+#: includes/Premium/AdditionalShipments.php:348
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:336
+#: includes/Premium/AdditionalShipments.php:350
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:346
+#: includes/Premium/AdditionalShipments.php:360
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:406
+#: includes/Premium/AdditionalShipments.php:420
 #: includes/Premium/QuickAssign/QuickAssignPage.php:560
 msgid "Remove this shipment"
 msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Premium/AdditionalShipments.php:573
+#, php-format
+msgid "Additional shipment added: %s"
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Premium/AdditionalShipments.php:576
+#, php-format
+msgid "Additional shipment updated: %s"
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Premium/AdditionalShipments.php:583
+#, php-format
+msgid "Additional shipment removed: %s"
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:733
+#, php-format
+msgid ""
+"%d tracking received while the free version was active is now shown to your "
+"customer as an additional shipment."
+msgid_plural ""
+"%d trackings received while the free version was active are now shown to "
+"your customer as additional shipments."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:110
 msgid "Reading the file…"
@@ -1866,6 +2054,20 @@ msgstr ""
 
 #: includes/Premium/Notification/ShipmentEmail.php:67
 msgid "Your order is on its way"
+msgstr ""
+
+#. translators: 1: tracking number, 2: error from PayPal.
+#: includes/Premium/PayPalTracking.php:119
+#, php-format
+msgid ""
+"The tracking %1$s could not be sent to PayPal: %2$s It will be tried again "
+"the next time this order's tracking changes."
+msgstr ""
+
+#. translators: 1: tracking number, 2: carrier name.
+#: includes/Premium/PayPalTracking.php:134
+#, php-format
+msgid "Tracking sent to PayPal: %1$s (%2$s)."
 msgstr ""
 
 #: includes/Premium/PremiumSettings.php:151

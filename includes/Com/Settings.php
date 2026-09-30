@@ -166,6 +166,19 @@ class Settings {
 		return (bool) $this->get( 'prefill_dispatch_date', false );
 	}
 
+	/**
+	 * Whether the daily summary of held trackings is emailed (free version).
+	 *
+	 * On by default: it is the one channel that reaches a merchant whose
+	 * shipping runs on its own and who rarely opens the admin, and it is only
+	 * ever sent when a tracking was actually held. See Integrations\HeldTrackings.
+	 *
+	 * @return bool
+	 */
+	public function sends_held_digest() {
+		return (bool) $this->get( 'held_digest', true );
+	}
+
 	public function get_show_on_statuses() {
 		$value = $this->get( 'show_on_statuses', array() );
 

@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,18 +15,32 @@ Tracking numbers on WooCommerce orders and emails: 1,600+ carriers with logos, a
 
 Every parcel you ship brings the same question: where is my order? Vanquish Shipping Tracking for WooCommerce answers it before it is asked. Add a carrier and a tracking number to an order, and your customer finds them in the order emails and on their order page — with the carrier's logo and a link to the carrier's tracking page, the tracking number already filled in whenever the carrier supports it.
 
-**HPOS compatible** · **1,600+ carriers, with logos** · **No account, no API key, no data sent** · **WPML & Polylang ready**
+**HPOS compatible** · **1,600+ carriers, with logos** · **Works with ShipStation** · **Shipment Tracking API compatible** · **No account, no API key, no data sent** · **WPML & Polylang ready**
 
 = How it works =
 
 1. Install and activate the plugin. WooCommerce is the only requirement.
 2. Under **Shipping Tracking → Shipping companies**, switch on the carriers you ship with. You can skip this: until you choose, every carrier is offered.
-3. Open an order, pick the carrier, type the tracking number and press Update.
+3. Open an order, pick the carrier, type the tracking number and press Update — or let ShipStation or your shipping service send it: it lands on the order by itself.
 4. Your customer gets the tracking — with a link straight to the carrier — in the order emails and on their order page.
+
+= Switching from WooCommerce Shipment Tracking? =
+
+Your tools keep working: shipping services, label printers and ERPs that send tracking to WooCommerce Shipment Tracking find the same API here, and ShipStation is supported out of the box. The tracking already on your orders comes across by itself, the first time each order is shown, and the extension's own data is left where it is — so trying this plugin costs you nothing.
 
 = Free, with no strings attached =
 
 Everything in the free version works without an account, an API key or a subscription, and sends no data anywhere. That includes your own custom carriers with their own tracking links, the carrier logos in emails and on the order page, the message editor with its live preview, and a form where customers look up their own tracking.
+
+= Premium: your customers follow the parcel without leaving your store =
+
+The free version sends your customer to the carrier's website. Premium brings the whole journey onto your own order page:
+
+* **Live shipment status** — picked up, in transit, out for delivery, delivered — shown as a timeline drawn by your store, in your theme, not a widget embedded from someone else's site.
+* **Emails at the moments that matter** — "out for delivery", "ready for pickup", "delivered", sent as real WooCommerce emails — and an alert for you when a parcel reports a problem or stops moving.
+* **Every parcel of an order**, each with its own link and its own timeline.
+
+It runs on your own AfterShip, TrackingMore or track123 account: you bring the API key, requests go straight from your store to the service.
 
 = Free features =
 
@@ -58,15 +72,23 @@ Everything in the free version works without an account, an API key or a subscri
 * **A tracking column** in the admin orders list.
 * **HPOS** (High-Performance Order Storage) compatible.
 
+**Works with your shipping tools**
+
+* **A REST API compatible with WooCommerce Shipment Tracking** — shipping services, label tools and ERPs built to send tracking to the official WooCommerce Shipment Tracking extension send it to this plugin just the same, with nothing to set up: the tracking appears on the order, in the emails and on your customer's order page. Active whenever neither that extension nor Advanced Shipment Tracking is installed.
+* **ShipStation** — the tracking ShipStation for WooCommerce reports when it ships an order is added automatically, and ShipStation's own tracking note is kept private, so your customer is not told twice.
+* **One tracking per order in the free version** — when a service sends a second one for the same order, it is kept on the order, never lost, and you are told: on the order itself, in the admin, and in a summary email at most once a day, which you can turn off.
+
 **For developers and for switching plugins**
 
 * **`vanstr_set_tracking()`**, a documented function for attaching tracking from your own code when your warehouse software or carrier plugin books the parcel.
+* **Migration from WooCommerce Shipment Tracking** — each order's tracking is brought over the first time the order is shown, and the extension's own data is left in place.
 * **Automatic migration** of your settings and each order's tracking from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
 
 = Premium features =
 
 * **In-site shipping timeline** — show the live shipment status (picked up, in transit, out for delivery, delivered…) as a timeline on the order page, drawn by your own site rather than embedded from the provider. Bring your own API key from AfterShip, TrackingMore or track123; requests go straight from your site to the service you chose. Includes a one-click connection test.
-* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains.
+* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves.
+* **PayPal tracking** — with WooCommerce PayPal Payments, the tracking of each order paid through it is added to the PayPal transaction, whether you type it in, import it or a shipping service sends it. PayPal takes the tracking into account when releasing held payments and settling "item not received" disputes.
 * **Per-product tracking** — when a shipment is tied to specific products, its tracking link is shown next to those products on the order page and in the emails (can be turned off).
 * **Shipping estimates for products** — show an estimated shipping (dispatch) date on the product page, cart, checkout, order and emails, computed from rules you set per product, category or tag (shipping days, cut-off hour, processing days, holidays, optional date range), with a configurable out-of-stock text.
 * **Delivery estimates for shipping methods** — attach a "3–5 days" style estimate to each shipping method, shown with the method in the cart and at checkout. Works in both the block and the classic checkout.
@@ -82,13 +104,14 @@ Carrier names and logos are trademarks of their respective owners, shown only to
 
 **The free version does not send any data to external services.** It only builds direct links to the carriers' own tracking pages, which the customer opens in their browser.
 
-The **premium version** can connect to external services. Both are configured and controlled entirely by you:
+The **premium version** can connect to external services. All of them are configured and controlled entirely by you:
 
 1. **Tracking providers (in-site timeline).** When you enable the shipping timeline and select a provider, the plugin sends the order's tracking number and carrier code to that provider's API to retrieve the shipment status, using your own account's API key. No data is sent until you enter an API key and select the provider. Supported providers:
    * AfterShip — [https://www.aftership.com/](https://www.aftership.com/) ([terms](https://www.aftership.com/legal/terms-of-service), [privacy](https://www.aftership.com/legal/privacy))
    * TrackingMore, operated by CWILL — [https://www.trackingmore.com/](https://www.trackingmore.com/) ([terms](https://www.cwill.com/terms-of-service/), [privacy](https://www.cwill.com/privacy-policy/))
    * track123 — [https://www.track123.com/](https://www.track123.com/) ([terms](https://www.track123.com/en/termsOfService), [privacy](https://www.track123.com/privacy))
 2. **Scheduled CSV import.** If you enable the scheduled bulk import, the plugin periodically downloads a CSV file from the URL that you configure (typically a feed published by your own warehouse or fulfilment service). No data is sent to that URL; the file is only fetched.
+3. **PayPal.** When WooCommerce PayPal Payments is active, the tracking number and carrier name of each order paid through it are passed to that plugin, which adds them to the order's PayPal transaction with your own PayPal account. Nothing is sent for orders paid any other way. PayPal — [https://www.paypal.com/](https://www.paypal.com/) ([terms](https://www.paypal.com/us/legalhub/paypal/useragreement-full), [privacy](https://www.paypal.com/us/legalhub/paypal/privacy-full))
 
 = More WooCommerce plugins by Vanquish =
 
@@ -119,7 +142,19 @@ Yes, in the free version. Under **Shipping Tracking → Shipping companies → C
 
 = Can I add more than one tracking number to an order? =
 
-In the premium version, yes: an order can have several shipments, each with its own carrier, tracking number, dispatch date, note and the products it contains, and each is shown to the customer with its own link. The free version has one shipment per order.
+In the premium version, yes: an order can have several shipments, each with its own carrier, tracking number, dispatch date, note and the products it contains, and each is shown to the customer with its own link. The free version has one shipment per order; a second tracking sent by a shipping service is kept on the order and shown to your customer as soon as you switch to premium.
+
+= Does it work with ShipStation and other shipping services? =
+
+Yes. ShipStation for WooCommerce reports the tracking of each shipment, and the plugin adds it to the order by itself. Services, label tools and ERPs that send tracking to the official WooCommerce Shipment Tracking extension find the same REST API here (`/wp-json/wc/v3/orders/<id>/shipment-trackings`, and the `wc/v1`, `wc/v2` and `wc-shipment-tracking/v3` versions of it), so they work unchanged. The carrier they name is matched to the plugin's list; one it does not know becomes a custom company, with the link that came with it. If WooCommerce Shipment Tracking or Advanced Shipment Tracking is active, the API is left to them.
+
+= I use WooCommerce Shipment Tracking. Can I switch without losing the tracking? =
+
+Yes. Deactivate it and activate this plugin: the tracking of each order is brought over the first time the order is shown — in the admin, an email or the customer's order page — so there is no bulk job to run. The extension's own data is left untouched, so switching back loses nothing. Orders with more than one tracking keep them all: the premium version shows each one to your customer, the free version shows the first and keeps the others on the order.
+
+= Can the tracking be sent to PayPal? =
+
+Yes, in the premium version, for orders paid through WooCommerce PayPal Payments (version 3.1.0 or later). Every tracking added to such an order — typed in, imported, or sent by ShipStation or another service — is added to its PayPal transaction, and a note on the order says so. If PayPal cannot take it yet, for example because the payment is only authorised and not captured, the note says why and it is sent again the next time the order's tracking changes.
 
 = Can I import tracking numbers in bulk? =
 
@@ -191,6 +226,15 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: a REST API compatible with the official WooCommerce Shipment Tracking extension. Shipping services, label tools and ERPs built to send tracking to that extension can now send it to this plugin, unchanged: the same routes on `wc/v1`, `wc/v2`, `wc/v3` and `wc-shipment-tracking/v3`, the same fields and the same answers. The API is left alone whenever that extension or Advanced Shipment Tracking is active.
+* New: ShipStation. The tracking ShipStation for WooCommerce reports when it ships an order is added to the order automatically, and its tracking note is kept private, since your customer already gets the tracking from this plugin.
+* New: migration from WooCommerce Shipment Tracking. Each order's tracking is brought over the first time the order is shown, carriers included; the extension's data is left in place.
+* New: in the free version, a second tracking sent for an order that already has one is kept on the order and reported to you — on the order, in the admin, and in a summary email at most once a day, which can be turned off under Shipping Tracking > Settings. Premium shows it to your customer as an additional shipment, including the ones kept before switching.
+* New (premium): the tracking of orders paid through WooCommerce PayPal Payments is added to their PayPal transaction.
+* New (premium): additional shipments leave an order note when they are added, changed or removed, like the main shipment always has, whether they were typed in, imported or sent by a service.
+* Improved: 15 carriers now link to the parcel itself instead of their home page, among them DPD Germany, DPD Netherlands, DPD Austria, DPD Poland, An Post, Parcelforce, DHL Parcel UK, bpost and NZ Post.
 
 = 1.1.1 =
 * Fixed: updating an order could erase its carrier. The carrier dropdown on the order screen listed only the carriers you have switched on, so an order shipped with a carrier you later switched off — or one that arrived from a CSV with a carrier you never switched on — had nothing to select, and pressing Update, even just to change the order status, saved it with no carrier: the customer lost the carrier name and the tracking link. The dropdown now always includes the carrier already saved on the order, under "Saved on this order". The extra shipments of the premium version had the same problem and are fixed too.

@@ -106,9 +106,12 @@ class Order {
 	 * @param string        $tracking_number Tracking number.
 	 * @param string        $carrier         Carrier slug or custom-company id.
 	 * @param string|null   $dispatch_date   Dispatch date (Y-m-d); null leaves it untouched.
+	 * @param bool          $note            Whether to record the change in an order note.
+	 *                                       False only for imports of tracking that
+	 *                                       already existed, which note it themselves.
 	 * @return void
 	 */
-	public function set_tracking( $order, $tracking_number, $carrier, $dispatch_date = null ) {
+	public function set_tracking( $order, $tracking_number, $carrier, $dispatch_date = null, $note = true ) {
 		$order = $this->resolve( $order );
 		if ( ! $order ) {
 			return;
@@ -133,7 +136,21 @@ class Order {
 
 		$order->save();
 
-		$this->note_tracking_change( $order, $was_number, $was_carrier, $number, $carrier );
+		if ( $note ) {
+			$this->note_tracking_change( $order, $was_number, $was_carrier, $number, $carrier );
+		}
+
+		if ( $was_number !== $number || $was_carrier !== $carrier ) {
+			/**
+			 * The tracking of an order changed — added, corrected or removed, from
+			 * the order screen, an import or an integration alike.
+			 *
+			 * Premium sends the new tracking to PayPal from here.
+			 *
+			 * @param \WC_Order $order The order.
+			 */
+			do_action( 'vanstr_order_tracking_changed', $order );
+		}
 	}
 
 	/**
@@ -235,6 +252,17 @@ class Order {
 	 * @return void
 	 */
 	private function maybe_migrate( \WC_Order $order ) {
+		/**
+		 * An order's tracking is being read.
+		 *
+		 * The moment for other stores of tracking to bring theirs in, before it
+		 * is read: Integrations\OfficialImport converts what the official
+		 * WooCommerce Shipment Tracking extension left on the order.
+		 *
+		 * @param \WC_Order $order The order.
+		 */
+		do_action( 'vanstr_order_read', $order );
+
 		// The migration is driven by the presence of the LEGACY keys, not by the
 		// absence of the new ones. This way it also self-heals an order left in a
 		// half-migrated state by an earlier build (new key set, legacy keys still

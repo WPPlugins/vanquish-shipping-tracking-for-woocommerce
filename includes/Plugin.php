@@ -73,6 +73,16 @@ final class Plugin {
         new Com\Migration();
         new Com\Settings();
         new Com\Shortcodes();
+        // Trackings sent by other systems. Not admin-only: they arrive through
+        // REST requests and cron, and the summary email is sent by cron.
+        new Integrations\HeldTrackings();
+        // The shipment-tracking REST routes of the official extension, answered
+        // by this plugin when neither it nor AST is active.
+        add_action( 'rest_api_init', array(Integrations\RestController::class, 'boot') );
+        // The tracking ShipStation for WooCommerce reports when it ships.
+        new Integrations\ShipStation();
+        // The tracking the official Shipment Tracking extension left on orders.
+        new Integrations\OfficialImport();
         // Frontend.
         new Frontend\Assets();
         new Frontend\OrderDisplay();
