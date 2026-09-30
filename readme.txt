@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -191,6 +191,9 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: updating an order could erase its carrier. The carrier dropdown on the order screen listed only the carriers you have switched on, so an order shipped with a carrier you later switched off — or one that arrived from a CSV with a carrier you never switched on — had nothing to select, and pressing Update, even just to change the order status, saved it with no carrier: the customer lost the carrier name and the tracking link. The dropdown now always includes the carrier already saved on the order, under "Saved on this order". The extra shipments of the premium version had the same problem and are fixed too.
 
 = 1.1.0 =
 * New: the Shipping companies page, rebuilt. Your carriers are shown as a grid with their logo, country and slug, and a "Direct link" mark on the ones whose link opens the parcel itself. "+ Add carriers" opens the full catalogue, searchable by name, country or slug, with "Enable all results" to switch on everything a search found. Custom companies have a tab of their own.

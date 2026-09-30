@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-09-30 15:08+0200\n"
+"POT-Creation-Date: 2026-09-30 18:05+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -54,15 +54,29 @@ msgstr ""
 msgid "Direct link"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:104
-msgid "Settings saved."
+#: includes/Admin/CarrierSelect.php:46
+#: includes/Premium/QuickAssign/QuickAssignPage.php:113
+msgid "— Select a carrier —"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:117 includes/Admin/CompaniesPage.php:192
-#: includes/Admin/OrderMetabox.php:173
-#: includes/Premium/AdditionalShipments.php:433
+#: includes/Admin/CarrierSelect.php:48
+msgid "Saved on this order"
+msgstr ""
+
+#: includes/Admin/CarrierSelect.php:53 includes/Admin/CompaniesPage.php:181
+#: includes/Admin/CompaniesPage.php:278
+#: includes/Premium/QuickAssign/QuickAssignPage.php:141
+msgid "Custom companies"
+msgstr ""
+
+#: includes/Admin/CarrierSelect.php:64 includes/Admin/CompaniesPage.php:117
+#: includes/Admin/CompaniesPage.php:192
 #: includes/Premium/QuickAssign/QuickAssignPage.php:155
 msgid "Carriers"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:104
+msgid "Settings saved."
 msgstr ""
 
 #. translators: %s: number of custom companies.
@@ -84,13 +98,6 @@ msgstr ""
 
 #: includes/Admin/CompaniesPage.php:179
 msgid "— No default —"
-msgstr ""
-
-#: includes/Admin/CompaniesPage.php:181 includes/Admin/CompaniesPage.php:278
-#: includes/Admin/OrderMetabox.php:166
-#: includes/Premium/AdditionalShipments.php:426
-#: includes/Premium/QuickAssign/QuickAssignPage.php:141
-msgid "Custom companies"
 msgstr ""
 
 #: includes/Admin/CompaniesPage.php:201 includes/Admin/CompaniesPage.php:224
@@ -306,36 +313,30 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:162
-#: includes/Premium/AdditionalShipments.php:367
+#: includes/Admin/OrderMetabox.php:159
+#: includes/Premium/AdditionalShipments.php:368
 #: includes/Premium/QuickAssign/QuickAssignPage.php:219
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:424
-#: includes/Premium/QuickAssign/QuickAssignPage.php:113
-msgid "— Select a carrier —"
-msgstr ""
-
-#: includes/Admin/OrderMetabox.php:182
-#: includes/Premium/AdditionalShipments.php:372
+#: includes/Premium/AdditionalShipments.php:373
 #: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:189
+#: includes/Admin/OrderMetabox.php:171
 msgid "Track this shipment"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:201
+#: includes/Admin/OrderMetabox.php:183
 msgid "Mark this order as completed"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:208
-#: includes/Premium/AdditionalShipments.php:377
+#: includes/Admin/OrderMetabox.php:190
+#: includes/Premium/AdditionalShipments.php:378
 #: includes/Premium/QuickAssign/QuickAssignPage.php:221
 msgid "Dispatch date"
 msgstr ""
@@ -872,51 +873,51 @@ msgstr ""
 msgid "No tracking information is available for this order yet."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:226
+#: includes/Premium/AdditionalShipments.php:227
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:227
+#: includes/Premium/AdditionalShipments.php:228
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:262
+#: includes/Premium/AdditionalShipments.php:263
 msgid "Two parcels, sent together."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:263
+#: includes/Premium/AdditionalShipments.php:264
 msgid "Blue T-shirt, Coffee mug"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:307
-#: includes/Premium/AdditionalShipments.php:382
+#: includes/Premium/AdditionalShipments.php:308
+#: includes/Premium/AdditionalShipments.php:383
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:312
-#: includes/Premium/AdditionalShipments.php:387
+#: includes/Premium/AdditionalShipments.php:313
+#: includes/Premium/AdditionalShipments.php:388
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:314
+#: includes/Premium/AdditionalShipments.php:315
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:333
+#: includes/Premium/AdditionalShipments.php:334
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:335
+#: includes/Premium/AdditionalShipments.php:336
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:345
+#: includes/Premium/AdditionalShipments.php:346
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:405
+#: includes/Premium/AdditionalShipments.php:406
 #: includes/Premium/QuickAssign/QuickAssignPage.php:560
 msgid "Remove this shipment"
 msgstr ""

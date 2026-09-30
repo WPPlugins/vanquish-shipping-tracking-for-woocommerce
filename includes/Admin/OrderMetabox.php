@@ -135,9 +135,6 @@ class OrderMetabox {
 		$current_carrier  = $order_service->get_carrier( $order );
 		$current_dispatch = $order_service->get_dispatch_date( $order );
 
-		$custom     = ( new CustomCompanies() )->get_all();
-		$predefined = ( new Carriers() )->get_enabled();
-
 		// An order with no carrier yet starts on the default one, if the merchant
 		// set it. Only the DROPDOWN is preselected: nothing is written until they
 		// save, so opening an order changes nothing on its own.
@@ -160,22 +157,7 @@ class OrderMetabox {
 		<div class="vanstr-shipment vanstr-shipment--main">
 			<p class="form-field">
 				<label for="vanstr_carrier"><?php esc_html_e( 'Carrier', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<select id="vanstr_carrier" name="vanstr_carrier" class="wc-enhanced-select" style="width:100%;max-width:340px;">
-					<option value=""><?php esc_html_e( '— Select a carrier —', 'vanquish-shipping-tracking-for-woocommerce' ); ?></option>
-					<?php if ( ! empty( $custom ) ) : ?>
-						<optgroup label="<?php esc_attr_e( 'Custom companies', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
-							<?php foreach ( $custom as $id => $company ) : ?>
-								<?php if ( empty( $company['name'] ) ) { continue; } ?>
-								<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $selected_carrier, (string) $id ); ?>><?php echo esc_html( $company['name'] ); ?></option>
-							<?php endforeach; ?>
-						</optgroup>
-					<?php endif; ?>
-					<optgroup label="<?php esc_attr_e( 'Carriers', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
-						<?php foreach ( $predefined as $slug => $carrier ) : ?>
-							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $selected_carrier, (string) $slug ); ?>><?php echo esc_html( $carrier['name'] ); ?></option>
-						<?php endforeach; ?>
-					</optgroup>
-				</select>
+				<?php CarrierSelect::render( 'vanstr_carrier', $selected_carrier, 'vanstr_carrier' ); ?>
 			</p>
 
 			<p class="form-field">
