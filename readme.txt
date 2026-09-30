@@ -5,36 +5,63 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.16
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a tracking number and carrier to WooCommerce orders and emails, with a direct link to the carrier tracking page.
+Tracking numbers on WooCommerce orders and emails: 1,600+ carriers with logos, a direct tracking link and a Track button. No account needed.
 
 == Description ==
 
-Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a shipping carrier and a dispatch date to each WooCommerce order. The tracking information is shown to your customers in the order emails and on the order details / My Account page, with a direct link to the carrier's tracking page — the link already has the tracking code filled in whenever the carrier supports it.
+Every parcel you ship brings the same question: where is my order? Vanquish Shipping Tracking for WooCommerce answers it before it is asked. Add a carrier and a tracking number to an order, and your customer finds them in the order emails and on their order page — with the carrier's logo and a link to the carrier's tracking page, the tracking number already filled in whenever the carrier supports it.
+
+**HPOS compatible** · **1,600+ carriers, with logos** · **No account, no API key, no data sent** · **WPML & Polylang ready**
+
+= How it works =
+
+1. Install and activate the plugin. WooCommerce is the only requirement.
+2. Under **Shipping Tracking → Shipping companies**, switch on the carriers you ship with. You can skip this: until you choose, every carrier is offered.
+3. Open an order, pick the carrier, type the tracking number and press Update.
+4. Your customer gets the tracking — with a link straight to the carrier — in the order emails and on their order page.
+
+= Free, with no strings attached =
+
+Everything in the free version works without an account, an API key or a subscription, and sends no data anywhere. That includes your own custom carriers with their own tracking links, the carrier logos in emails and on the order page, the message editor with its live preview, and a form where customers look up their own tracking.
 
 = Free features =
 
-* Assign a carrier, tracking number and dispatch date to any order.
-* 1,600+ predefined carriers worldwide, each with a direct tracking link.
-* Narrow that list to the carriers you actually ship with, so the dropdown is three entries instead of 1,600.
-* Define your own carriers, with a tracking URL template that supports tracking code, postcode and country placeholders.
-* Tracking details inside the standard WooCommerce order emails.
-* Tracking details on the order details / My Account page.
-* Two fully editable tracking messages — one for the order page, one for the emails — with a visual editor and placeholders for the tracking number, carrier name, tracking link, order number, order page and dispatch date.
-* Tracking column in the admin orders list.
-* A shortcode that lets customers look up their own tracking with an order number and billing email, rate limited: `[vanstr_tracking_form]`.
-* Choose which order statuses show the tracking, whether it goes into the emails, and where it appears — before or after the order table, separately for the emails and the order page.
-* Optional default carrier, preselected on orders that have no tracking yet.
-* Optionally start the dispatch date on today's date, for shops that enter the tracking on the day they ship.
-* An order note every time the tracking is added or changed, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
-* Mark an order as completed from the order screen with one switch, right under the tracking. It appears on orders that are not completed yet, for shops that complete an order as soon as the tracking is in.
-* HPOS (High-Performance Order Storage) compatible.
-* A documented function, `vanstr_set_tracking()`, for attaching tracking from your own code when your warehouse software or carrier plugin books the parcel.
-* Multilingual ready: with WPML or Polylang active, every customer-facing message can be entered in each language, right on the plugin's settings pages.
-* Migrates your settings and each order's tracking automatically from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
+**Carriers**
+
+* **1,600+ predefined carriers worldwide**, most of them with their logo, each linking to its own tracking page. For about 400 of them the link opens the parcel directly, with the tracking number already filled in.
+* **Only the carriers you use** — pick them from a searchable grid showing each carrier's logo, country and a "Direct link" mark, so the order screen offers three carriers instead of 1,600.
+* **A default carrier**, optionally, preselected on orders that have no tracking yet.
+* **Your own carriers** — a local courier, your own deliveries — with a tracking URL template that takes the tracking code, the postcode and the country.
+
+**What your customers see**
+
+* **The tracking in the standard WooCommerce order emails** and on the order details / My Account page: the carrier's logo and name, the tracking number and link, and a "Track shipment" button in your email colours.
+* **Guest customers too**: the tracking also appears on the order confirmation page, which needs no login, and the `[vanstr_tracking_form]` shortcode lets anyone look up an order with its number and billing email. Failed attempts are rate limited.
+* **You decide where and when**: which order statuses show the tracking, whether it goes into the emails, and whether it sits before or after the order table — separately for the emails and the order page.
+
+**Messages**
+
+* **Two fully editable messages**, one for the order page and one for the emails, with a visual editor and a **live preview** beside it: a sample shipment on your own carrier, in your WooCommerce email colours, with the plain-text version one click away.
+* **Placeholders you insert with a click**: the carrier's logo and name, the tracking number and link, the "Track shipment" button, the order number, the order page and the dispatch date.
+* **Multilingual ready**: with WPML or Polylang active, every customer-facing message can be entered in each language, on the same screen.
+
+**Built for the way a shop ships**
+
+* **Carrier, tracking number and dispatch date** in a box in the side column of the order screen, with a "Track this shipment" link to check the parcel.
+* **The dispatch date can start on today's date**, for shops that enter the tracking on the day they ship.
+* **Mark the order as completed with one switch**, right under the tracking, on orders that are not completed yet.
+* **An order note every time the tracking is added or changed**, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
+* **A tracking column** in the admin orders list.
+* **HPOS** (High-Performance Order Storage) compatible.
+
+**For developers and for switching plugins**
+
+* **`vanstr_set_tracking()`**, a documented function for attaching tracking from your own code when your warehouse software or carrier plugin books the parcel.
+* **Automatic migration** of your settings and each order's tracking from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
 
 = Premium features =
 
@@ -44,10 +71,12 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 * **Shipping estimates for products** — show an estimated shipping (dispatch) date on the product page, cart, checkout, order and emails, computed from rules you set per product, category or tag (shipping days, cut-off hour, processing days, holidays, optional date range), with a configurable out-of-stock text.
 * **Delivery estimates for shipping methods** — attach a "3–5 days" style estimate to each shipping method, shown with the method in the cart and at checkout. Works in both the block and the classic checkout.
 * **Requested delivery date** — let customers pick a preferred delivery date (and an optional merchant-defined time slot) at checkout, within the window you configure (lead time, latest date, excluded weekdays and dates). Works in both the block and the classic checkout; editable from the admin order screen.
-* **Bulk import** — load tracking codes from a CSV (one row per shipment, auto-detected delimiter) with a progress bar, plus an optional scheduled import that fetches a CSV from a URL you configure.
+* **CSV import** — drag and drop a CSV of tracking codes (one row per shipment, separator detected on its own) and say how its dates are written, so 07/09 is never read the wrong way round; a progress bar follows the import. An optional scheduled import fetches a CSV from a URL you configure.
 * **Quick assign** — fill in tracking for many orders from a single screen, with filters, per-row notifications and an optional status change after saving.
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
 * **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately.
+
+Carrier names and logos are trademarks of their respective owners, shown only to identify each carrier. The logos ship with the plugin: displaying them never contacts any external server.
 
 == External services ==
 
@@ -56,10 +85,16 @@ Vanquish Shipping Tracking for WooCommerce lets you attach a tracking number, a 
 The **premium version** can connect to external services. Both are configured and controlled entirely by you:
 
 1. **Tracking providers (in-site timeline).** When you enable the shipping timeline and select a provider, the plugin sends the order's tracking number and carrier code to that provider's API to retrieve the shipment status, using your own account's API key. No data is sent until you enter an API key and select the provider. Supported providers:
-   * AfterShip — [https://www.aftership.com/](https://www.aftership.com/) ([terms](https://www.aftership.com/legal/terms-of-service), [privacy](https://www.aftership.com/privacy))
-   * TrackingMore — [https://www.trackingmore.com/](https://www.trackingmore.com/) ([terms](https://www.trackingmore.com/legal/terms-of-use), [privacy](https://www.trackingmore.com/privacy.html))
+   * AfterShip — [https://www.aftership.com/](https://www.aftership.com/) ([terms](https://www.aftership.com/legal/terms-of-service), [privacy](https://www.aftership.com/legal/privacy))
+   * TrackingMore, operated by CWILL — [https://www.trackingmore.com/](https://www.trackingmore.com/) ([terms](https://www.cwill.com/terms-of-service/), [privacy](https://www.cwill.com/privacy-policy/))
    * track123 — [https://www.track123.com/](https://www.track123.com/) ([terms](https://www.track123.com/en/termsOfService), [privacy](https://www.track123.com/privacy))
 2. **Scheduled CSV import.** If you enable the scheduled bulk import, the plugin periodically downloads a CSV file from the URL that you configure (typically a feed published by your own warehouse or fulfilment service). No data is sent to that URL; the file is only fetched.
+
+= More WooCommerce plugins by Vanquish =
+
+* [Vanquish Upload Files for WooCommerce](https://wordpress.org/plugins/vanquish-upload-files-for-woocommerce/) - let customers upload files (even large ones) on the product, cart, checkout and order pages, for custom, personalized and print-on-demand products.
+* [Vanquish Multiple Addresses for WooCommerce](https://wordpress.org/plugins/vanquish-multiple-addresses-for-woocommerce/) - give customers an address book: save multiple billing and shipping addresses and pick one at checkout.
+* [Vanquish Attach Me - Order & Product Attachments for WooCommerce](https://wordpress.org/plugins/vanquish-attach-me-for-woocommerce/) - attach files to orders and products, show them to the customer and send them with the order emails.
 
 == Installation ==
 
@@ -69,6 +104,26 @@ The **premium version** can connect to external services. Both are configured an
 4. Configure the plugin from the "Shipping Tracking" menu.
 
 == Frequently Asked Questions ==
+
+= How do I add a tracking number to an order? =
+
+Open the order under **WooCommerce → Orders**. The "Shipping tracking" box sits in the side column: pick the carrier, type the tracking number, add the dispatch date if you like, and press Update. A "Track this shipment" link appears under the number so you can check it straight away. In the premium version you can also fill in many orders from one screen (Quick assign) or import them from a CSV.
+
+= Where do my customers see the tracking? =
+
+In the WooCommerce order emails — before or after the order table, as you prefer — and on the order details page in My Account. Guest customers have no account, so they see it on the order confirmation page, which needs no login; the `[order_url]` placeholder of the messages takes them there. You choose which order statuses show the tracking under **Shipping Tracking → Settings**.
+
+= My carrier isn't in the list. Can I add it? =
+
+Yes, in the free version. Under **Shipping Tracking → Shipping companies → Custom companies**, give it a name and a tracking URL template: `%s` becomes the tracking number, and `%post_code` and `%country_code` the order's postcode and country. Leave the URL empty for a carrier with no online tracking, such as your own deliveries: the "Track shipment" button is then left out.
+
+= Can I add more than one tracking number to an order? =
+
+In the premium version, yes: an order can have several shipments, each with its own carrier, tracking number, dispatch date, note and the products it contains, and each is shown to the customer with its own link. The free version has one shipment per order.
+
+= Can I import tracking numbers in bulk? =
+
+In the premium version, under **Shipping Tracking → Bulk tracking**. Drop in a CSV with one row per shipment — comma, semicolon or tab separated — and say how its dates are written (DD/MM/YYYY, MM/DD/YYYY or YYYY-MM-DD), so a date like 07/09 is never read the wrong way round. An order whose date cannot be read is reported and left untouched. A scheduled import can also fetch the CSV from a URL on its own, typically a feed published by your warehouse. In the free version, `vanstr_set_tracking()` (below) lets your own code do the same.
 
 = Does it work without a third-party account? =
 
@@ -90,7 +145,7 @@ Yes, the plugin is fully compatible with HPOS and with the classic order storage
 
 No. Your orders keep their tracking: carrier, tracking number and dispatch date are converted the first time each order is loaded, so there is no bulk operation to run. Custom carriers, and the extra shipments and notes if you used them, come across too.
 
-Your settings are migrated as well: the tracking messages (including every language, on a WPML or Polylang site) and the order statuses the tracking is shown on. The placeholders are the same in both plugins, so your wording carries over unchanged. Anything that has no equivalent in the new plugin — most of the old options page consisted of workarounds this plugin no longer needs — is simply left behind, and the advanced features have their own settings pages, which you fill in yourself.
+Your settings are migrated as well: the tracking messages (including every language, on a WPML or Polylang site), the order statuses the tracking is shown on, the carriers you had enabled together with your default carrier, and whether the dispatch date starts on today's date. The placeholders are the same in both plugins, so your wording carries over unchanged. Anything that has no equivalent in the new plugin — most of the old options page consisted of workarounds this plugin no longer needs — is simply left behind, and the advanced features have their own settings pages, which you fill in yourself.
 
 The migration never overwrites anything you have already configured here. It does, however, clear the old plugin's data as it converts each piece — the custom companies once they have been imported, and each order's old tracking fields once that order has been converted — because that is how it knows not to run twice. Your messages and the order-status setting are left untouched.
 
@@ -124,18 +179,31 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 
 == Screenshots ==
 
-1. Assign a carrier, a tracking number and a dispatch date to any order, straight from the order screen.
-2. The tracking details as your customer sees them on the order details page.
-3. Choose which of the 1,600+ predefined carriers are offered when assigning tracking to an order.
-4. Define your own carriers, with a tracking URL template supporting the tracking code, postcode and country.
-5. Every customer-facing message is editable, with placeholders for the tracking number, carrier name and tracking link.
-6. Premium: the live shipment status shown as a timeline on the order page, with older events folded behind a toggle.
-7. Premium: per-product tracking and estimated shipping date, shown next to each product of the order.
-8. Premium: estimated shipping dates and per-method delivery estimates in the classic checkout.
-9. Premium: the same estimates in the WooCommerce block checkout.
-10. Premium: set a delivery estimate for each shipping method of each shipping zone.
+1. Choose the carriers you ship with, each with its logo, its country and a "Direct link" mark when the link opens the parcel itself; set a default carrier for new orders.
+2. The Shipping tracking box on the order screen: carrier, tracking number and dispatch date, with a link to check the parcel. Premium adds a note, the items in each parcel and more shipments per order.
+3. What your customer sees on their order page: the carrier's logo and a tracking link. Premium adds the live shipment status as a timeline.
+4. Edit the order page and email messages with a live preview beside them, and insert placeholders with a click.
+5. Search the catalogue of 1,600+ carriers by name, country or slug, and enable all the results at once.
+6. The tracking column in the WooCommerce orders list.
+7. Premium: import tracking from a CSV — drag and drop the file and say how its dates are written.
+8. Premium: set a delivery estimate for each shipping method of each shipping zone.
+9. Premium: estimated shipping dates and per-method delivery estimates in the classic checkout.
+10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: the Shipping companies page, rebuilt. Your carriers are shown as a grid with their logo, country and slug, and a "Direct link" mark on the ones whose link opens the parcel itself. "+ Add carriers" opens the full catalogue, searchable by name, country or slug, with "Enable all results" to switch on everything a search found. Custom companies have a tab of their own.
+* New: carrier logos. 1,575 of the 1,691 carriers now have theirs, shipped inside the plugin, so showing them never contacts another server. The others get a coloured monogram.
+* New: two message placeholders. `[company_icon]` shows the carrier's logo, and `[track_button]` adds a "Track shipment" button in your WooCommerce email colours (a plain link in plain-text emails). The default messages now use both. A message you have already saved is yours and is left as it is.
+* New: a live preview on the Messages page. Each message has a preview beside it that updates as you type, using a sample shipment on one of your own carriers; the email one uses your WooCommerce email colours and has a plain-text version too. Placeholders are now buttons that insert the tag where the cursor is, and the order page and email messages sit in two tabs.
+* New: a shorter menu. Quick assign, CSV import and the scheduled import are now tabs of "Bulk tracking", and the three delivery-date pages are tabs of "Delivery dates" — five entries instead of eight. Bookmarks to the old pages still work.
+* New (premium): the CSV import asks how the dates in your file are written — DD/MM/YYYY, MM/DD/YYYY or YYYY-MM-DD, starting from your site's own date format — and has a drag-and-drop area for the file. The scheduled import has the same setting.
+* Fixed (premium): a dispatch date imported from a CSV was stored exactly as written in the file, so 07/09/2026 — 7 September to a European warehouse — reached the customer as 9 July, and the order screen showed an empty date that a save would then erase. Dates are now converted when imported, and an order whose date cannot be read is not imported at all, with a report saying which order and which date. Orders imported the old way are read in your site's date format and show the right date again.
+* Fixed: `[order_url]` sent guest customers to a login form they had no account for. It now takes them to the order confirmation page, which needs no login.
+* Fixed: migrating from the CodeCanyon plugin now brings across the carriers you had enabled and your default carrier, including on sites that migrated before this version.
+* Fixed: the carrier dropdown on the order screen could come up empty if the saved carrier list named no carrier that still exists. It now falls back to all carriers.
+* Updated the carrier list: 29 carriers added. Andreani is no longer listed by our catalogue source and has been kept as it was, so orders using it keep their link; from now on no carrier is ever removed from the list.
 
 = 1.0.16 =
 * New: `vanstr_set_tracking()`, a documented function for attaching tracking to an order from your own code — for shops whose warehouse software or carrier plugin books the parcel. It was already possible by calling an internal class, but that tied an integration to a class name we might refactor one day; this signature is the one that stays. See the FAQ for an example.

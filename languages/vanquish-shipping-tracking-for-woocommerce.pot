@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-09-07 08:31+0200\n"
+"POT-Creation-Date: 2026-09-30 15:08+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
 #: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:66
-#: includes/Admin/CompaniesPage.php:95
+#: includes/Admin/CompaniesPage.php:110
 msgid "Shipping Tracking"
 msgstr ""
 
@@ -31,7 +31,6 @@ msgid "Shipping companies"
 msgstr ""
 
 #: includes/Admin/AdminMenu.php:85 includes/Admin/AdminMenu.php:86
-#: includes/Admin/MessagesPage.php:62
 msgid "Messages"
 msgstr ""
 
@@ -39,60 +38,133 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:98 includes/Admin/SettingsPage.php:104
+#. translators: %s: carrier name.
+#: includes/Admin/CarrierCard.php:96
+#, php-format
+msgid "Offer %s on the order screen"
+msgstr ""
+
+#: includes/Admin/CarrierCard.php:115
+msgid ""
+"The tracking link opens this parcel directly: your customer does not have to "
+"type the number again."
+msgstr ""
+
+#: includes/Admin/CarrierCard.php:115
+msgid "Direct link"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:104
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:105
-msgid "Enabled carriers"
+#: includes/Admin/CompaniesPage.php:117 includes/Admin/CompaniesPage.php:192
+#: includes/Admin/OrderMetabox.php:173
+#: includes/Premium/AdditionalShipments.php:433
+#: includes/Premium/QuickAssign/QuickAssignPage.php:155
+msgid "Carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:107
-msgid ""
-"Choose which predefined carriers are available when assigning tracking to an "
-"order. Leave empty to offer all of them."
+#. translators: %s: number of custom companies.
+#: includes/Admin/CompaniesPage.php:122
+#, php-format
+msgid "Custom companies (%s)"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:108
-msgid ""
-"The value in brackets is the carrier slug — the identifier you can use in "
-"the carrier column of a CSV import (the carrier name works there too)."
-msgstr ""
-
-#: includes/Admin/CompaniesPage.php:110
-msgid "All carriers"
-msgstr ""
-
-#: includes/Admin/CompaniesPage.php:123
+#: includes/Admin/CompaniesPage.php:174
 msgid "Default carrier"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:125
+#: includes/Admin/CompaniesPage.php:176
 msgid ""
 "Optional. The carrier already selected when you open an order that has no "
 "tracking yet — useful when nearly everything ships with the same courier. It "
 "does not change any order on its own: it is only what the dropdown starts on."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:128
+#: includes/Admin/CompaniesPage.php:179
 msgid "— No default —"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:130 includes/Admin/CompaniesPage.php:146
+#: includes/Admin/CompaniesPage.php:181 includes/Admin/CompaniesPage.php:278
 #: includes/Admin/OrderMetabox.php:166
-#: includes/Premium/AdditionalShipments.php:396
-#: includes/Premium/QuickAssign/QuickAssignPage.php:145
+#: includes/Premium/AdditionalShipments.php:426
+#: includes/Premium/QuickAssign/QuickAssignPage.php:141
 msgid "Custom companies"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:137 includes/Admin/OrderMetabox.php:173
-#: includes/Premium/AdditionalShipments.php:403
-#: includes/Premium/QuickAssign/QuickAssignPage.php:159
-msgid "Carriers"
+#: includes/Admin/CompaniesPage.php:201 includes/Admin/CompaniesPage.php:224
+msgid "Your carriers"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:203
+msgid ""
+"The carriers offered when you assign tracking to an order. Switch on the "
+"ones you ship with."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:204
+msgid ""
+"The code under each name is the carrier slug — the identifier you can use in "
+"the carrier column of a CSV import (the carrier name works there too)."
+msgstr ""
+
+#. translators: %s: total number of carriers.
+#: includes/Admin/CompaniesPage.php:213
+#, php-format
+msgid ""
+"You have not picked your carriers yet, so all %s are offered on the order "
+"screen. Pick the ones you ship with and only those will appear."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:222
+msgid "Which carriers to show"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:228
+msgid "All carriers"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:233
+msgid "Search by name, country or slug…"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:233
+msgid "Search carriers"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:235
+msgid "Enable all results"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:236
+msgid "Deselect all"
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:239
+msgid ""
+"No carriers picked yet. Use “Add carriers” to choose the ones you ship with."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:240
+msgid ""
+"Type in the search box to narrow the list; “Enable all results” then "
+"switches on every match at once — all the carriers of one country, for "
+"instance."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:241
+msgid ""
+"No carrier matches your search. Some carriers have no country in the list, "
+"so try the name as well."
+msgstr ""
+
+#: includes/Admin/CompaniesPage.php:246
+msgid "Add carriers"
 msgstr ""
 
 #. translators: 1: the "%s" token, 2: the "%post_code" token, 3: the "%country_code" token — literal placeholders the merchant types into the tracking URL template, do not translate them.
-#: includes/Admin/CompaniesPage.php:151
+#: includes/Admin/CompaniesPage.php:283
 #, php-format
 msgid ""
 "Define your own carriers. Use %1$s in the URL as a placeholder for the "
@@ -100,81 +172,128 @@ msgid ""
 "carrier has no tracking page: the name will be shown without a link."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:162
+#: includes/Admin/CompaniesPage.php:294
 msgid "The identifier to use in a CSV import (the name works too)"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:162
+#: includes/Admin/CompaniesPage.php:294
 msgid "ID"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:163
-#: includes/Premium/DeliveryTimes/Page.php:173
+#: includes/Admin/CompaniesPage.php:295
+#: includes/Premium/DeliveryTimes/Page.php:168
 msgid "Name"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:164
+#: includes/Admin/CompaniesPage.php:296
 msgid "Tracking URL"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:174 includes/Admin/CompaniesPage.php:190
+#: includes/Admin/CompaniesPage.php:306 includes/Admin/CompaniesPage.php:322
 msgid "Remove this company"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:181
+#: includes/Admin/CompaniesPage.php:313
 msgid "+ Add company"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:182
+#: includes/Admin/CompaniesPage.php:314
 msgid "Added and removed rows take effect when you save."
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:188
+#: includes/Admin/CompaniesPage.php:320
 msgid "e.g. My Courier"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:50
-msgid "Shipping Tracking — Messages"
+#: includes/Admin/MessagesPage.php:80 includes/Admin/OrderMetabox.php:104
+#: templates/emails/tracking.php:18 templates/order/tracking.php:19
+msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:53
-msgid "Messages saved."
+#: includes/Admin/MessagesPage.php:133
+msgid "Order page"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:65
+#: includes/Admin/MessagesPage.php:134
 msgid "Order page message"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:68
-msgid ""
-"Shown on the order details / My Account page. Use the Visual or Text (HTML) "
-"tab."
+#: includes/Admin/MessagesPage.php:135
+msgid "Shown on the order details / My Account page, once per shipment."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:72
+#: includes/Admin/MessagesPage.php:141
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:142
 msgid "Email message"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:75
-msgid "Shown in WooCommerce order emails. Use the Visual or Text (HTML) tab."
+#: includes/Admin/MessagesPage.php:143
+msgid "Shown in WooCommerce order emails, once per shipment."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:82
-msgid "Available placeholders"
+#: includes/Admin/MessagesPage.php:151
+msgid "Shipping Tracking — Messages"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:96
+#: includes/Admin/MessagesPage.php:154
+msgid "Messages saved."
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:182 includes/Admin/MessagesPage.php:190
+msgid "Preview"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:184
+msgid "Email format"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:185
+msgid "HTML"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:186
+msgid "Plain text"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:194
+msgid ""
+"A made-up shipment, in your WooCommerce email colours. It updates as you "
+"type."
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:196
+msgid ""
+"A made-up shipment. It updates as you type; on your store, fonts and colours "
+"come from your theme."
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:206
 msgid "Customer tracking form"
 msgstr ""
 
 #. translators: 1: the shortcode, 2: the same shortcode with a title attribute.
-#: includes/Admin/MessagesPage.php:101
+#: includes/Admin/MessagesPage.php:211
 #, php-format
 msgid ""
 "Put %1$s on any page and customers can look up their own tracking: they "
 "enter an order number and the billing email of that order, and get back the "
 "order page message above. Failed attempts are rate limited, so the form "
 "cannot be used to fish for order numbers. Add a heading with %2$s."
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:235
+msgid "Insert a placeholder"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:236
+msgid "Insert:"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:243
+msgid "What each placeholder does"
 msgstr ""
 
 #: includes/Admin/OrderListColumn.php:86 includes/Admin/OrderListColumn.php:94
@@ -187,27 +306,22 @@ msgstr ""
 msgid "On: %s"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:104 templates/emails/tracking.php:18
-#: templates/order/tracking.php:19
-msgid "Shipping tracking"
-msgstr ""
-
 #: includes/Admin/OrderMetabox.php:162
-#: includes/Premium/AdditionalShipments.php:337
-#: includes/Premium/QuickAssign/QuickAssignPage.php:224
+#: includes/Premium/AdditionalShipments.php:367
+#: includes/Premium/QuickAssign/QuickAssignPage.php:219
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:394
-#: includes/Premium/QuickAssign/QuickAssignPage.php:117
+#: includes/Premium/AdditionalShipments.php:424
+#: includes/Premium/QuickAssign/QuickAssignPage.php:113
 msgid "— Select a carrier —"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:182
-#: includes/Premium/AdditionalShipments.php:342
-#: includes/Premium/QuickAssign/QuickAssignPage.php:225
+#: includes/Premium/AdditionalShipments.php:372
+#: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
@@ -221,9 +335,44 @@ msgid "Mark this order as completed"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:208
-#: includes/Premium/AdditionalShipments.php:347
-#: includes/Premium/QuickAssign/QuickAssignPage.php:226
+#: includes/Premium/AdditionalShipments.php:377
+#: includes/Premium/QuickAssign/QuickAssignPage.php:221
 msgid "Dispatch date"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:71
+msgid "Bulk tracking"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:75 includes/Admin/ProTeasers.php:112
+msgid "Quick assign"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:76 includes/Admin/ProTeasers.php:90
+msgid "CSV import"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:77 includes/Admin/ProTeasers.php:101
+#: includes/Premium/BulkImport/BulkImportPage.php:210
+msgid "Scheduled import"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:81
+msgid "Delivery dates"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:85
+#: includes/Premium/Estimator/RulesPage.php:285
+#: templates/premium/emails/shipment-alert.php:61
+msgid "Products"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:86
+msgid "Shipping methods"
+msgstr ""
+
+#: includes/Admin/PageGroups.php:87
+msgid "Customer's choice"
 msgstr ""
 
 #: includes/Admin/PremiumActivation.php:96
@@ -338,9 +487,8 @@ msgstr ""
 msgid "See the plans"
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:54 includes/Premium/Estimator/RulesPage.php:56
-#: includes/Premium/Estimator/RulesPage.php:57
-msgid "Shipping estimates"
+#: includes/Admin/ProTeasers.php:55
+msgid "Estimated shipping date for products"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:56
@@ -365,10 +513,8 @@ msgstr ""
 msgid "A custom text for out-of-stock products."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:66 includes/Premium/DeliveryTimes/Page.php:52
-#: includes/Premium/DeliveryTimes/Page.php:53
-#: includes/Premium/DeliveryTimes/Page.php:87
-msgid "Delivery estimates"
+#: includes/Admin/ProTeasers.php:67
+msgid "Delivery time for each shipping method"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:68
@@ -389,10 +535,8 @@ msgstr ""
 msgid "Works in both the block and the classic checkout."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:77 includes/Premium/DeliveryDate/Page.php:53
-#: includes/Premium/DeliveryDate/Page.php:54
-#: includes/Premium/DeliveryDate/Page.php:92
-msgid "Requested delivery date"
+#: includes/Admin/ProTeasers.php:78
+msgid "Delivery date chosen by the customer"
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:79
@@ -416,13 +560,6 @@ msgid ""
 "screen."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:89
-#: includes/Premium/BulkImport/BulkImportPage.php:67
-#: includes/Premium/BulkImport/BulkImportPage.php:68
-#: includes/Premium/BulkImport/BulkImportPage.php:131
-msgid "Bulk import"
-msgstr ""
-
 #: includes/Admin/ProTeasers.php:91
 msgid ""
 "Import the tracking codes of many orders at once from a CSV file, instead of "
@@ -438,70 +575,76 @@ msgid "Imported in batches, with a progress bar."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:95
-msgid ""
-"An optional scheduled import that fetches a CSV from a URL you configure."
-msgstr ""
-
-#: includes/Admin/ProTeasers.php:96
 msgid "Can change the order status and notify customers as it goes."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:101
-#: includes/Premium/QuickAssign/QuickAssignPage.php:69
-#: includes/Premium/QuickAssign/QuickAssignPage.php:70
-#: includes/Premium/QuickAssign/QuickAssignPage.php:186
-msgid "Quick assign"
+#: includes/Admin/ProTeasers.php:102
+msgid ""
+"Fetch a CSV from a URL on a schedule and import it on its own — for a feed "
+"your warehouse or fulfilment service publishes."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:103
+#: includes/Admin/ProTeasers.php:104
+msgid "Hourly, twice daily or daily."
+msgstr ""
+
+#: includes/Admin/ProTeasers.php:105
+msgid "The same columns as the manual import."
+msgstr ""
+
+#: includes/Admin/ProTeasers.php:106
+msgid "Shows when it last ran and how many orders it updated."
+msgstr ""
+
+#: includes/Admin/ProTeasers.php:113
 msgid ""
 "Fill in the tracking of many orders from a single screen, with one save."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:105
+#: includes/Admin/ProTeasers.php:115
 msgid "Filter by status, search, or show only the orders without tracking."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:106
+#: includes/Admin/ProTeasers.php:116
 msgid "Apply one carrier to every row at once."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:107
+#: includes/Admin/ProTeasers.php:117
 msgid ""
 "A notification toggle per row, and an optional status change after saving."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:108
+#: includes/Admin/ProTeasers.php:118
 msgid "Add extra shipments inline, without leaving the screen."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:142 includes/Premium/PremiumSettings.php:167
+#: includes/Admin/ProTeasers.php:152 includes/Premium/PremiumSettings.php:167
 msgid "Shipping timeline"
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:143
+#: includes/Admin/ProTeasers.php:153
 msgid ""
 "Show the live shipment status (picked up, in transit, out for delivery, "
 "delivered) as a timeline on the order page and in emails, rendered by your "
 "own site. Bring your own API key from AfterShip, TrackingMore or track123."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:147
+#: includes/Admin/ProTeasers.php:157
 msgid "Multiple shipments and per-product tracking"
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:148
+#: includes/Admin/ProTeasers.php:158
 msgid ""
 "Split an order into several parcels, each with its own carrier, tracking "
 "number, dispatch date, note and the products it contains, and show each "
 "tracking link next to the products it actually covers."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:152
+#: includes/Admin/ProTeasers.php:162
 msgid "\"Order shipped\" notification email"
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:153
+#: includes/Admin/ProTeasers.php:163
 msgid ""
 "Send customers a dedicated shipping notification, configured under "
 "WooCommerce → Settings → Emails like every other WooCommerce email, with a "
@@ -521,7 +664,7 @@ msgid "Nothing was reset: tick the confirmation box first."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:119
-#: includes/Premium/DeliveryDate/Page.php:107
+#: includes/Premium/DeliveryDate/Page.php:102
 msgid "General"
 msgstr ""
 
@@ -615,69 +758,91 @@ msgstr ""
 msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
+#. translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order.
+#: includes/Com/DateField.php:165
+msgid "DD/MM/YYYY"
+msgstr ""
+
+#. translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order.
+#: includes/Com/DateField.php:167
+msgid "MM/DD/YYYY"
+msgstr ""
+
+#. translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order.
+#: includes/Com/DateField.php:169
+msgid "YYYY-MM-DD"
+msgstr ""
+
 #: includes/Com/Locale.php:278
 msgid ""
 "Multilingual site detected: fill in the texts for each language. Empty "
 "fields fall back to the default."
 msgstr ""
 
-#: includes/Com/Messages.php:169
+#: includes/Com/Messages.php:296
 msgid "The tracking number"
 msgstr ""
 
-#: includes/Com/Messages.php:170
+#: includes/Com/Messages.php:297
 msgid "The shipping company name"
 msgstr ""
 
-#: includes/Com/Messages.php:171
+#: includes/Com/Messages.php:298
+msgid ""
+"The carrier logo, meant to sit next to [company_name]. Nothing when the "
+"carrier has no logo, and nothing in plain-text emails."
+msgstr ""
+
+#: includes/Com/Messages.php:299
 msgid "The tracking URL"
 msgstr ""
 
-#: includes/Com/Messages.php:172
+#: includes/Com/Messages.php:300
+msgid ""
+"A \"Track shipment\" button to the carrier tracking page, in your email "
+"colours. Nothing when the carrier has no tracking link; a plain link in "
+"plain-text emails."
+msgstr ""
+
+#: includes/Com/Messages.php:301
 msgid "The order number"
 msgstr ""
 
-#: includes/Com/Messages.php:173
-msgid "The order details page URL"
+#: includes/Com/Messages.php:302
+msgid ""
+"The order details page URL. For guest orders, the order confirmation page, "
+"which needs no login."
 msgstr ""
 
-#: includes/Com/Messages.php:174
+#: includes/Com/Messages.php:303
 msgid "The dispatch date set on the order"
 msgstr ""
 
-#: includes/Com/Messages.php:209
-msgid ""
-"Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]\" "
-"target=\"_blank\" rel=\"noopener noreferrer\">[tracking_number]</a>"
+#: includes/Com/Messages.php:409
+msgid "Track shipment"
 msgstr ""
 
-#: includes/Com/Messages.php:218
-msgid ""
-"Carrier: [company_name]<br>Tracking number: <a href=\"[url_track]"
-"\">[tracking_number]</a>"
-msgstr ""
-
-#: includes/Com/Order.php:174
+#: includes/Com/Order.php:176
 msgid "Shipping tracking removed."
-msgstr ""
-
-#. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Com/Order.php:185
-#, php-format
-msgid "Shipping tracking added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
 #: includes/Com/Order.php:187
 #, php-format
+msgid "Shipping tracking added: %s"
+msgstr ""
+
+#. translators: %s: tracking number, followed by the carrier name in brackets.
+#: includes/Com/Order.php:189
+#, php-format
 msgid "Shipping tracking updated: %s"
 msgstr ""
 
-#: includes/Com/ProTeaser.php:98 includes/Com/ProTeaser.php:138
+#: includes/Com/ProTeaser.php:98 includes/Com/ProTeaser.php:155
 msgid "Premium feature"
 msgstr ""
 
-#: includes/Com/ProTeaser.php:104 includes/Com/ProTeaser.php:158
+#: includes/Com/ProTeaser.php:104 includes/Com/ProTeaser.php:175
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -707,65 +872,77 @@ msgstr ""
 msgid "No tracking information is available for this order yet."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:213
+#: includes/Premium/AdditionalShipments.php:226
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:214
+#: includes/Premium/AdditionalShipments.php:227
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:277
-#: includes/Premium/AdditionalShipments.php:352
+#: includes/Premium/AdditionalShipments.php:262
+msgid "Two parcels, sent together."
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:263
+msgid "Blue T-shirt, Coffee mug"
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:307
+#: includes/Premium/AdditionalShipments.php:382
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:282
-#: includes/Premium/AdditionalShipments.php:357
+#: includes/Premium/AdditionalShipments.php:312
+#: includes/Premium/AdditionalShipments.php:387
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:284
+#: includes/Premium/AdditionalShipments.php:314
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:303
+#: includes/Premium/AdditionalShipments.php:333
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:305
+#: includes/Premium/AdditionalShipments.php:335
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:315
+#: includes/Premium/AdditionalShipments.php:345
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:375
-#: includes/Premium/QuickAssign/QuickAssignPage.php:564
+#: includes/Premium/AdditionalShipments.php:405
+#: includes/Premium/QuickAssign/QuickAssignPage.php:560
 msgid "Remove this shipment"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:105
+#: includes/Premium/BulkImport/BulkImportPage.php:110
 msgid "Reading the file…"
 msgstr ""
 
 #. translators: 1: number of orders processed so far, 2: total number of orders.
-#: includes/Premium/BulkImport/BulkImportPage.php:107
+#: includes/Premium/BulkImport/BulkImportPage.php:112
 #, php-format
 msgid "Importing %1$d of %2$d orders…"
 msgstr ""
 
 #. translators: 1: number of orders imported, 2: number of orders skipped.
-#: includes/Premium/BulkImport/BulkImportPage.php:109
+#: includes/Premium/BulkImport/BulkImportPage.php:114
 #, php-format
 msgid "Done: %1$d orders imported, %2$d skipped."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:110
+#: includes/Premium/BulkImport/BulkImportPage.php:115
 msgid "The import could not be completed."
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:116
+msgid "That is not a CSV file: choose a file ending in .csv."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:134
@@ -801,7 +978,9 @@ msgid "The tracking number."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:147
-msgid "Optional. Any date, e.g. 2026-07-14."
+msgid ""
+"Optional. The day the parcel left, written the way you choose below. A date "
+"such as 2026-09-25 is always understood."
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:148
@@ -822,103 +1001,141 @@ msgstr ""
 msgid "Download a sample CSV"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:160
+#: includes/Premium/BulkImport/BulkImportPage.php:161
+msgid "Drag and drop your CSV file here"
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:162
+msgid ""
+"or click to choose it from your computer. Comma, semicolon or tab separated: "
+"the separator is detected on its own."
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:163
+msgid "No file chosen"
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:169
+msgid "How are dates written in your file?"
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:170
+msgid ""
+"For the dispatch_date column. A date that cannot be read stops that order, "
+"and the report below says which one."
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:176
 msgid "Start import"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:174
-msgid "Scheduled import"
-msgstr ""
-
-#: includes/Premium/BulkImport/BulkImportPage.php:175
+#: includes/Premium/BulkImport/BulkImportPage.php:211
 msgid ""
 "Automatically fetch a CSV from a URL and import it on a schedule — for a "
 "feed published by your warehouse or fulfilment service."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:182
-#: includes/Premium/DeliveryDate/Page.php:110
+#: includes/Premium/BulkImport/BulkImportPage.php:218
+#: includes/Premium/DeliveryDate/Page.php:105
 msgid "Enable"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:183
+#: includes/Premium/BulkImport/BulkImportPage.php:219
 msgid "Import automatically from the URL below"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:186
+#: includes/Premium/BulkImport/BulkImportPage.php:222
 msgid "CSV URL"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:190
+#: includes/Premium/BulkImport/BulkImportPage.php:226
 #: includes/Premium/Monitor/Loader.php:104
 msgid "How often"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:196
+#: includes/Premium/BulkImport/BulkImportPage.php:232
 msgid "Hourly"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:197
+#: includes/Premium/BulkImport/BulkImportPage.php:233
 msgid "Twice daily"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:198
+#: includes/Premium/BulkImport/BulkImportPage.php:234
 msgid "Daily"
 msgstr ""
 
 #. translators: 1: date, 2: imported count.
-#: includes/Premium/BulkImport/BulkImportPage.php:210
+#: includes/Premium/BulkImport/BulkImportPage.php:246
 #, php-format
 msgid "Last run: %1$s — %2$d orders imported."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:221
+#: includes/Premium/BulkImport/BulkImportPage.php:256
+msgid "Dates in the file"
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:259
+msgid ""
+"How the dispatch_date column is written in the file at that URL. An order "
+"whose date cannot be read is skipped and logged."
+msgstr ""
+
+#: includes/Premium/BulkImport/BulkImportPage.php:264
 msgid "Save scheduled import"
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:241
-#: includes/Premium/BulkImport/BulkImportPage.php:293
+#: includes/Premium/BulkImport/BulkImportPage.php:327
+#: includes/Premium/BulkImport/BulkImportPage.php:391
 #: includes/Premium/PremiumSettings.php:292 includes/Premium/Timeline.php:160
 msgid "Not allowed."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:245
+#: includes/Premium/BulkImport/BulkImportPage.php:331
 msgid "No file was uploaded."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:253
+#: includes/Premium/BulkImport/BulkImportPage.php:339
 msgid "The file is too large."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:257
+#: includes/Premium/BulkImport/BulkImportPage.php:343
 msgid "Please upload a .csv file."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:264
+#: includes/Premium/BulkImport/BulkImportPage.php:350
 msgid "The file could not be read."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:270
+#: includes/Premium/BulkImport/BulkImportPage.php:356
 msgid ""
 "No valid rows were found. Check the header row and that order_id is present."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:300
+#: includes/Premium/BulkImport/BulkImportPage.php:398
 msgid "Invalid import session."
 msgstr ""
 
-#: includes/Premium/BulkImport/BulkImportPage.php:306
+#: includes/Premium/BulkImport/BulkImportPage.php:408
 msgid "The import session has expired. Please upload the file again."
 msgstr ""
 
 #. translators: %s: order id.
-#: includes/Premium/BulkImport/Importer.php:212
+#: includes/Premium/BulkImport/Importer.php:225
 #, php-format
 msgid "Order %s was not found."
 msgstr ""
 
+#. translators: 1: order id, 2: the date as written in the file, 3: a date pattern such as DD/MM/YYYY.
+#: includes/Premium/BulkImport/Importer.php:265
+#, php-format
+msgid ""
+"Order %1$s was not imported: \"%2$s\" is not a date in the %3$s format "
+"chosen for this import."
+msgstr ""
+
 #. translators: %s: order id.
-#: includes/Premium/BulkImport/Importer.php:251
+#: includes/Premium/BulkImport/Importer.php:288
 #, php-format
 msgid "Order %s had nothing to import."
 msgstr ""
@@ -954,7 +1171,7 @@ msgstr ""
 msgid "— No preference —"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:94
+#: includes/Premium/DeliveryDate/Page.php:89
 msgid ""
 "Let customers choose a preferred delivery date (and optionally a time slot) "
 "during checkout — in both the block and the classic checkout. Only the valid "
@@ -962,90 +1179,90 @@ msgid ""
 "the order, the emails and the account."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:98
-#: includes/Premium/DeliveryTimes/Page.php:109
-#: includes/Premium/Estimator/RulesPage.php:115
+#: includes/Premium/DeliveryDate/Page.php:93
+#: includes/Premium/DeliveryTimes/Page.php:104
+#: includes/Premium/Estimator/RulesPage.php:110
 msgid "Saved."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:111
+#: includes/Premium/DeliveryDate/Page.php:106
 msgid "Ask for a preferred delivery date at checkout"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:114
+#: includes/Premium/DeliveryDate/Page.php:109
 msgid "Date field label"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:121
+#: includes/Premium/DeliveryDate/Page.php:116
 msgid "Date window"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:124
+#: includes/Premium/DeliveryDate/Page.php:119
 msgid "Earliest date"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:127
+#: includes/Premium/DeliveryDate/Page.php:122
 msgid "days from today (lead time)."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:131
+#: includes/Premium/DeliveryDate/Page.php:126
 msgid "Latest date"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:134
+#: includes/Premium/DeliveryDate/Page.php:129
 msgid "days from today."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:138
+#: includes/Premium/DeliveryDate/Page.php:133
 msgid "Excluded weekdays"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:144
+#: includes/Premium/DeliveryDate/Page.php:139
 msgid "Days you never deliver on (e.g. Sundays)."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:149
+#: includes/Premium/DeliveryDate/Page.php:144
 msgid "Excluded dates"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:152
+#: includes/Premium/DeliveryDate/Page.php:147
 msgid "Day/month pairs, comma separated. Recurs every year."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:156
-#: includes/Premium/DeliveryDate/Page.php:181
+#: includes/Premium/DeliveryDate/Page.php:151
+#: includes/Premium/DeliveryDate/Page.php:176
 msgid "Required"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:157
+#: includes/Premium/DeliveryDate/Page.php:152
 msgid "The customer must choose a date"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:163
+#: includes/Premium/DeliveryDate/Page.php:158
 msgid "Time slots"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:166
+#: includes/Premium/DeliveryDate/Page.php:161
 msgid "Enable slots"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:167
+#: includes/Premium/DeliveryDate/Page.php:162
 msgid "Also let the customer pick a time slot"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:170
+#: includes/Premium/DeliveryDate/Page.php:165
 msgid "Slots"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:173
+#: includes/Premium/DeliveryDate/Page.php:168
 msgid "One slot per line, exactly as the customer should see it."
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:177
+#: includes/Premium/DeliveryDate/Page.php:172
 msgid "Slot field label"
 msgstr ""
 
-#: includes/Premium/DeliveryDate/Page.php:182
+#: includes/Premium/DeliveryDate/Page.php:177
 msgid "The customer must choose a slot"
 msgstr ""
 
@@ -1064,91 +1281,87 @@ msgctxt "shipping method with delivery estimate"
 msgid "%1$s — %2$s"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:87
+#: includes/Premium/DeliveryTimes/Page.php:83
 msgid "WooCommerce shipping is not available."
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:93
-msgid "Delivery estimates for shipping methods"
-msgstr ""
-
-#: includes/Premium/DeliveryTimes/Page.php:95
+#: includes/Premium/DeliveryTimes/Page.php:90
 msgid ""
 "Set an estimated delivery time (in days) for each shipping method. It is "
 "added to the method label at cart and checkout (works in both the block and "
 "the classic checkout)."
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:99
+#: includes/Premium/DeliveryTimes/Page.php:94
 msgid "How the estimate is displayed, depending on which fields you fill:"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:101
+#: includes/Premium/DeliveryTimes/Page.php:96
 msgid "From and To"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:101
+#: includes/Premium/DeliveryTimes/Page.php:96
 msgid "3–5 days"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:102
+#: includes/Premium/DeliveryTimes/Page.php:97
 msgid "Only From"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:102
+#: includes/Premium/DeliveryTimes/Page.php:97
 msgid "at least 3 days"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:103
+#: includes/Premium/DeliveryTimes/Page.php:98
 msgid "Only To"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:103
+#: includes/Premium/DeliveryTimes/Page.php:98
 msgid "up to 5 days"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:104
+#: includes/Premium/DeliveryTimes/Page.php:99
 msgid "Both empty"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:104
+#: includes/Premium/DeliveryTimes/Page.php:99
 msgid "nothing is shown"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:118
-#: includes/Premium/Estimator/RulesPage.php:162
+#: includes/Premium/DeliveryTimes/Page.php:113
+#: includes/Premium/Estimator/RulesPage.php:157
 msgid "Label"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:121
+#: includes/Premium/DeliveryTimes/Page.php:116
 msgid "Prefix"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:123
+#: includes/Premium/DeliveryTimes/Page.php:118
 #: includes/Premium/DeliveryTimes/Settings.php:40
 #: includes/Premium/DeliveryTimes/Settings.php:91
 msgid "Delivery:"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:124
+#: includes/Premium/DeliveryTimes/Page.php:119
 msgid ""
 "Shown before the estimate, e.g. \"Delivery: 3–5 days\". Leave empty for no "
 "prefix."
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:153
+#: includes/Premium/DeliveryTimes/Page.php:148
 msgid "Rest of the World"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:174
+#: includes/Premium/DeliveryTimes/Page.php:169
 msgid "Method ID"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:175
+#: includes/Premium/DeliveryTimes/Page.php:170
 msgid "From (days)"
 msgstr ""
 
-#: includes/Premium/DeliveryTimes/Page.php:176
+#: includes/Premium/DeliveryTimes/Page.php:171
 msgid "To (days)"
 msgstr ""
 
@@ -1184,196 +1397,187 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Premium/Estimator/Display.php:145
-#: includes/Premium/Estimator/RulesPage.php:163
+#: includes/Premium/Estimator/RulesPage.php:158
 msgid "Estimated shipping date"
 msgstr ""
 
 #: includes/Premium/Estimator/Display.php:164
-#: includes/Premium/Estimator/RulesPage.php:193
+#: includes/Premium/Estimator/RulesPage.php:188
 msgid "Out of stock, date unavailable"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:109
-msgid "Shipping estimates for products"
-msgstr ""
-
-#: includes/Premium/Estimator/RulesPage.php:111
+#: includes/Premium/Estimator/RulesPage.php:106
 msgid ""
 "Show customers an estimated shipping (dispatch) date per product, computed "
 "from when you ship. For a delivery-time estimate shown under each shipping "
-"method at checkout, see Delivery estimates. Rules are matched most-specific "
-"first: a rule that targets a product wins over one that targets a category, "
-"which wins over a tag, which wins over a rule with no targeting (the "
-"default)."
+"method at checkout, see the Shipping methods tab. Rules are matched most-"
+"specific first: a rule that targets a product wins over one that targets a "
+"category, which wins over a tag, which wins over a rule with no targeting "
+"(the default)."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:122
+#: includes/Premium/Estimator/RulesPage.php:117
 msgid "Rules"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:133
+#: includes/Premium/Estimator/RulesPage.php:128
 msgid "+ Add rule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:140
+#: includes/Premium/Estimator/RulesPage.php:135
 msgid "Save rules"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:157
+#: includes/Premium/Estimator/RulesPage.php:152
 msgid "Where to show it"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:166
+#: includes/Premium/Estimator/RulesPage.php:161
 msgid "Product page"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:168
+#: includes/Premium/Estimator/RulesPage.php:163
 msgid "Show on the product page"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:171
+#: includes/Premium/Estimator/RulesPage.php:166
 msgid "Position:"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:179
+#: includes/Premium/Estimator/RulesPage.php:174
 msgid ""
 "You can also place it anywhere with the [vanstr_estimated_date] shortcode."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:183
+#: includes/Premium/Estimator/RulesPage.php:178
 msgid "Cart & checkout"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:184
+#: includes/Premium/Estimator/RulesPage.php:179
 msgid "Show under each product in the cart and checkout"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:187
+#: includes/Premium/Estimator/RulesPage.php:182
 msgid "Orders & emails"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:188
+#: includes/Premium/Estimator/RulesPage.php:183
 msgid "Show under each product in the order details and emails"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:191
+#: includes/Premium/Estimator/RulesPage.php:186
 msgid "When out of stock"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:194
+#: includes/Premium/Estimator/RulesPage.php:189
 msgid ""
 "Shown instead of the date when a product is out of stock, so you never "
 "promise a date it cannot meet. Leave empty to show nothing."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:198
+#: includes/Premium/Estimator/RulesPage.php:193
 msgid "Save display settings"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:211
+#: includes/Premium/Estimator/RulesPage.php:206
 msgid "After the price"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:212
+#: includes/Premium/Estimator/RulesPage.php:207
 msgid "Before the Add to cart button"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:213
+#: includes/Premium/Estimator/RulesPage.php:208
 msgid "After the Add to cart button"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:214
+#: includes/Premium/Estimator/RulesPage.php:209
 msgid "In the product meta"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:281
+#: includes/Premium/Estimator/RulesPage.php:276
 msgid "Rule name (e.g. Bulky items)"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:282
+#: includes/Premium/Estimator/RulesPage.php:277
 msgid "Remove this rule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:285
+#: includes/Premium/Estimator/RulesPage.php:280
 msgid "Applies to"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:286
+#: includes/Premium/Estimator/RulesPage.php:281
 msgid ""
 "Leave everything below empty to make this the default rule for all products."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:290
-#: templates/premium/emails/shipment-alert.php:61
-msgid "Products"
-msgstr ""
-
-#: includes/Premium/Estimator/RulesPage.php:292
+#: includes/Premium/Estimator/RulesPage.php:287
 msgid "Search for products…"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:303
+#: includes/Premium/Estimator/RulesPage.php:298
 msgid "Categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:311
+#: includes/Premium/Estimator/RulesPage.php:306
 msgid "Also apply to child categories"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:318
+#: includes/Premium/Estimator/RulesPage.php:313
 msgid "Tags"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:323
+#: includes/Premium/Estimator/RulesPage.php:318
 msgid "Schedule"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:326
+#: includes/Premium/Estimator/RulesPage.php:321
 msgid "Shipping days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:330
+#: includes/Premium/Estimator/RulesPage.php:325
 msgid "Cut-off hour"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:337
+#: includes/Premium/Estimator/RulesPage.php:332
 msgid "Orders placed after this hour are counted from the next day."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:341
+#: includes/Premium/Estimator/RulesPage.php:336
 msgid "Processing days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:344
+#: includes/Premium/Estimator/RulesPage.php:339
 msgid "Working days needed to prepare the order before it ships."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:348
+#: includes/Premium/Estimator/RulesPage.php:343
 msgid "Holidays"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:351
+#: includes/Premium/Estimator/RulesPage.php:346
 msgid "Day/month pairs, comma separated. The shop never ships on these days."
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:355
+#: includes/Premium/Estimator/RulesPage.php:350
 msgid "Show a range"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:363
+#: includes/Premium/Estimator/RulesPage.php:358
 msgid "Show a delivery range instead of a single date"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:369
+#: includes/Premium/Estimator/RulesPage.php:364
 msgid "spanning"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:371
+#: includes/Premium/Estimator/RulesPage.php:366
 #: includes/Premium/Monitor/Loader.php:171
 msgid "days"
 msgstr ""
 
-#: includes/Premium/Estimator/RulesPage.php:398
+#: includes/Premium/Estimator/RulesPage.php:393
 msgid "Any"
 msgstr ""
 
@@ -1753,83 +1957,83 @@ msgstr ""
 msgid "Copy the API key from your TrackingMore account (Settings → API keys)."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:118
+#: includes/Premium/QuickAssign/QuickAssignPage.php:114
 msgid "Remove"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:187
+#: includes/Premium/QuickAssign/QuickAssignPage.php:182
 msgid ""
 "Fill in the tracking of several orders at once, then save them all together."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/Premium/QuickAssign/QuickAssignPage.php:195
+#: includes/Premium/QuickAssign/QuickAssignPage.php:190
 #, php-format
 msgid "%d order updated."
 msgid_plural "%d orders updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:209
+#: includes/Premium/QuickAssign/QuickAssignPage.php:204
 msgid "No orders match these filters."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:214
+#: includes/Premium/QuickAssign/QuickAssignPage.php:209
 msgid "Set this carrier on every row:"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:222
+#: includes/Premium/QuickAssign/QuickAssignPage.php:217
 msgid "Order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:223
+#: includes/Premium/QuickAssign/QuickAssignPage.php:218
 #: templates/premium/emails/shipment-alert.php:52
 msgid "Customer"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:227
+#: includes/Premium/QuickAssign/QuickAssignPage.php:222
 msgid "Notify"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:274
+#: includes/Premium/QuickAssign/QuickAssignPage.php:269
 msgid "+ Add a shipment to this order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:290
+#: includes/Premium/QuickAssign/QuickAssignPage.php:285
 msgid "After saving, set these orders to:"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:292
+#: includes/Premium/QuickAssign/QuickAssignPage.php:287
 msgid "Leave unchanged"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:299
+#: includes/Premium/QuickAssign/QuickAssignPage.php:294
 msgid ""
 "Only the orders you actually changed are affected. WooCommerce sends its own "
 "status email."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:303
+#: includes/Premium/QuickAssign/QuickAssignPage.php:298
 msgid "Save tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:516
+#: includes/Premium/QuickAssign/QuickAssignPage.php:512
 msgid "Any status"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:522
+#: includes/Premium/QuickAssign/QuickAssignPage.php:518
 msgid "Search orders…"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:525
+#: includes/Premium/QuickAssign/QuickAssignPage.php:521
 msgid "Only orders without tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:528
+#: includes/Premium/QuickAssign/QuickAssignPage.php:524
 msgid "Filter"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:552
+#: includes/Premium/QuickAssign/QuickAssignPage.php:548
 msgid "Extra shipment"
 msgstr ""
 
@@ -1956,7 +2160,7 @@ msgid ""
 "them is running. Deactivate and delete the copy you do not want to keep."
 msgstr ""
 
-#: vanquish-shipping-tracking-for-woocommerce.php:197
+#: vanquish-shipping-tracking-for-woocommerce.php:228
 msgid ""
 "Vanquish Shipping Tracking for WooCommerce requires WooCommerce to be "
 "installed and active."

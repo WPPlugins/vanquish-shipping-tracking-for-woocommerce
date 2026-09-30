@@ -48,6 +48,23 @@ class Migration {
 	const LEGACY_GENERAL = 'wcst_general_options';
 
 	/**
+	 * Legacy option holding the carriers: one key per carrier the merchant
+	 * ticked, plus 'favorite' for the one preselected on new orders.
+	 */
+	const LEGACY_CARRIERS = 'wcst_options';
+
+	/**
+	 * Flag marking the carriers as migrated.
+	 *
+	 * Kept apart from DONE_FLAG on purpose. The carriers were left out of the
+	 * migration until 1.1.0, so every site that switched before then already
+	 * has DONE_FLAG set and would never get them — and those are exactly the
+	 * merchants who ran into the gap. Their legacy options were never deleted,
+	 * so the data is still there to be read, once.
+	 */
+	const CARRIERS_FLAG = 'vanstr_migrated_legacy_carriers';
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -60,6 +77,9 @@ class Migration {
 	 * @return void
 	 */
 	public function maybe_migrate() {
+		// Before the check below, not after it: see CARRIERS_FLAG.
+		$this->maybe_migrate_carriers();
+
 		if ( get_option( self::DONE_FLAG ) ) {
 			return;
 		}
@@ -197,6 +217,119 @@ class Migration {
 		}
 
 		$settings->save( array( 'show_on_statuses' => $statuses ) );
+	}
+
+	/**
+	 * Bring across the carriers the merchant had picked in the legacy plugin.
+	 *
+	 * The legacy kept them in an option of their own, wcst_options, which the
+	 * first version of this migration never read. A merchant who had narrowed
+	 * the list down to the five couriers they actually use found all 1,600+
+	 * back on the order screen and no default carrier — although both features
+	 * exist here, and the default carrier had been restored in 1.0.12 precisely
+	 * because a migrating merchant missed it. The feature came back; its value
+	 * did not.
+	 *
+	 * @return void
+	 */
+	private function maybe_migrate_carriers() {
+		if ( get_option( self::CARRIERS_FLAG ) ) {
+			return;
+		}
+
+		$legacy = get_option( self::LEGACY_CARRIERS, null );
+
+		if ( is_array( $legacy ) ) {
+			$this->migrate_enabled_carriers( $legacy );
+			$this->migrate_default_carrier( $legacy );
+		}
+
+		update_option( self::CARRIERS_FLAG, 1 );
+	}
+
+	/**
+	 * The carriers offered on the order screen.
+	 *
+	 * Only carriers that exist in today's catalogue are kept, and nothing at all
+	 * is written when none of them do. That second guard is load-bearing, for a
+	 * reason that is easy to miss: LegacyCarrierMap hands back the RAW legacy
+	 * code when it cannot convert one, so "the list is not empty" does not mean
+	 * "the list names real carriers". And the difference matters, because an
+	 * absent option means "offer every carrier" while a list naming none of
+	 * them means an empty dropdown. Leaving the option absent is the safe
+	 * failure: too many carriers on offer, never none.
+	 *
+	 * Custom companies are skipped: this plugin always offers them.
+	 *
+	 * @param array $legacy Raw wcst_options.
+	 * @return void
+	 */
+	private function migrate_enabled_carriers( array $legacy ) {
+		// Never overwrite a choice made here; an absent option is "not chosen".
+		if ( null !== get_option( Carriers::ENABLED_OPTION, null ) ) {
+			return;
+		}
+
+		$catalogue = ( new Carriers() )->get_all();
+		$map       = new LegacyCarrierMap();
+		$enabled   = array();
+
+		foreach ( $legacy as $code => $ticked ) {
+			if ( 'favorite' === (string) $code || empty( $ticked ) ) {
+				continue;
+			}
+
+			$slug = $map->to_new_carrier( (string) $code );
+
+			if ( isset( $catalogue[ $slug ] ) ) {
+				$enabled[] = $slug;
+			}
+		}
+
+		$enabled = array_values( array_unique( $enabled ) );
+
+		if ( empty( $enabled ) ) {
+			return;
+		}
+
+		update_option( Carriers::ENABLED_OPTION, $enabled );
+	}
+
+	/**
+	 * The carrier preselected on an order that has none (the legacy "favorite").
+	 *
+	 * The legacy wrote -1 for "no default" and NOTRACK for "No Tracking"; both,
+	 * like any code the map cannot convert, end up here as nothing to write.
+	 *
+	 * @param array $legacy Raw wcst_options.
+	 * @return void
+	 */
+	private function migrate_default_carrier( array $legacy ) {
+		if ( '' !== (string) get_option( Carriers::DEFAULT_OPTION, '' ) ) {
+			return;
+		}
+
+		if ( ! isset( $legacy['favorite'] ) ) {
+			return;
+		}
+
+		$carrier = ( new LegacyCarrierMap() )->to_new_carrier( (string) $legacy['favorite'] );
+
+		if ( '' === $carrier ) {
+			return;
+		}
+
+		// Same guard as above, for the same raw-code reason: a default naming a
+		// carrier that does not exist would preselect nothing, and look to the
+		// merchant like a setting that silently failed to save.
+		$is_predefined = array_key_exists( $carrier, ( new Carriers() )->get_all() );
+		$is_custom     = null !== ( new CustomCompanies() )->get( $carrier );
+
+		if ( ! $is_predefined && ! $is_custom ) {
+			return;
+		}
+
+		update_option( Carriers::DEFAULT_OPTION, $carrier );
 	}
 
 	/**

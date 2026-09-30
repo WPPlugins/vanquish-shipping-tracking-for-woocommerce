@@ -347,3 +347,530 @@
 	border-color: #b32d2e;
 	box-shadow: none;
 }
+
+/* --------------------------------------------------------------------------
+ * Shipping companies: tabs and the carriers grid
+ * ----------------------------------------------------------------------- */
+.vanstr-tabs {
+	margin-bottom: 12px;
+}
+
+/* The cards and the add tile set their own display, which outranks the
+ * browser's built-in rule for [hidden]: without this the page script would
+ * "hide" a card and it would simply stay on screen. */
+.vanstr-carriers [hidden] {
+	display: none !important;
+}
+
+.vanstr-carriers__unchosen {
+	margin: 12px 0 4px;
+}
+
+.vanstr-carriers__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 14px 0 12px;
+}
+
+.vanstr-carriers__views {
+	display: inline-flex;
+}
+
+.vanstr-carriers__views .button {
+	margin: 0;
+	border-radius: 0;
+}
+
+.vanstr-carriers__views .button:first-child {
+	border-radius: 3px 0 0 3px;
+}
+
+.vanstr-carriers__views .button:last-child {
+	margin-left: -1px;
+	border-radius: 0 3px 3px 0;
+}
+
+.vanstr-carriers__views .button.is-active {
+	position: relative;
+	z-index: 1;
+	border-color: #2271b1;
+	background: #2271b1;
+	color: #fff;
+}
+
+.vanstr-carriers__count {
+	display: inline-block;
+	min-width: 18px;
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: rgba(0, 0, 0, 0.08);
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+}
+
+.vanstr-carriers__view.is-active .vanstr-carriers__count {
+	background: rgba(255, 255, 255, 0.25);
+}
+
+.vanstr-carriers__search {
+	flex: 1 1 240px;
+	max-width: 360px;
+}
+
+.vanstr-carriers__message {
+	margin: 4px 0 12px;
+	color: #646970;
+}
+
+.vanstr-carriers__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px;
+}
+
+.vanstr-carrier {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 64px;
+	padding: 12px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	transition: border-color 0.15s ease-in-out, opacity 0.15s ease-in-out;
+}
+
+.vanstr-carrier.is-enabled {
+	border-color: #72aee6;
+}
+
+/* In "Your carriers", a card switched off stays on screen until the view is
+ * redrawn (see the page script), dimmed so it reads as off. Not in "All
+ * carriers", where most cards are off and dimming them all would make the
+ * whole catalogue look disabled. */
+.vanstr-carriers:not(.is-view-all) .vanstr-carrier:not(.is-enabled):not(.vanstr-carrier--add) {
+	opacity: 0.55;
+}
+
+.vanstr-carrier--add {
+	justify-content: center;
+	border: 2px dashed #c3c4c7;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.vanstr-carrier--add:hover,
+.vanstr-carrier--add:focus {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+/* The icons are rounded squares with transparent corners; the monogram of a
+ * carrier without one uses the same shape, so a grid mixing the two still
+ * reads as a single set. */
+.vanstr-carrier__logo {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.vanstr-carrier__logo--image {
+	display: block;
+	object-fit: contain;
+}
+
+.vanstr-carrier__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0; /* lets a long name ellipsize instead of widening the card */
+}
+
+.vanstr-carrier__name {
+	overflow: hidden;
+	color: #1d2327;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vanstr-carrier__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.vanstr-carrier__slug {
+	padding: 0 4px;
+	background: #f0f0f1;
+	font-size: 11px;
+}
+
+.vanstr-carrier__badge {
+	align-self: flex-start;
+	margin-top: 2px;
+	padding: 0 6px;
+	border-radius: 3px;
+	background: #edfaef;
+	color: #00701a;
+	font-size: 11px;
+	line-height: 18px;
+}
+
+.vanstr-carrier__switch {
+	flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+ * CSV import: the drop zone
+ * ----------------------------------------------------------------------- */
+.vanstr-dropzone {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 8px 0 20px;
+	padding: 44px 24px;
+	border: 2px dashed #c3c4c7;
+	border-radius: 8px;
+	background: #f6f7f7;
+	color: #50575e;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.15s ease-in-out, background 0.15s ease-in-out;
+}
+
+.vanstr-dropzone:hover,
+.vanstr-dropzone.is-dragging {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+/* The real file input is inside, visually hidden but still reachable from the
+ * keyboard: when it has focus, the whole zone shows it. */
+.vanstr-dropzone:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.vanstr-dropzone .dashicons {
+	width: 44px;
+	height: 44px;
+	margin-bottom: 4px;
+	color: #8c8f94;
+	font-size: 44px;
+}
+
+.vanstr-dropzone:hover .dashicons,
+.vanstr-dropzone.is-dragging .dashicons {
+	color: #2271b1;
+}
+
+.vanstr-dropzone__title {
+	color: #1d2327;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.vanstr-dropzone__hint {
+	max-width: 460px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.vanstr-dropzone__file {
+	margin-top: 6px;
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.vanstr-dropzone.has-file {
+	border-style: solid;
+	border-color: #00a32a;
+	background: #edfaef;
+}
+
+.vanstr-dropzone.has-file .vanstr-dropzone__file {
+	color: #00701a;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.vanstr-dropzone__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* A question on the left, its answers as cards on the right; stacked when the
+ * screen is narrow. */
+.vanstr-import-option {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 24px;
+	padding: 16px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.vanstr-import-option__text {
+	display: flex;
+	flex: 1 1 260px;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.vanstr-import-option__text strong {
+	color: #1d2327;
+	font-size: 14px;
+}
+
+.vanstr-choice {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.vanstr-choice__option {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	column-gap: 8px;
+	padding: 10px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.vanstr-choice__option input[type="radio"] {
+	grid-row: span 2;
+	margin: 0;
+}
+
+.vanstr-choice__label {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.vanstr-choice__example {
+	color: #646970;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+
+.vanstr-choice__option:hover {
+	border-color: #8c8f94;
+}
+
+.vanstr-choice__option:has(input:checked) {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.vanstr-import-actions {
+	margin: 4px 0 0;
+	text-align: right;
+}
+
+.vanstr-import-actions .button-primary {
+	min-height: 36px;
+	padding: 0 18px;
+	font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Messages page: tabs, editor + live preview, placeholder buttons.
+ *
+ * Everything that needs the script (tabs, buttons, preview) is shown only once
+ * the script has added .vanstr-js: without it the two editors simply follow
+ * each other, as before.
+ * ------------------------------------------------------------------------ */
+
+.vanstr-messages .card.vanstr-msg-panel,
+.vanstr-messages .card.vanstr-msg-card {
+	max-width: none;
+	margin-top: 20px;
+	padding: 4px 22px 18px;
+}
+
+.vanstr-messages-tabs,
+.vanstr-msg-preview,
+.vanstr-chips {
+	display: none;
+}
+
+.vanstr-js .vanstr-messages-tabs {
+	display: block;
+	margin-bottom: 0;
+}
+
+.vanstr-js .vanstr-msg-panel {
+	margin-top: 0;
+	border-top: 0;
+}
+
+/* Hidden but still laid out: TinyMCE sizes itself wrongly inside display:none. */
+.vanstr-js .vanstr-msg-panel.is-hidden {
+	position: absolute;
+	top: 0;
+	left: -10000px;
+	width: 1100px;
+	visibility: hidden;
+}
+
+.vanstr-msg-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	margin-top: 14px;
+}
+
+.vanstr-js .vanstr-msg-layout {
+	grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+	align-items: start;
+}
+
+.vanstr-js .vanstr-msg-preview {
+	display: block;
+	position: sticky;
+	top: 46px;
+}
+
+.vanstr-msg-preview__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-height: 30px;
+	margin-bottom: 8px;
+}
+
+.vanstr-msg-preview__frame {
+	display: block;
+	width: 100%;
+	height: 220px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.vanstr-msg-preview .description {
+	margin-top: 8px;
+}
+
+.vanstr-segmented {
+	display: inline-flex;
+}
+
+.vanstr-segmented .button {
+	border-radius: 0;
+}
+
+.vanstr-segmented .button:first-child {
+	border-radius: 3px 0 0 3px;
+}
+
+.vanstr-segmented .button:last-child {
+	margin-left: -1px;
+	border-radius: 0 3px 3px 0;
+}
+
+.vanstr-segmented .button.is-active {
+	position: relative;
+	border-color: #2271b1;
+	background: #2271b1;
+	color: #fff;
+}
+
+.vanstr-js .vanstr-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 12px 0 8px;
+}
+
+.vanstr-chips__label {
+	margin-right: 2px;
+	color: #50575e;
+	font-weight: 600;
+}
+
+.vanstr-chip {
+	padding: 3px 9px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	cursor: pointer;
+}
+
+.vanstr-chip:hover,
+.vanstr-chip:focus {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	color: #2271b1;
+	outline: none;
+}
+
+.vanstr-chip:focus-visible {
+	box-shadow: 0 0 0 2px #2271b1;
+}
+
+.vanstr-placeholder-help {
+	margin-top: 8px;
+}
+
+.vanstr-placeholder-help summary {
+	color: #2271b1;
+	cursor: pointer;
+}
+
+.vanstr-placeholder-help table {
+	margin-top: 8px;
+}
+
+.vanstr-placeholder-help td:first-child {
+	width: 1%;
+	white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+	.vanstr-js .vanstr-msg-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.vanstr-js .vanstr-msg-preview {
+		position: static;
+	}
+}

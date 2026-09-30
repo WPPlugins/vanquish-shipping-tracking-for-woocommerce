@@ -80,6 +80,10 @@ final class Plugin {
         // Admin. AdminMenu owns the menu pages (CompaniesPage, …).
         if ( is_admin() ) {
             new Admin\AdminMenu();
+            // The two tabbed entries (Bulk tracking, Delivery dates). Free code,
+            // so both builds share the menu and its URLs: premium fills the tabs
+            // with the real screens, the free build with the teasers.
+            new Admin\PageGroups();
             new Admin\OrderMetabox();
             new Admin\OrderListColumn();
             // Stands in for the premium screens when premium code is unavailable.

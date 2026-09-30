@@ -33,7 +33,89 @@ class MessagesPage {
 	private $saved = false;
 
 	/**
+	 * The tab the form was saved from: 'order' or 'email'.
+	 *
+	 * @var string
+	 */
+	private $tab = 'order';
+
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+	}
+
+	/**
+	 * Enqueue the preview on this page only.
+	 *
+	 * The sample values are computed here, by the same code that fills the real
+	 * messages (Messages::sample_replacements()), and handed to the script: the
+	 * preview only has to put them in place of the tags, so what it shows is
+	 * what the customer gets - logo, button, escaping and all.
+	 *
+	 * @param string $hook Current admin page hook.
+	 * @return void
+	 */
+	public function enqueue( $hook ) {
+		if ( false === strpos( (string) $hook, self::SLUG ) ) {
+			return;
+		}
+
+		$messages = new Messages();
+
+		wp_enqueue_style( 'vanstr-admin', VANSTR_URL . 'assets/css/vanstr-admin.css', array(), VANSTR_VERSION );
+		wp_enqueue_script( 'vanstr-messages', VANSTR_URL . 'assets/js/messages-preview.js', array( 'jquery' ), VANSTR_VERSION, true );
+
+		wp_localize_script(
+			'vanstr-messages',
+			'vanstrMessages',
+			array(
+				'html'  => $messages->sample_replacements( false ),
+				'plain' => $messages->sample_replacements( true ),
+				'email' => $this->email_colours(),
+				'site'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+				'i18n'  => array(
+					// The heading both templates print above the messages.
+					'heading' => __( 'Shipping tracking', 'vanquish-shipping-tracking-for-woocommerce' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * The colours of the store's WooCommerce emails (WooCommerce > Settings >
+	 * Emails), for the email preview.
+	 *
+	 * Each one is checked to be a hex colour: they end up in a stylesheet.
+	 *
+	 * @return array
+	 */
+	public function email_colours() {
+		$colour = function ( $option, $fallback ) {
+			$value = (string) get_option( $option, $fallback );
+
+			return 1 === preg_match( '/^#([0-9a-f]{3}){1,2}$/i', $value ) ? $value : $fallback;
+		};
+
+		$base = $colour( 'woocommerce_email_base_color', '#7f54b3' );
+
+		return array(
+			'base'       => $base,
+			'baseText'   => function_exists( 'wc_light_or_dark' ) ? wc_light_or_dark( $base, '#202020', '#ffffff' ) : '#ffffff',
+			'background' => $colour( 'woocommerce_email_background_color', '#f7f7f7' ),
+			'body'       => $colour( 'woocommerce_email_body_background_color', '#ffffff' ),
+			'text'       => $colour( 'woocommerce_email_text_color', '#3c3c3c' ),
+		);
+	}
+
+	/**
 	 * Render the page.
+	 *
+	 * Both messages sit in the same form and are always saved together
+	 * (save_from() writes both), so the tabs only show and hide: an editor in a
+	 * tab that was not open is still sent, never wiped. Without JavaScript both
+	 * are simply shown one after the other, with no preview.
 	 *
 	 * @return void
 	 */
@@ -45,8 +127,27 @@ class MessagesPage {
 		$this->maybe_save();
 
 		$messages = new Messages();
+		$tab      = $this->current_tab();
+		$panels   = array(
+			'order' => array(
+				'tab'         => __( 'Order page', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'title'       => __( 'Order page message', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'description' => __( 'Shown on the order details / My Account page, once per shipment.', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'field'       => 'vanstr_order_message',
+				'stored'      => $messages->raw_message( 'order_message' ),
+				'default'     => $messages->default_order_message(),
+			),
+			'email' => array(
+				'tab'         => __( 'Email', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'title'       => __( 'Email message', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'description' => __( 'Shown in WooCommerce order emails, once per shipment.', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'field'       => 'vanstr_email_message',
+				'stored'      => $messages->raw_message( 'email_message' ),
+				'default'     => $messages->default_email_message(),
+			),
+		);
 		?>
-		<div class="wrap">
+		<div class="wrap vanstr-messages">
 			<h1><?php esc_html_e( 'Shipping Tracking — Messages', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h1>
 
 			<?php if ( $this->saved ) : ?>
@@ -57,42 +158,51 @@ class MessagesPage {
 
 			<form method="post">
 				<?php wp_nonce_field( 'vanstr_save_messages', 'vanstr_messages_nonce' ); ?>
+				<input type="hidden" name="vanstr_messages_tab" value="<?php echo esc_attr( $tab ); ?>" />
 
-				<div class="card" style="max-width:90%;padding:2px 20px 14px;">
-				<h2><?php esc_html_e( 'Messages', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
-				<table class="form-table" role="presentation">
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Order page message', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
-						<td>
-							<?php $this->render_i18n_editor( 'vanstr_order_message', $messages->raw_message( 'order_message' ), $messages->default_order_message() ); ?>
-							<p class="description"><?php esc_html_e( 'Shown on the order details / My Account page. Use the Visual or Text (HTML) tab.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Email message', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
-						<td>
-							<?php $this->render_i18n_editor( 'vanstr_email_message', $messages->raw_message( 'email_message' ), $messages->default_email_message() ); ?>
-							<p class="description"><?php esc_html_e( 'Shown in WooCommerce order emails. Use the Visual or Text (HTML) tab.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
-						</td>
-					</tr>
-				</table>
-				</div>
+				<nav class="nav-tab-wrapper vanstr-tabs vanstr-messages-tabs" role="tablist">
+					<?php foreach ( $panels as $key => $panel ) : ?>
+						<a href="#vanstr-panel-<?php echo esc_attr( $key ); ?>" class="nav-tab<?php echo $key === $tab ? ' nav-tab-active' : ''; ?>" role="tab" data-panel="<?php echo esc_attr( $key ); ?>" aria-selected="<?php echo $key === $tab ? 'true' : 'false'; ?>"><?php echo esc_html( $panel['tab'] ); ?></a>
+					<?php endforeach; ?>
+				</nav>
 
-				<div class="card" style="max-width:90%;padding:2px 20px 14px;">
-				<h2><?php esc_html_e( 'Available placeholders', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
-				<table class="widefat striped" style="width:100%;">
-					<tbody>
-						<?php foreach ( $messages->placeholders() as $tag => $desc ) : ?>
-							<tr>
-								<td><code><?php echo esc_html( $tag ); ?></code></td>
-								<td><?php echo esc_html( $desc ); ?></td>
-							</tr>
-						<?php endforeach; ?>
-					</tbody>
-				</table>
-				</div>
+				<?php foreach ( $panels as $key => $panel ) : ?>
+					<div class="card vanstr-msg-panel<?php echo $key !== $tab ? ' is-hidden' : ''; ?>" id="vanstr-panel-<?php echo esc_attr( $key ); ?>" data-kind="<?php echo esc_attr( $key ); ?>" role="tabpanel">
+						<h2><?php echo esc_html( $panel['title'] ); ?></h2>
+						<p class="description"><?php echo esc_html( $panel['description'] ); ?></p>
 
-				<div class="card" style="max-width:90%;padding:2px 20px 14px;">
+						<div class="vanstr-msg-layout">
+							<div class="vanstr-msg-editor">
+								<?php $this->render_i18n_editor( $panel['field'], $panel['stored'], $panel['default'] ); ?>
+								<?php $this->render_placeholders( $messages ); ?>
+							</div>
+
+							<div class="vanstr-msg-preview">
+								<div class="vanstr-msg-preview__head">
+									<strong><?php esc_html_e( 'Preview', 'vanquish-shipping-tracking-for-woocommerce' ); ?></strong>
+									<?php if ( 'email' === $key ) : ?>
+										<span class="vanstr-segmented" role="group" aria-label="<?php esc_attr_e( 'Email format', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+											<button type="button" class="button is-active" data-format="html" aria-pressed="true"><?php esc_html_e( 'HTML', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+											<button type="button" class="button" data-format="plain" aria-pressed="false"><?php esc_html_e( 'Plain text', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+										</span>
+									<?php endif; ?>
+								</div>
+								<iframe class="vanstr-msg-preview__frame" title="<?php esc_attr_e( 'Preview', 'vanquish-shipping-tracking-for-woocommerce' ); ?>" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+								<p class="description">
+									<?php
+									if ( 'email' === $key ) {
+										esc_html_e( 'A made-up shipment, in your WooCommerce email colours. It updates as you type.', 'vanquish-shipping-tracking-for-woocommerce' );
+									} else {
+										esc_html_e( 'A made-up shipment. It updates as you type; on your store, fonts and colours come from your theme.', 'vanquish-shipping-tracking-for-woocommerce' );
+									}
+									?>
+								</p>
+							</div>
+						</div>
+					</div>
+				<?php endforeach; ?>
+
+				<div class="card vanstr-msg-card">
 				<h2><?php esc_html_e( 'Customer tracking form', 'vanquish-shipping-tracking-for-woocommerce' ); ?></h2>
 				<p class="description">
 					<?php
@@ -110,6 +220,56 @@ class MessagesPage {
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * The placeholders of a message: a button per tag that inserts it where the
+	 * cursor is, and the full descriptions folded underneath.
+	 *
+	 * @param Messages $messages Messages service.
+	 * @return void
+	 */
+	private function render_placeholders( Messages $messages ) {
+		$placeholders = $messages->placeholders();
+		?>
+		<div class="vanstr-chips" role="group" aria-label="<?php esc_attr_e( 'Insert a placeholder', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+			<span class="vanstr-chips__label"><?php esc_html_e( 'Insert:', 'vanquish-shipping-tracking-for-woocommerce' ); ?></span>
+			<?php foreach ( $placeholders as $tag => $desc ) : ?>
+				<button type="button" class="vanstr-chip" data-tag="<?php echo esc_attr( $tag ); ?>" title="<?php echo esc_attr( $desc ); ?>"><?php echo esc_html( $tag ); ?></button>
+			<?php endforeach; ?>
+		</div>
+
+		<details class="vanstr-placeholder-help">
+			<summary><?php esc_html_e( 'What each placeholder does', 'vanquish-shipping-tracking-for-woocommerce' ); ?></summary>
+			<table class="widefat striped">
+				<tbody>
+					<?php foreach ( $placeholders as $tag => $desc ) : ?>
+						<tr>
+							<td><code><?php echo esc_html( $tag ); ?></code></td>
+							<td><?php echo esc_html( $desc ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</details>
+		<?php
+	}
+
+	/**
+	 * The tab to open: the one the form was saved from, else ?tab=, else the
+	 * order page.
+	 *
+	 * @return string
+	 */
+	private function current_tab() {
+		if ( $this->saved ) {
+			return $this->tab;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: only picks which tab to display.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+
+		return 'email' === $tab ? 'email' : 'order';
 	}
 
 	/**
@@ -188,6 +348,10 @@ class MessagesPage {
 		// lives in its own method so it can be exercised without a request.
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized with wp_kses_post in Messages::save().
 		$this->save_from( wp_unslash( $_POST ) );
+
+		// Reopen the tab the merchant was on.
+		$tab       = isset( $_POST['vanstr_messages_tab'] ) ? sanitize_key( wp_unslash( $_POST['vanstr_messages_tab'] ) ) : '';
+		$this->tab = 'email' === $tab ? 'email' : 'order';
 
 		$this->saved = true;
 	}

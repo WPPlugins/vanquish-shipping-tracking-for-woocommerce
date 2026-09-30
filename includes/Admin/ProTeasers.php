@@ -35,24 +35,24 @@ class ProTeasers {
 			return;
 		}
 
-		add_action( 'vanstr_admin_menu', array( $this, 'register_pages' ) );
+		add_action( 'vanstr_admin_menu', array( $this, 'register_tabs' ) );
 		add_action( 'vanstr_settings_extra', array( $this, 'render_settings_cards' ) );
 	}
 
 	/**
 	 * The premium screens that do not exist in this build.
 	 *
-	 * The slugs match the real premium pages, so an upgrade keeps every bookmark
-	 * and menu position working.
+	 * Each one fills the same tab of the same grouped page as the real premium
+	 * screen, so an upgrade keeps every bookmark and menu position working.
 	 *
 	 * @return array
 	 */
 	private function pages() {
 		return array(
 			array(
-				'slug'        => 'vanstr-estimator',
-				'title'       => __( 'Shipping estimates', 'vanquish-shipping-tracking-for-woocommerce' ),
-				'capability'  => 'manage_woocommerce',
+				'group'       => PageGroups::DATES,
+				'tab'         => 'products',
+				'title'       => __( 'Estimated shipping date for products', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'description' => __( 'Show customers an estimated shipping date on the product page, in the cart, at checkout and in order emails, calculated from your own rules.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'bullets'     => array(
 					__( 'Rules per product, category or tag, with an explicit priority order.', 'vanquish-shipping-tracking-for-woocommerce' ),
@@ -62,9 +62,9 @@ class ProTeasers {
 				),
 			),
 			array(
-				'slug'        => 'vanstr-delivery-times',
-				'title'       => __( 'Delivery estimates', 'vanquish-shipping-tracking-for-woocommerce' ),
-				'capability'  => 'manage_woocommerce',
+				'group'       => PageGroups::DATES,
+				'tab'         => 'methods',
+				'title'       => __( 'Delivery time for each shipping method', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'description' => __( 'Attach a delivery time to each shipping method, shown next to the method in the cart and at checkout.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'bullets'     => array(
 					__( 'A "from / to" number of days for every method of every shipping zone.', 'vanquish-shipping-tracking-for-woocommerce' ),
@@ -73,9 +73,9 @@ class ProTeasers {
 				),
 			),
 			array(
-				'slug'        => 'vanstr-delivery-date',
-				'title'       => __( 'Requested delivery date', 'vanquish-shipping-tracking-for-woocommerce' ),
-				'capability'  => 'manage_woocommerce',
+				'group'       => PageGroups::DATES,
+				'tab'         => 'customer',
+				'title'       => __( 'Delivery date chosen by the customer', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'description' => __( 'Let customers choose the delivery date they prefer, and an optional time slot, while they check out.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'bullets'     => array(
 					__( 'You define the window: lead time, latest date, excluded weekdays and dates.', 'vanquish-shipping-tracking-for-woocommerce' ),
@@ -85,21 +85,31 @@ class ProTeasers {
 				),
 			),
 			array(
-				'slug'        => 'vanstr-bulk-import',
-				'title'       => __( 'Bulk import', 'vanquish-shipping-tracking-for-woocommerce' ),
-				'capability'  => 'edit_shop_orders',
+				'group'       => PageGroups::BULK,
+				'tab'         => 'import',
+				'title'       => __( 'CSV import', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'description' => __( 'Import the tracking codes of many orders at once from a CSV file, instead of typing them in one by one.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'bullets'     => array(
 					__( 'One row per shipment, with the delimiter detected automatically.', 'vanquish-shipping-tracking-for-woocommerce' ),
 					__( 'Imported in batches, with a progress bar.', 'vanquish-shipping-tracking-for-woocommerce' ),
-					__( 'An optional scheduled import that fetches a CSV from a URL you configure.', 'vanquish-shipping-tracking-for-woocommerce' ),
 					__( 'Can change the order status and notify customers as it goes.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				),
 			),
 			array(
-				'slug'        => 'vanstr-quick-assign',
+				'group'       => PageGroups::BULK,
+				'tab'         => 'scheduled',
+				'title'       => __( 'Scheduled import', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'description' => __( 'Fetch a CSV from a URL on a schedule and import it on its own — for a feed your warehouse or fulfilment service publishes.', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'bullets'     => array(
+					__( 'Hourly, twice daily or daily.', 'vanquish-shipping-tracking-for-woocommerce' ),
+					__( 'The same columns as the manual import.', 'vanquish-shipping-tracking-for-woocommerce' ),
+					__( 'Shows when it last ran and how many orders it updated.', 'vanquish-shipping-tracking-for-woocommerce' ),
+				),
+			),
+			array(
+				'group'       => PageGroups::BULK,
+				'tab'         => 'quick',
 				'title'       => __( 'Quick assign', 'vanquish-shipping-tracking-for-woocommerce' ),
-				'capability'  => 'edit_shop_orders',
 				'description' => __( 'Fill in the tracking of many orders from a single screen, with one save.', 'vanquish-shipping-tracking-for-woocommerce' ),
 				'bullets'     => array(
 					__( 'Filter by status, search, or show only the orders without tracking.', 'vanquish-shipping-tracking-for-woocommerce' ),
@@ -112,21 +122,21 @@ class ProTeasers {
 	}
 
 	/**
-	 * Register a stand-in page for each premium screen.
+	 * Put a teaser in each tab of the grouped pages.
 	 *
-	 * @param string $parent_slug The plugin's top-level menu slug.
+	 * The menu entries themselves belong to PageGroups, which both builds share:
+	 * that is what keeps the menu and its URLs identical before and after an
+	 * upgrade. Only what a tab shows differs.
+	 *
 	 * @return void
 	 */
-	public function register_pages( $parent_slug ) {
+	public function register_tabs() {
 		foreach ( $this->pages() as $page ) {
-			add_submenu_page(
-				$parent_slug,
-				$page['title'],
-				$page['title'],
-				$page['capability'],
-				$page['slug'],
+			PageGroups::add_tab(
+				$page['group'],
+				$page['tab'],
 				function () use ( $page ) {
-					ProTeaser::page( $page['title'], $page['description'], $page['bullets'] );
+					ProTeaser::box( $page['title'], $page['description'], $page['bullets'] );
 				}
 			);
 		}

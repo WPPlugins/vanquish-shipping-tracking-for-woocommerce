@@ -83,7 +83,13 @@ class Carriers {
 			}
 		}
 
-		return $result;
+		// A stored list that names no carrier that exists — slugs from an older
+		// catalogue, a bad import, a legacy code nobody could convert — would
+		// otherwise leave the order screen with an EMPTY dropdown. Nothing a
+		// merchant can save produces an empty list (the page and the migration
+		// both delete the option instead), so an empty result here is always
+		// damage, never a choice: offer every carrier rather than none.
+		return empty( $result ) ? $all : $result;
 	}
 
 	/**
@@ -97,6 +103,90 @@ class Carriers {
 		$all  = $this->get_all();
 
 		return isset( $all[ $slug ] ) ? $all[ $slug ] : null;
+	}
+
+	/**
+	 * Per-request memoized icon index (slug => 1).
+	 *
+	 * @var array|null
+	 */
+	private static $icons = null;
+
+	/**
+	 * URL of the carrier's icon, or '' when it has none.
+	 *
+	 * The icons ship with the plugin, in assets/img/carriers/. They are never
+	 * loaded from TrackingMore's servers: WordPress.org forbids offloading images
+	 * that are not part of a service (guideline 7), and every page view would
+	 * hand the merchant's IP address to a third party.
+	 *
+	 * Which carriers have one comes from an index generated together with the
+	 * files (assets/tools/courier downloader/download-carrier-icons.py), not from
+	 * a file_exists() per carrier — there are 1,662 of them on one page. A
+	 * carrier without an icon gets a monogram instead (Admin\CarrierCard).
+	 *
+	 * @param string $slug Carrier slug.
+	 * @return string
+	 */
+	public static function icon_url( $slug ) {
+		if ( null === self::$icons ) {
+			$file        = VANSTR_DIR . 'data/carrier-icons.php';
+			self::$icons = is_readable( $file ) ? (array) include $file : array();
+		}
+
+		$slug = (string) $slug;
+
+		return isset( self::$icons[ $slug ] ) ? VANSTR_URL . 'assets/img/carriers/' . $slug . '.png' : '';
+	}
+
+	/**
+	 * Whether a carrier's tracking link opens the shipment itself.
+	 *
+	 * True when the URL template carries the tracking code — a run of asterisks
+	 * or {tn}, the same two tokens get_tracking_url() fills in, so keep the two in
+	 * step. False for a generic landing page, where the customer has to type the
+	 * number in again.
+	 *
+	 * Shown on the carriers page because it is the one thing worth knowing when
+	 * picking between variants of the same courier: only about a quarter of the
+	 * bundled list links straight to the parcel, and "DHL" does while "DHL
+	 * eCommerce" does not.
+	 *
+	 * @param string $tracking_url URL template from the carrier list.
+	 * @return bool
+	 */
+	public static function has_direct_link( $tracking_url ) {
+		$tracking_url = (string) $tracking_url;
+
+		return 1 === preg_match( '/\*{3,}/', $tracking_url ) || false !== stripos( $tracking_url, '{tn}' );
+	}
+
+	/**
+	 * A carrier's country as an ISO 3166-1 alpha-2 code, or '' when unknown.
+	 *
+	 * The country column of the bundled list is empty for about half the
+	 * carriers and not clean for the rest: lowercase codes, "UK" for GB, a few
+	 * three-letter codes, an Australian state (NSW), and at least one value that
+	 * is no country at all. The known slips are mapped; anything else is dropped
+	 * rather than shown as a code nobody can read.
+	 *
+	 * @param string $raw Country column as it appears in the list.
+	 * @return string
+	 */
+	public static function normalize_country( $raw ) {
+		$code  = strtoupper( trim( (string) $raw ) );
+		$slips = array(
+			'UK'  => 'GB',
+			'UAE' => 'AE',
+			'LUX' => 'LU',
+			'NSW' => 'AU',
+		);
+
+		if ( isset( $slips[ $code ] ) ) {
+			$code = $slips[ $code ];
+		}
+
+		return 1 === preg_match( '/^[A-Z]{2}$/', $code ) ? $code : '';
 	}
 
 	/**

@@ -128,11 +128,28 @@ class ProTeaser {
 	 * @return void
 	 */
 	public static function page( $title, $description, $bullets = array() ) {
-		$box = 'border:1px solid #e2e4e7;border-radius:6px;background:#fff;text-align:center;padding:36px 24px;margin:20px 0;max-width:760px;';
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( $title ); ?></h1>
+			<?php self::box( $title, $description, $bullets ); ?>
+		</div>
+		<?php
+	}
 
+	/**
+	 * The teaser box alone, without a page around it.
+	 *
+	 * What a tab of a grouped page shows in the free build (see
+	 * Admin\PageGroups): the group already prints the title and the tab bar.
+	 *
+	 * @param string   $title       Feature name.
+	 * @param string   $description What it does.
+	 * @param string[] $bullets     Optional highlights.
+	 * @return void
+	 */
+	public static function box( $title, $description, $bullets = array() ) {
+		$box = 'border:1px solid #e2e4e7;border-radius:6px;background:#fff;text-align:center;padding:36px 24px;margin:20px 0;max-width:760px;';
+		?>
 			<div class="vanstr-pro-teaser" style="<?php echo esc_attr( $box ); ?>">
 				<span style="<?php echo esc_attr( self::style( 'badge' ) ); ?>">
 					<?php esc_html_e( 'Premium feature', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
@@ -159,7 +176,6 @@ class ProTeaser {
 					</a>
 				</p>
 			</div>
-		</div>
 		<?php
 	}
 }

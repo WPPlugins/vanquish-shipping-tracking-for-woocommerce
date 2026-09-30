@@ -94,7 +94,9 @@ class Order {
 
 		$this->maybe_migrate( $order );
 
-		return (string) $order->get_meta( self::META_DISPATCH_DATE, true );
+		// Repaired on the way out: the CSV import stored dates as written until
+		// 1.1.0, and everything downstream reads only Y-m-d (see DateField::repair).
+		return DateField::repair( (string) $order->get_meta( self::META_DISPATCH_DATE, true ) );
 	}
 
 	/**

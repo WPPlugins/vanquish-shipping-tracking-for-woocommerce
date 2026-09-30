@@ -97,6 +97,137 @@ class DateField {
 	}
 
 	/**
+	 * Read a date the way a person or a spreadsheet writes it; return Y-m-d.
+	 *
+	 * Why this exists: until 1.1.0 the CSV import stored the dispatch date exactly
+	 * as written, and everything after it assumed Y-m-d. "07/09/2026" - the 7th of
+	 * September to a European warehouse - was then read the American way by
+	 * strtotime() and printed as 9 July in the customer's email, while the order
+	 * screen, which reads only Y-m-d, showed an empty field that erased the date
+	 * on the next Update.
+	 *
+	 * The order cannot be read from the value ("07/09" is both), so the caller
+	 * gives it - the same rule normalize() follows by refusing to guess. A
+	 * four-digit year first is read as Y-m-d whatever the order, since it cannot
+	 * be mistaken. Separators may be "/", "-" or "."; one-digit days and months
+	 * and two-digit years are what spreadsheets write, so they pass; a time after
+	 * the date is dropped. Anything else, or a day that does not exist (31/02),
+	 * gives ''.
+	 *
+	 * @param string $value Date as written.
+	 * @param string $order 'dmy', 'mdy' or 'ymd' (see orders()).
+	 * @return string 'Y-m-d' or ''.
+	 */
+	public static function parse( $value, $order ) {
+		$value = trim( (string) $value );
+
+		if ( '' === $value ) {
+			return '';
+		}
+
+		// "07/09/2026 14:30", "2026-09-07T14:30:00": only the date matters.
+		$parts = preg_split( '/[ T]/', $value );
+		$value = (string) $parts[0];
+
+		if ( 1 === preg_match( '#^([0-9]{4})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})$#', $value, $m ) ) {
+			// A four-digit year first cannot be mistaken, whatever the order.
+			$year  = (int) $m[1];
+			$month = (int) $m[2];
+			$day   = (int) $m[3];
+		} elseif ( 'ymd' !== $order && 1 === preg_match( '#^([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4}|[0-9]{2})$#', $value, $m ) ) {
+			$year = (int) $m[3];
+			if ( $year < 100 ) {
+				$year += 2000;
+			}
+
+			if ( 'mdy' === $order ) {
+				$month = (int) $m[1];
+				$day   = (int) $m[2];
+			} else {
+				$day   = (int) $m[1];
+				$month = (int) $m[2];
+			}
+		} else {
+			return '';
+		}
+
+		return checkdate( $month, $day, $year ) ? sprintf( '%04d-%02d-%02d', $year, $month, $day ) : '';
+	}
+
+	/**
+	 * The date orders a CSV can use, with their labels.
+	 *
+	 * @return array 'dmy' | 'mdy' | 'ymd' => label.
+	 */
+	public static function orders() {
+		return array(
+			/* translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order. */
+			'dmy' => __( 'DD/MM/YYYY', 'vanquish-shipping-tracking-for-woocommerce' ),
+			/* translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order. */
+			'mdy' => __( 'MM/DD/YYYY', 'vanquish-shipping-tracking-for-woocommerce' ),
+			/* translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order. */
+			'ymd' => __( 'YYYY-MM-DD', 'vanquish-shipping-tracking-for-woocommerce' ),
+		);
+	}
+
+	/**
+	 * The order this site writes dates in: 'dmy', 'mdy' or 'ymd'.
+	 *
+	 * Read from Settings > General > Date Format: the first day, month or year
+	 * letter wins. Weekday names are skipped ("l, F j, Y" is month first), and
+	 * so are escaped characters, such as the literal words of a Spanish
+	 * "j de F de Y". The default wherever a date's order cannot be read from the
+	 * date itself.
+	 *
+	 * @return string
+	 */
+	public static function site_order() {
+		$format = (string) get_option( 'date_format', 'Y-m-d' );
+		$length = strlen( $format );
+
+		for ( $i = 0; $i < $length; $i++ ) {
+			$char = $format[ $i ];
+
+			if ( chr( 92 ) === $char ) {
+				++$i; // Escaped: a literal character, not a date token.
+				continue;
+			}
+
+			if ( false !== strpos( 'dj', $char ) ) {
+				return 'dmy';
+			}
+
+			if ( false !== strpos( 'mnFM', $char ) ) {
+				return 'mdy';
+			}
+
+			if ( false !== strpos( 'Yyo', $char ) ) {
+				return 'ymd';
+			}
+		}
+
+		return 'dmy';
+	}
+
+	/**
+	 * A stored date as Y-m-d, repairing the ones earlier imports saved as written.
+	 *
+	 * Until 1.1.0 the CSV import stored the dispatch date exactly as it appeared
+	 * in the file. Those values are read here in the site's own date order - the
+	 * only sensible guess for "07/09/2026" - so the order screen can show them
+	 * again and the customer's email stops printing the American reading. The
+	 * next save of the order writes the repaired value for good.
+	 *
+	 * @param string $value Stored value.
+	 * @return string Y-m-d, or '' when it is not a date at all.
+	 */
+	public static function repair( $value ) {
+		$iso = self::normalize( $value );
+
+		return '' !== $iso ? $iso : self::parse( $value, self::site_order() );
+	}
+
+	/**
 	 * Keep a valid 'Y-m-d' value, turn anything else into ''.
 	 *
 	 * Deliberately strict rather than clever: the visible field is free text
