@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.2.1 =
+* New (premium): other plugins can lay out an order's parcels in advance — one per delivery address, warehouse or supplier — through the `vanstr_prepare_parcels` action: the order screen then opens with one shipment per parcel and its products already assigned, and you only type the tracking numbers. Prepared parcels stay hidden from the customer until they have a tracking, and an order that already has tracking is never touched.
+* Fixed (premium): saving an order dropped every additional shipment that had products assigned but no carrier and no tracking number yet.
 
 = 1.2.0 =
 * New: a REST API compatible with the official WooCommerce Shipment Tracking extension. Shipping services, label tools and ERPs built to send tracking to that extension can now send it to this plugin, unchanged: the same routes on `wc/v1`, `wc/v2`, `wc/v3` and `wc-shipment-tracking/v3`, the same fields and the same answers. The API is left alone whenever that extension or Advanced Shipment Tracking is active.

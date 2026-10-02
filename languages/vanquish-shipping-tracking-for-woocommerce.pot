@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-09-30 19:15+0200\n"
+"POT-Creation-Date: 2026-10-02 10:48+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -315,14 +315,14 @@ msgid "On: %s"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:159
-#: includes/Premium/AdditionalShipments.php:382
+#: includes/Premium/AdditionalShipments.php:389
 #: includes/Premium/QuickAssign/QuickAssignPage.php:219
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:387
+#: includes/Premium/AdditionalShipments.php:394
 #: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
@@ -337,7 +337,7 @@ msgid "Mark this order as completed"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:190
-#: includes/Premium/AdditionalShipments.php:392
+#: includes/Premium/AdditionalShipments.php:399
 #: includes/Premium/QuickAssign/QuickAssignPage.php:221
 msgid "Dispatch date"
 msgstr ""
@@ -1032,74 +1032,85 @@ msgstr ""
 msgid "Invalid shipment tracking ID."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:241
+#: includes/Premium/AdditionalShipments.php:248
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:242
+#: includes/Premium/AdditionalShipments.php:249
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:277
+#: includes/Premium/AdditionalShipments.php:284
 msgid "Two parcels, sent together."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:278
+#: includes/Premium/AdditionalShipments.php:285
 msgid "Blue T-shirt, Coffee mug"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:322
-#: includes/Premium/AdditionalShipments.php:397
+#: includes/Premium/AdditionalShipments.php:329
+#: includes/Premium/AdditionalShipments.php:404
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:327
-#: includes/Premium/AdditionalShipments.php:402
+#: includes/Premium/AdditionalShipments.php:334
+#: includes/Premium/AdditionalShipments.php:409
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:329
+#: includes/Premium/AdditionalShipments.php:336
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:348
+#: includes/Premium/AdditionalShipments.php:355
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:350
+#: includes/Premium/AdditionalShipments.php:357
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:360
+#: includes/Premium/AdditionalShipments.php:367
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:420
+#: includes/Premium/AdditionalShipments.php:427
 #: includes/Premium/QuickAssign/QuickAssignPage.php:560
 msgid "Remove this shipment"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:573
+#: includes/Premium/AdditionalShipments.php:584
 #, php-format
 msgid "Additional shipment added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:576
+#: includes/Premium/AdditionalShipments.php:587
 #, php-format
 msgid "Additional shipment updated: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:583
+#: includes/Premium/AdditionalShipments.php:594
 #, php-format
 msgid "Additional shipment removed: %s"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:733
+#: includes/Premium/AdditionalShipments.php:721
+#, php-format
+msgid ""
+"%d parcel prepared for this order, with its products assigned: add its "
+"tracking number when it ships."
+msgid_plural ""
+"%d parcels prepared for this order, each with its products assigned: add a "
+"tracking number to each when it ships."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Premium/AdditionalShipments.php:870
 #, php-format
 msgid ""
 "%d tracking received while the free version was active is now shown to your "
