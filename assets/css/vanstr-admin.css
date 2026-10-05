@@ -147,6 +147,57 @@
 	opacity: 0.4;
 }
 
+/* Order-wide line: "Partially shipped · 1 of 3 parcels shipped". */
+.vanstr-track-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 6px;
+	margin-bottom: 2px;
+}
+
+.vanstr-track-summary__detail {
+	font-size: 0.9em;
+	opacity: 0.75;
+}
+
+/* Shipment / order status badge. */
+.vanstr-status {
+	align-self: flex-start;
+	padding: 0 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+	color: #50575e;
+	background: #e7e8e9;
+}
+
+.vanstr-track-card .vanstr-status {
+	margin-bottom: 3px;
+}
+
+.vanstr-status--info {
+	color: #135e96;
+	background: #e1eefa;
+}
+
+.vanstr-status--partial {
+	color: #7a4a00;
+	background: #fcefd9;
+}
+
+.vanstr-status--success {
+	color: #00701a;
+	background: #e3f5e6;
+}
+
+.vanstr-status--error {
+	color: #a00;
+	background: #fbe6e6;
+}
+
 /* --------------------------------------------------------------------------
  * Quick assign: one <tbody> per order, with its extra shipments beneath it.
  * ----------------------------------------------------------------------- */

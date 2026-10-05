@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,7 +69,7 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 * **The dispatch date can start on today's date**, for shops that enter the tracking on the day they ship.
 * **Mark the order as completed with one switch**, right under the tracking, on orders that are not completed yet.
 * **An order note every time the tracking is added or changed**, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
-* **A tracking column** in the admin orders list.
+* **A tracking column** in the admin orders list, with each shipment marked **Shipped** or **Not shipped** — no extra order statuses to clutter your reports.
 * **HPOS** (High-Performance Order Storage) compatible.
 
 **Works with your shipping tools**
@@ -96,7 +96,7 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 * **CSV import** — drag and drop a CSV of tracking codes (one row per shipment, separator detected on its own) and say how its dates are written, so 07/09 is never read the wrong way round; a progress bar follows the import. An optional scheduled import fetches a CSV from a URL you configure.
 * **Quick assign** — fill in tracking for many orders from a single screen, with filters, per-row notifications and an optional status change after saving.
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
-* **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately.
+* **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately. What the carrier reports also shows in the orders list (in transit, out for delivery, delivered, exception), each order is summed up as shipped, partially shipped or delivered, and a note is added when its last parcel arrives.
 
 Carrier names and logos are trademarks of their respective owners, shown only to identify each carrier. The logos ship with the plugin: displaying them never contacts any external server.
 
@@ -226,6 +226,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: shipment statuses in the orders list. Each shipment in the Tracking column now says whether it has shipped, and orders with several parcels get a summary on top: "Partially shipped · 1 of 3 parcels shipped", "Some products are in no shipment", "Delivered · 3 parcels". Your orders keep their WooCommerce status: no custom statuses that reports, other plugins or a deactivation could trip over.
+* New (premium): with shipment monitoring on, each shipment shows what the carrier last reported — in transit, out for delivery, delivered, exception — read from what the monitor already saved, never by calling your provider again. A note is added to the order when its last parcel is delivered.
+* Changed (premium): shipment monitoring now runs whenever it is switched on, even with no email selected, so the statuses keep updating. It used to stay idle, on the belief that each check used provider quota: AfterShip, TrackingMore and track123 count a tracking number once, when it is first sent to them, and checking it again is free. The wording on the monitoring settings says so now.
 
 = 1.2.1 =
 * New (premium): other plugins can lay out an order's parcels in advance — one per delivery address, warehouse or supplier — through the `vanstr_prepare_parcels` action: the order screen then opens with one shipment per parcel and its products already assigned, and you only type the tracking numbers. Prepared parcels stay hidden from the customer until they have a tracking, and an order that already has tracking is never touched.

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-02 10:48+0200\n"
+"POT-Creation-Date: 2026-10-05 18:18+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -304,25 +304,51 @@ msgstr ""
 msgid "What each placeholder does"
 msgstr ""
 
-#: includes/Admin/OrderListColumn.php:86 includes/Admin/OrderListColumn.php:94
+#: includes/Admin/OrderListColumn.php:87 includes/Admin/OrderListColumn.php:95
 msgid "Tracking"
 msgstr ""
 
 #. translators: %s: dispatch date.
-#: includes/Admin/OrderListColumn.php:182
+#: includes/Admin/OrderListColumn.php:188
 #, php-format
 msgid "On: %s"
 msgstr ""
 
+#: includes/Admin/OrderListColumn.php:221
+msgid "Some products are in no shipment"
+msgstr ""
+
+#. translators: 1: parcels with a tracking number, 2: all parcels.
+#: includes/Admin/OrderListColumn.php:224
+#, php-format
+msgid "%1$d of %2$d parcels shipped"
+msgstr ""
+
+#. translators: %d: parcels prepared without a tracking number.
+#: includes/Admin/OrderListColumn.php:227
+#, php-format
+msgid "%d parcel to ship"
+msgid_plural "%d parcels to ship"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of parcels.
+#: includes/Admin/OrderListColumn.php:230
+#, php-format
+msgid "%d parcel"
+msgid_plural "%d parcels"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/Admin/OrderMetabox.php:159
-#: includes/Premium/AdditionalShipments.php:389
+#: includes/Premium/AdditionalShipments.php:392
 #: includes/Premium/QuickAssign/QuickAssignPage.php:219
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:394
+#: includes/Premium/AdditionalShipments.php:397
 #: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
@@ -337,7 +363,7 @@ msgid "Mark this order as completed"
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:190
-#: includes/Premium/AdditionalShipments.php:399
+#: includes/Premium/AdditionalShipments.php:402
 #: includes/Premium/QuickAssign/QuickAssignPage.php:221
 msgid "Dispatch date"
 msgstr ""
@@ -871,6 +897,49 @@ msgstr ""
 msgid "After the order table"
 msgstr ""
 
+#: includes/Com/ShippingProgress.php:164
+msgid "Not shipped"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:165
+msgid "Shipped"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:166
+msgid "Partially shipped"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:167
+#: includes/Premium/Monitor/Settings.php:43 includes/Premium/Shipment.php:156
+msgid "Delivered"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:168 includes/Premium/Shipment.php:152
+msgid "In transit"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:169
+#: includes/Premium/Monitor/Settings.php:41 includes/Premium/Shipment.php:153
+msgid "Out for delivery"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:170
+#: includes/Premium/Monitor/Settings.php:42 includes/Premium/Shipment.php:155
+msgid "Available for pickup"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:171 includes/Premium/Shipment.php:154
+msgid "Failed delivery attempt"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:172 includes/Premium/Shipment.php:157
+msgid "Exception"
+msgstr ""
+
+#: includes/Com/ShippingProgress.php:173 includes/Premium/Shipment.php:158
+msgid "Expired"
+msgstr ""
+
 #: includes/Com/Shortcodes.php:106
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
@@ -1032,74 +1101,74 @@ msgstr ""
 msgid "Invalid shipment tracking ID."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:248
+#: includes/Premium/AdditionalShipments.php:251
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:249
+#: includes/Premium/AdditionalShipments.php:252
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:284
+#: includes/Premium/AdditionalShipments.php:287
 msgid "Two parcels, sent together."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:285
+#: includes/Premium/AdditionalShipments.php:288
 msgid "Blue T-shirt, Coffee mug"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:329
-#: includes/Premium/AdditionalShipments.php:404
+#: includes/Premium/AdditionalShipments.php:332
+#: includes/Premium/AdditionalShipments.php:407
 msgid "Note"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:334
-#: includes/Premium/AdditionalShipments.php:409
+#: includes/Premium/AdditionalShipments.php:337
+#: includes/Premium/AdditionalShipments.php:412
 msgid "Items in this shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:336
+#: includes/Premium/AdditionalShipments.php:339
 msgid "Leave empty if the shipment contains the whole order."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:355
+#: includes/Premium/AdditionalShipments.php:358
 msgid "Additional shipments"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:357
+#: includes/Premium/AdditionalShipments.php:360
 msgid ""
 "Add a shipment for each parcel sent separately. Every shipment is shown to "
 "the customer with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:367
+#: includes/Premium/AdditionalShipments.php:370
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:427
+#: includes/Premium/AdditionalShipments.php:430
 #: includes/Premium/QuickAssign/QuickAssignPage.php:560
 msgid "Remove this shipment"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:584
+#: includes/Premium/AdditionalShipments.php:587
 #, php-format
 msgid "Additional shipment added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:587
+#: includes/Premium/AdditionalShipments.php:590
 #, php-format
 msgid "Additional shipment updated: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:594
+#: includes/Premium/AdditionalShipments.php:597
 #, php-format
 msgid "Additional shipment removed: %s"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:721
+#: includes/Premium/AdditionalShipments.php:724
 #, php-format
 msgid ""
 "%d parcel prepared for this order, with its products assigned: add its "
@@ -1110,7 +1179,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/AdditionalShipments.php:870
+#: includes/Premium/AdditionalShipments.php:910
 #, php-format
 msgid ""
 "%d tracking received while the free version was active is now shown to your "
@@ -1249,7 +1318,7 @@ msgid "CSV URL"
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:226
-#: includes/Premium/Monitor/Loader.php:104
+#: includes/Premium/Monitor/Loader.php:107
 msgid "How often"
 msgstr ""
 
@@ -1773,7 +1842,7 @@ msgid "spanning"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:366
-#: includes/Premium/Monitor/Loader.php:171
+#: includes/Premium/Monitor/Loader.php:174
 msgid "days"
 msgstr ""
 
@@ -1874,149 +1943,149 @@ msgstr ""
 msgid "Example: %s"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:83
+#: includes/Premium/Monitor/Loader.php:86
 msgid "Shipment monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:85
+#: includes/Premium/Monitor/Loader.php:88
 msgid ""
 "Check your tracked shipments on a schedule and act on what changes: tell "
 "customers when their parcel is about to arrive, and tell yourself when one "
 "is in trouble. Requires a tracking provider with an API key."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:90
+#: includes/Premium/Monitor/Loader.php:93
 msgid "Monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:96
+#: includes/Premium/Monitor/Loader.php:99
 msgid "Check tracked shipments automatically"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:99
+#: includes/Premium/Monitor/Loader.php:102
 msgid ""
-"Each check spends one request of your provider quota per shipment still on "
-"its way. Delivered parcels are never checked again."
+"Your provider counts each tracking number once, when it is first sent to "
+"them (by the timeline or by the first check): checking it again costs "
+"nothing. What the checks find also shows in the Tracking column of the "
+"orders list. Delivered parcels are never checked again."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:115
+#: includes/Premium/Monitor/Loader.php:118
 msgid "Tell the customer when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:130
+#: includes/Premium/Monitor/Loader.php:133
 msgid ""
 "Wording and branding are in WooCommerce → Settings → Emails → \"Shipment "
 "status update\". Each status is announced once per shipment, never twice."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:136
+#: includes/Premium/Monitor/Loader.php:139
 msgid "Tell me when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:144
+#: includes/Premium/Monitor/Loader.php:147
 msgid "A shipment reports a problem or a failed delivery"
 msgstr ""
 
 #. translators: %s: number input for the days without movement.
-#: includes/Premium/Monitor/Loader.php:156
+#: includes/Premium/Monitor/Loader.php:159
 #, php-format
 msgid "A shipment has not moved for %s days"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:162
+#: includes/Premium/Monitor/Loader.php:165
 msgid ""
 "Sent to you, not to the customer. The recipient is set in WooCommerce → "
 "Settings → Emails → \"Shipment needs attention (admin)\"."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:168
+#: includes/Premium/Monitor/Loader.php:171
 msgid "Stop watching after"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:172
+#: includes/Premium/Monitor/Loader.php:175
 msgid ""
 "Orders older than this are left alone, so a parcel that never reported "
-"delivery does not keep consuming your quota forever."
-msgstr ""
-
-#: includes/Premium/Monitor/Loader.php:177
-msgid "Check now"
+"delivery is not checked forever."
 msgstr ""
 
 #: includes/Premium/Monitor/Loader.php:180
+msgid "Check now"
+msgstr ""
+
+#: includes/Premium/Monitor/Loader.php:183
 msgid "Save and check now"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:186
+#: includes/Premium/Monitor/Loader.php:189
 msgid ""
 "Monitoring is off: tick \"Check tracked shipments automatically\" above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:187
-msgid "Nothing is selected to report, so the schedule stays idle."
-msgstr ""
-
-#: includes/Premium/Monitor/Loader.php:188
+#: includes/Premium/Monitor/Loader.php:190
 msgid ""
 "No tracking provider configured. Choose one and save its API key in the "
 "Shipping timeline section above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:189
+#: includes/Premium/Monitor/Loader.php:191
 msgid ""
 "No orders to check: none within the age limit have a tracking number, or "
 "they are all cancelled or refunded."
 msgstr ""
 
 #. translators: 1: shipments polled, 2: shipments recorded for the first time, 3: shipments whose status changed, 4: shipments skipped.
-#: includes/Premium/Monitor/Loader.php:202
+#: includes/Premium/Monitor/Loader.php:204
 #, php-format
 msgid "Checked %1$d — first seen %2$d, changed %3$d, skipped %4$d."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:210
-msgid "Nothing was announced: no events are selected yet."
+#: includes/Premium/Monitor/Loader.php:212
+msgid ""
+"No emails are selected, so nothing was announced: the statuses only show in "
+"the orders list."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:216
+#: includes/Premium/Monitor/Loader.php:218
 msgid ""
 "Runs one pass immediately instead of waiting for the schedule. \"Skipped\" "
 "counts shipments already delivered, which are never polled again."
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:110
+#: includes/Premium/Monitor/Monitor.php:111
 msgid "Every 3 hours (Shipping Tracking)"
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:114
+#: includes/Premium/Monitor/Monitor.php:115
 msgid "Every 6 hours (Shipping Tracking)"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:41 includes/Premium/Shipment.php:153
-msgid "Out for delivery"
+#. translators: %s: tracking number.
+#: includes/Premium/Monitor/Progress.php:102
+#, php-format
+msgid "Order delivered: the carrier confirmed the delivery of %s."
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:42 includes/Premium/Shipment.php:155
-msgid "Available for pickup"
+#. translators: %d: number of shipments.
+#: includes/Premium/Monitor/Progress.php:112
+#, php-format
+msgid "Order delivered: all %d shipments have arrived."
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:43 includes/Premium/Shipment.php:156
-msgid "Delivered"
-msgstr ""
-
-#: includes/Premium/Monitor/Settings.php:153
+#: includes/Premium/Monitor/Settings.php:160
 msgid "Every 3 hours"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:154
+#: includes/Premium/Monitor/Settings.php:161
 msgid "Every 6 hours"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:155
+#: includes/Premium/Monitor/Settings.php:162
 msgid "Twice a day"
 msgstr ""
 
-#: includes/Premium/Monitor/Settings.php:156
+#: includes/Premium/Monitor/Settings.php:163
 msgid "Once a day"
 msgstr ""
 
@@ -2257,22 +2326,6 @@ msgstr ""
 
 #: includes/Premium/Shipment.php:151
 msgid "Info received"
-msgstr ""
-
-#: includes/Premium/Shipment.php:152
-msgid "In transit"
-msgstr ""
-
-#: includes/Premium/Shipment.php:154
-msgid "Failed delivery attempt"
-msgstr ""
-
-#: includes/Premium/Shipment.php:157
-msgid "Exception"
-msgstr ""
-
-#: includes/Premium/Shipment.php:158
-msgid "Expired"
 msgstr ""
 
 #: includes/Premium/Shipment.php:159
