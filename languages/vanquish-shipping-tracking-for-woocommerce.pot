@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-05 18:18+0200\n"
+"POT-Creation-Date: 2026-10-07 16:10+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -230,7 +230,7 @@ msgstr ""
 msgid "Shown on the order details / My Account page, once per shipment."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:141
+#: includes/Admin/MessagesPage.php:141 includes/Premium/SuggestFeature.php:227
 msgid "Email"
 msgstr ""
 
@@ -2330,6 +2330,57 @@ msgstr ""
 
 #: includes/Premium/Shipment.php:159
 msgid "Unknown"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:66
+#: includes/Premium/SuggestFeature.php:67
+#: includes/Premium/SuggestFeature.php:209
+msgid "Suggest a feature"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:211
+msgid "Have an idea for the plugin? Tell us!"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:212
+msgid ""
+"Suggestions are sent from our support site. Sign in there; the first time, "
+"it asks for your license key and the email of your purchase - copy them from "
+"here."
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:215
+msgid "License key"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:218
+msgid "Show"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:218
+msgid "Hide"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:219
+#: includes/Premium/SuggestFeature.php:230
+msgid "Copy"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:220
+#: includes/Premium/SuggestFeature.php:231
+msgid "Copied"
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:222
+msgid "Not available - you find it in the email of your purchase."
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:233
+msgid "Not available - use the email you bought the license with."
+msgstr ""
+
+#: includes/Premium/SuggestFeature.php:237
+msgid "Open the suggestion form"
 msgstr ""
 
 #: includes/Premium/Timeline.php:132

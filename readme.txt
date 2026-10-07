@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,9 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 10. Premium: the same estimates in the WooCommerce block checkout.
 
 == Changelog ==
+
+= 1.3.1 =
+* New (premium): a "Suggest a feature" page in the plugin menu, next to Account. It opens our idea form and shows your license key and purchase email ready to copy, which the form asks for the first time.
 
 = 1.3.0 =
 * New: shipment statuses in the orders list. Each shipment in the Tracking column now says whether it has shipped, and orders with several parcels get a summary on top: "Partially shipped · 1 of 3 parcels shipped", "Some products are in no shipment", "Delivered · 3 parcels". Your orders keep their WooCommerce status: no custom statuses that reports, other plugins or a deactivation could trip over.
