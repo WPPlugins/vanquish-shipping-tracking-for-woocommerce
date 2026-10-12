@@ -1681,11 +1681,16 @@ Timebound,time-bound,,https://time-bound.com/,express,//s.trackingmore.com/image
 Rivigo,rivigo,,https://tracking.mahindralogistics.com/,express,//s.trackingmore.com/images/icons/express/rivigo.png,IN,https://tracking.mahindralogistics.com/support/,Rivigo
 FLEX,flex,,http://112.74.110.252/,express,//s.trackingmore.com/images/icons/express/flex.png,CN,http://112.74.110.252:5003/#/tracking,FLEX
 SJHUB,sjhub,,http://sjhub.cn/,express,//s.trackingmore.com/images/icons/express/sjhub.png,CN,http://sjhub.cn/TrackWaybill_Prop.aspx?tid=16,SJHUB
-"GOFO Canada",gofo-ca,,https://www.gofo.com/,express,//s.trackingmore.com/images/icons/express/gofo-ca.png,CA,https://www.gofo.com/ca/track?number=,"GOFO Canada"
+"GOFO Canada",gofo-ca,,https://www.gofo.com/,express,//s.trackingmore.com/images/icons/express/gofo-ca.png,CA,https://www.gofo.com/ca/track?number=******,"GOFO Canada"
 "IQ Fulfillment",iq-fulfillment,,https://track.iqfulfillment.com/,express,//s.trackingmore.com/images/icons/express/iq-fulfillment.png,AE,https://track.iqfulfillment.com/,"IQ Fulfillment"
 "Qiaojie International Logistics",qiaojie-international-logistics,,https://tms.qiaojiexp.net/,express,//s.trackingmore.com/images/icons/express/qiaojie-international-logistics.png,CN,https://tms.qiaojiexp.net/outtrack?companyId=34&companyNo=QIL&serialNumber=,"Qiaojie International Logistics"
 HYE,hye,,https://tms.hyexp.net/,express,//s.trackingmore.com/images/icons/express/hye.png,CN,https://tms.hyexp.net/outtrack?companyId=34&companyNo=HYE&serialNumber=,HYE
 "FF Logistics",ff-logistics,,https://logisticsff.kingtrans.net/,express,//s.trackingmore.com/images/icons/express/ff-logistics.png,CN,https://logisticsff.kingtrans.net/tracken.jsp?bills=,"FF Logistics"
 Viadireta,viadireta,,https://www.viadireta.pt/,express,//s.trackingmore.com/images/icons/express/viadireta.png,PT,https://www.viadireta.pt/tracking?codigo=,Viadireta
 Eushipments,eushipments,,https://eushipments.com/,express,//s.trackingmore.com/images/icons/express/eushipments.png,BG,https://eushipments.com/tracking,Eushipments
+"MM - Transport & Logistik GmbH",mm-tl,,https://tracktrace.mm-tl.de/,express,//s.trackingmore.com/images/icons/express/mm-tl.png,DE,https://tracktrace.mm-tl.de/track-and-trace/,"MM - Transport & Logistik GmbH"
+"YTT Express",yttgj,,http://www.yttgj.com/,express,//s.trackingmore.com/images/icons/express/yttgj.png,CN,http://www.yttgj.com/track.aspx,"YTT Express"
+"Flash News",flash-news,,http://www.kxun56.com/,express,//s.trackingmore.com/images/icons/express/flash-news.png,CN,http://www.kxun56.com/track.php?number=******,"Flash News"
+SPEEDEX,speedex,,https://www.speedex.gr/,express,//s.trackingmore.com/images/icons/express/speedex.png,GR,https://www.speedex.gr/speedex/NewTrackAndTrace.aspx?number=,SPEEDEX
+Vayulogi,vayulogi,,https://vayulogi.com/,express,//s.trackingmore.com/images/icons/express/vayulogi.png,US,https://vayulogi.com/track,Vayulogi
 andreani,andreani,,https://www.andreani.com/,express,//s.trackingmore.com/images/icons/express/andreani.png,,https://www.andreani.com,andreani

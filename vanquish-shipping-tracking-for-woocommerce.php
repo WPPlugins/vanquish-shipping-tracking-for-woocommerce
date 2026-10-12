@@ -4,7 +4,7 @@
  * Plugin Name:          Vanquish Shipping Tracking for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/
  * Description:          Add shipping tracking numbers to WooCommerce orders and emails, and link customers to the carrier tracking page. Premium adds an in-site shipping timeline, delivery date estimates and more.
- * Version:              1.3.1
+ * Version:              1.4.0
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -15,7 +15,7 @@
  * Text Domain:          vanquish-shipping-tracking-for-woocommerce
  * Domain Path:          /languages
  * WC requires at least: 8.2
- * WC tested up to:      11.1
+ * WC tested up to:      11.2
  *
  *
  * @package Vanquish\ShippingTracking
@@ -52,7 +52,7 @@ if ( defined( 'VANSTR_VERSION' ) ) {
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-define( 'VANSTR_VERSION', '1.3.1' );
+define( 'VANSTR_VERSION', '1.4.0' );
 define( 'VANSTR_FILE', __FILE__ );
 define( 'VANSTR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VANSTR_URL', plugin_dir_url( __FILE__ ) );

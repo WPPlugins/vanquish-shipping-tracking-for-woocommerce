@@ -15,12 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Shows the tracking of each order in the orders list, as one card per shipment
- * (status, carrier, clickable tracking number, dispatch date), with an
- * order-wide line on top when there are several parcels.
+ * Shows the tracking of each order in the orders list: one box per order, two
+ * lines per shipment (status and carrier, clickable tracking number and
+ * dispatch date), and an order-wide line on top when it adds something.
  *
  * It reads the shipments through Com\ShippingProgress, so an order split across
- * several carriers shows one card per parcel, and premium monitoring shows the
+ * several carriers shows one entry per parcel, and premium monitoring shows the
  * carrier's status, without this class knowing anything about either.
  *
  * Both storage engines are covered: WooCommerce fires different hooks for the
@@ -49,7 +49,7 @@ class OrderListColumn {
 	}
 
 	/**
-	 * The card styles. Enqueued here rather than relying on another class doing
+	 * The column styles. Enqueued here rather than relying on another class doing
 	 * it, so the column always brings its own look.
 	 *
 	 * @return void
@@ -129,7 +129,13 @@ class OrderListColumn {
 	}
 
 	/**
-	 * One card per shipment.
+	 * One box per order: an order-wide line when it says something the parcels
+	 * below do not, then two lines per shipment (status and carrier, tracking
+	 * number and dispatch date).
+	 *
+	 * Kept narrow on purpose: the orders table does not scroll sideways, so a
+	 * wide column squeezes every other one. The number is cut with an ellipsis
+	 * and shown in full on hover.
 	 *
 	 * @param \WC_Order|false $order Order.
 	 * @return void
@@ -139,57 +145,63 @@ class OrderListColumn {
 			return;
 		}
 
-		$progress  = ( new ShippingProgress() )->for_order( $order );
-		$shipments = $progress['shipments'];
+		$progress = ( new ShippingProgress() )->for_order( $order );
 
 		if ( 0 === $progress['total'] ) {
-			echo '<span class="vanstr-track-cards__empty">&ndash;</span>';
+			printf(
+				'<span class="vanstr-trk-empty">%1$s &middot; <a href="%2$s">%3$s</a></span>',
+				esc_html__( 'No tracking yet', 'vanquish-shipping-tracking-for-woocommerce' ),
+				esc_url( $order->get_edit_order_url() ),
+				esc_html__( 'Add tracking', 'vanquish-shipping-tracking-for-woocommerce' )
+			);
 			return;
 		}
 
-		$messages = new Messages();
-
-		echo '<div class="vanstr-track-cards">';
+		echo '<div class="vanstr-trk">';
 
 		$this->render_summary( $progress );
 
-		foreach ( $shipments as $shipment ) {
+		foreach ( $progress['shipments'] as $shipment ) {
 			$carrier = isset( $shipment['carrier_name'] ) ? (string) $shipment['carrier_name'] : '';
 			$number  = isset( $shipment['number'] ) ? (string) $shipment['number'] : '';
 			$url     = isset( $shipment['url'] ) ? (string) $shipment['url'] : '';
 			$date    = isset( $shipment['dispatch_date'] ) ? (string) $shipment['dispatch_date'] : '';
 
-			echo '<div class="vanstr-track-card">';
+			printf( '<div class="vanstr-trk__parcel vanstr-trk__parcel--%s">', esc_attr( ShippingProgress::tone( $shipment['status'] ) ) );
 
-			self::render_status( $shipment['status'] );
+			echo '<div class="vanstr-trk__line"><span class="vanstr-trk__dot"></span>';
+			echo '<span class="vanstr-trk__status">' . esc_html( ShippingProgress::label( $shipment['status'] ) ) . '</span>';
 
 			if ( '' !== $carrier ) {
-				echo '<span class="vanstr-track-card__carrier">' . esc_html( $carrier ) . '</span>';
+				echo '<span class="vanstr-trk__carrier">&middot; ' . esc_html( $carrier ) . '</span>';
 			}
 
-			if ( '' !== $number ) {
-				if ( '' !== $url ) {
+			echo '</div>';
+
+			if ( '' !== $number || '' !== $date ) {
+				echo '<div class="vanstr-trk__line vanstr-trk__line--detail">';
+
+				if ( '' !== $number && '' !== $url ) {
 					printf(
-						'<a class="vanstr-track-card__number" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+						'<a class="vanstr-trk__number" href="%1$s" target="_blank" rel="noopener noreferrer" title="%2$s">%3$s</a>',
 						esc_url( $url ),
+						esc_attr( $number ),
 						esc_html( $number )
 					);
-				} else {
-					echo '<span class="vanstr-track-card__number">' . esc_html( $number ) . '</span>';
+				} elseif ( '' !== $number ) {
+					printf( '<span class="vanstr-trk__number" title="%1$s">%2$s</span>', esc_attr( $number ), esc_html( $number ) );
 				}
-			}
 
-			if ( '' !== $date ) {
-				printf(
-					'<span class="vanstr-track-card__date">%s</span>',
-					esc_html(
-						sprintf(
-							/* translators: %s: dispatch date. */
-							__( 'On: %s', 'vanquish-shipping-tracking-for-woocommerce' ),
-							$messages->format_date( $date )
-						)
-					)
-				);
+				if ( '' !== $date ) {
+					printf(
+						'<span class="vanstr-trk__date" title="%1$s">%2$s</span>',
+						/* translators: %s: dispatch date. */
+						esc_attr( sprintf( __( 'Dispatched on %s', 'vanquish-shipping-tracking-for-woocommerce' ), ( new Messages() )->format_date( $date ) ) ),
+						esc_html( self::short_date( $date ) )
+					);
+				}
+
+				echo '</div>';
 			}
 
 			echo '</div>';
@@ -199,54 +211,78 @@ class OrderListColumn {
 	}
 
 	/**
-	 * The order-wide line above the cards.
+	 * The order-wide line on top of the box.
 	 *
-	 * Only where it adds something: with a single shipment its own badge already
-	 * says it all, so the line appears with several parcels, with products left
-	 * out of every shipment, or with parcels prepared but none shipped yet.
+	 * Only when it says something the parcels below do not: some are not shipped
+	 * yet, products were left out of every shipment, or some have arrived and
+	 * others have not. Two parcels that are both "Shipped" need no line.
 	 *
 	 * @param array $progress ShippingProgress::for_order() result.
 	 * @return void
 	 */
 	private function render_summary( array $progress ) {
-		$summary = $progress['summary'];
-		$total   = (int) $progress['total'];
-		$shipped = (int) $progress['shipped'];
+		$summary   = $progress['summary'];
+		$total     = (int) $progress['total'];
+		$shipped   = (int) $progress['shipped'];
+		$delivered = (int) $progress['delivered'];
+		$rows      = count( $progress['shipments'] );
 
-		if ( $total < 2 && ShippingProgress::PARTIALLY_SHIPPED !== $summary && ! empty( $progress['shipments'] ) ) {
+		if ( ShippingProgress::PARTIALLY_SHIPPED === $summary && $shipped === $total ) {
+			$text = __( 'Some products are in no shipment', 'vanquish-shipping-tracking-for-woocommerce' );
+		} elseif ( ShippingProgress::PARTIALLY_SHIPPED === $summary ) {
+			/* translators: 1: parcels with a tracking number, 2: all parcels. */
+			$text = sprintf( __( '%1$d of %2$d parcels shipped', 'vanquish-shipping-tracking-for-woocommerce' ), $shipped, $total );
+		} elseif ( ShippingProgress::NOT_SHIPPED === $summary && ( $total > 1 || 0 === $rows ) ) {
+			/* translators: %d: parcels prepared without a tracking number. */
+			$text = sprintf( _n( '%d parcel to ship', '%d parcels to ship', $total, 'vanquish-shipping-tracking-for-woocommerce' ), $total );
+		} elseif ( $delivered > 0 && $delivered < $total ) {
+			/* translators: 1: parcels delivered, 2: all parcels. */
+			$text = sprintf( __( '%1$d of %2$d parcels delivered', 'vanquish-shipping-tracking-for-woocommerce' ), $delivered, $total );
+		} else {
 			return;
 		}
 
-		if ( ShippingProgress::PARTIALLY_SHIPPED === $summary && $shipped === $total ) {
-			$detail = __( 'Some products are in no shipment', 'vanquish-shipping-tracking-for-woocommerce' );
-		} elseif ( ShippingProgress::PARTIALLY_SHIPPED === $summary ) {
-			/* translators: 1: parcels with a tracking number, 2: all parcels. */
-			$detail = sprintf( __( '%1$d of %2$d parcels shipped', 'vanquish-shipping-tracking-for-woocommerce' ), $shipped, $total );
-		} elseif ( ShippingProgress::NOT_SHIPPED === $summary ) {
-			/* translators: %d: parcels prepared without a tracking number. */
-			$detail = sprintf( _n( '%d parcel to ship', '%d parcels to ship', $total, 'vanquish-shipping-tracking-for-woocommerce' ), $total );
-		} else {
-			/* translators: %d: number of parcels. */
-			$detail = sprintf( _n( '%d parcel', '%d parcels', $total, 'vanquish-shipping-tracking-for-woocommerce' ), $total );
+		// One segment per parcel, in the colour of its status; the parcels not
+		// shipped yet come last, in grey.
+		$segments = array();
+
+		foreach ( $progress['shipments'] as $shipment ) {
+			$segments[] = ShippingProgress::tone( $shipment['status'] );
 		}
 
-		echo '<div class="vanstr-track-summary">';
-		self::render_status( $summary );
-		echo '<span class="vanstr-track-summary__detail">' . esc_html( $detail ) . '</span>';
-		echo '</div>';
+		$segments = array_slice( array_pad( $segments, $total, 'muted' ), 0, 12 );
+
+		echo '<div class="vanstr-trk__summary"><span class="vanstr-trk__bar" aria-hidden="true">';
+
+		foreach ( $segments as $tone ) {
+			printf( '<i class="vanstr-trk__seg vanstr-trk__seg--%s"></i>', esc_attr( $tone ) );
+		}
+
+		echo '</span><span class="vanstr-trk__summary-text">' . esc_html( $text ) . '</span></div>';
 	}
 
 	/**
-	 * A status badge.
+	 * The dispatch date, short enough to share a line with the number: "Sep 30",
+	 * with the year only when it is not the current one.
 	 *
-	 * @param string $status Status.
-	 * @return void
+	 * @param string $date Y-m-d.
+	 * @return string
 	 */
-	private static function render_status( $status ) {
-		printf(
-			'<span class="vanstr-status vanstr-status--%1$s">%2$s</span>',
-			esc_attr( ShippingProgress::tone( $status ) ),
-			esc_html( ShippingProgress::label( $status ) )
-		);
+	private static function short_date( $date ) {
+		$timestamp = strtotime( $date );
+
+		if ( ! $timestamp ) {
+			return $date;
+		}
+
+		if ( gmdate( 'Y', $timestamp ) === gmdate( 'Y' ) ) {
+			/* translators: short date in the orders list, as a PHP date() format: month and day. */
+			$format = __( 'M j', 'vanquish-shipping-tracking-for-woocommerce' );
+		} else {
+			/* translators: short date in the orders list, as a PHP date() format: month, day and year. */
+			$format = __( 'M j, Y', 'vanquish-shipping-tracking-for-woocommerce' );
+		}
+
+		return wp_date( $format, $timestamp );
 	}
 }

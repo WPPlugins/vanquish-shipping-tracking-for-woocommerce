@@ -69,6 +69,8 @@ final class Plugin {
         // Note: Com\Carriers, Com\CustomCompanies and Com\Order are stateless
         // services instantiated on demand by the components below, so they are
         // not booted here.
+        // wc_get_orders() by meta, on the classic order storage as well as on HPOS.
+        Com\OrderQuery::boot();
         // Common (hook registrars).
         new Com\Migration();
         new Com\Settings();

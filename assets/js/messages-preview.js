@@ -1,8 +1,9 @@
 /**
- * Messages page: tabs, placeholder buttons and the live preview.
+ * Messages page: tabs, languages, placeholder buttons, templates and the live
+ * preview.
  *
  * The preview does not render anything itself. The server hands over the value
- * of every placeholder for a made-up shipment (vanstrMessages.html / .plain,
+ * of every placeholder for two made-up parcels (vanstrMessages.html / .plain,
  * built by the same PHP that fills the real messages), and this script only
  * swaps the tags for them and applies the same line-break handling as the
  * server: wpautop for HTML, the render_plain() steps for plain text.
@@ -81,8 +82,8 @@
 		}
 
 		/** Messages::render_plain(), step by step. */
-		function toPlain( text ) {
-			var out = substitute( text, data.plain );
+		function toPlain( text, map ) {
+			var out = substitute( text, map );
 
 			out = out.replace( /<br\s*\/?>\r?\n?/gi, '\n' );
 			out = out.replace( /<\/p\s*>/gi, '\n\n' );
@@ -136,7 +137,7 @@
 			return '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>' +
 				'body{margin:0;padding:18px 20px 20px;background:#fff;color:#2c3338;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}' +
 				'h2{margin:0 0 12px;font-size:20px;line-height:1.3;}' +
-				'a{color:#2271b1;}p{margin:0 0 1em;}img{max-width:100%;}' +
+				'a{color:#2271b1;}p{margin:0 0 1em;}img{max-width:100%;}.parcel+.parcel{margin-top:1.4em;}' +
 				'.bar{height:9px;margin:0 0 9px;border-radius:5px;background:#eceef0;}' +
 				'</style></head><body>' +
 				'<div class="bar" style="width:72%"></div><div class="bar" style="width:46%;margin-bottom:22px"></div>' +
@@ -155,22 +156,44 @@
 				'.content{padding:26px;}' +
 				'h2{margin:0 0 12px;color:' + c.base + ';font-size:18px;line-height:1.3;}' +
 				'a{color:' + c.base + ';}p{margin:0 0 1em;}' +
+				// The bordered box of templates/emails/tracking.php.
+				'.box{padding:18px 20px;border:1px solid #e5e5e5;border-radius:4px;}' +
+				'.parcel+.parcel{margin-top:18px;padding-top:16px;border-top:1px solid #e5e5e5;}' +
+				'.parcel>:last-child{margin-bottom:0;}' +
 				'.bar{height:9px;margin:0 0 9px;border-radius:5px;background:rgba(0,0,0,.07);}' +
 				'</style></head><body><div class="mail">' +
 				'<div class="head">' + escapeHtml( data.site ) + '</div>' +
 				'<div class="content">' +
 				'<div class="bar" style="width:80%"></div><div class="bar" style="width:55%;margin-bottom:22px"></div>' +
-				'<h2>' + escapeHtml( data.i18n.heading ) + '</h2>' +
-				'<div>' + body + '</div>' +
+				'<div class="box"><h2>' + escapeHtml( data.i18n.heading ) + '</h2>' +
+				'<div>' + body + '</div></div>' +
+				'<div class="bar" style="width:64%;margin-top:22px"></div>' +
 				'</div></div></body></html>';
 		}
 
 		// Only the message: in a plain-text email the plugin prints no heading.
-		function plainDocument( text ) {
+		function plainDocument( text, count ) {
+			var parts = [];
+
+			for ( var i = 0; i < count; i++ ) {
+				parts.push( toPlain( text, data.plain[ i ] ) );
+			}
+
 			return '<!doctype html><html><head><meta charset="utf-8"><style>' +
 				'body{margin:0;padding:18px 20px;background:#fff;color:#1d2327;}' +
 				'pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.6 Consolas,Monaco,monospace;}' +
-				'</style></head><body><pre>' + escapeHtml( toPlain( text ) ) + '</pre></body></html>';
+				'</style></head><body><pre>' + escapeHtml( parts.join( '\n\n' ) ) + '</pre></body></html>';
+		}
+
+		/** The message once per parcel, as the real templates print it. */
+		function parcels( text, count ) {
+			var out = '';
+
+			for ( var i = 0; i < count; i++ ) {
+				out += '<div class="parcel">' + autop( substitute( text, data.html[ i ] ) ) + '</div>';
+			}
+
+			return out;
 		}
 
 		function refresh( $panel ) {
@@ -180,13 +203,14 @@
 				return;
 			}
 
-			var text = source( activeId( $panel ) );
+			var text  = source( activeId( $panel ) );
+			var count = 2 === parseInt( $panel.data( 'count' ), 10 ) ? 2 : 1;
 			var html;
 
 			if ( 'email' === $panel.data( 'kind' ) ) {
-				html = 'plain' === $panel.data( 'format' ) ? plainDocument( text ) : emailDocument( autop( substitute( text, data.html ) ) );
+				html = 'plain' === $panel.data( 'format' ) ? plainDocument( text, count ) : emailDocument( parcels( text, count ) );
 			} else {
-				html = orderDocument( autop( substitute( text, data.html ) ) );
+				html = orderDocument( parcels( text, count ) );
 			}
 
 			frame.srcdoc = html;
@@ -285,7 +309,7 @@
 
 		// ---- placeholder buttons -------------------------------------------
 
-		$page.on( 'click', '.vanstr-chip', function () {
+		$page.on( 'click', '.vanstr-ph', function () {
 			var $panel = $( this ).closest( '.vanstr-msg-panel' );
 			var id     = activeId( $panel );
 			var tag    = String( $( this ).data( 'tag' ) );
@@ -307,15 +331,78 @@
 			schedule( $panel );
 		} );
 
-		// ---- email format ----------------------------------------------------
+		// ---- templates -------------------------------------------------------
 
-		$page.on( 'click', '.vanstr-segmented .button', function () {
+		// A template is only a starting point: it replaces what is in the editor
+		// (after asking, when there is something to lose) and from then on it is
+		// the merchant's own text. In the Visual tab it goes in as one undo step.
+		$page.on( 'click', '.vanstr-template', function () {
+			var $panel   = $( this ).closest( '.vanstr-msg-panel' );
+			var id       = activeId( $panel );
+			var template = ( ( data.templates || {} )[ $panel.data( 'kind' ) ] || [] )[ parseInt( $( this ).data( 'index' ), 10 ) ];
+			var current  = $.trim( source( id ) );
+
+			if ( 'string' !== typeof template || current === template ) {
+				return;
+			}
+
+			if ( '' !== current && ! window.confirm( data.i18n.replace ) ) {
+				return;
+			}
+
+			var editor = editorFor( id );
+
+			if ( editor ) {
+				editor.undoManager.transact( function () {
+					editor.setContent( autop( template ) );
+				} );
+				editor.focus();
+			} else {
+				document.getElementById( id ).value = template;
+			}
+
+			schedule( $panel );
+		} );
+
+		// ---- languages -------------------------------------------------------
+
+		// One editor at a time, the others a click away. They are all in the form
+		// either way, so a language that was never opened is still saved.
+		$page.on( 'click', '.vanstr-lang-tabs .button', function () {
 			var $button = $( this );
 			var $panel  = $button.closest( '.vanstr-msg-panel' );
+			var id      = String( $button.data( 'editor' ) );
+
+			$button.siblings().removeClass( 'is-active' ).attr( 'aria-selected', 'false' );
+			$button.addClass( 'is-active' ).attr( 'aria-selected', 'true' );
+
+			$panel.find( '.vanstr-lang-pane' ).each( function () {
+				$( this ).toggleClass( 'is-hidden', String( $( this ).data( 'editor' ) ) !== id );
+			} );
+
+			$panel.data( 'active', id );
+			refresh( $panel );
+		} );
+
+		// ---- preview switches: email format, parcels, width --------------------
+
+		$page.on( 'click', '.vanstr-msg-preview .vanstr-segmented .button', function () {
+			var $button = $( this );
+			var $panel  = $button.closest( '.vanstr-msg-panel' );
+			var set     = String( $button.data( 'set' ) );
 
 			$button.siblings().removeClass( 'is-active' ).attr( 'aria-pressed', 'false' );
 			$button.addClass( 'is-active' ).attr( 'aria-pressed', 'true' );
-			$panel.data( 'format', $button.data( 'format' ) );
+			$panel.data( set, $button.data( 'value' ) );
+
+			if ( 'width' === set ) {
+				// A phone-wide frame: same content, wrapped on more lines.
+				var $frame = $panel.find( '.vanstr-msg-preview__frame' );
+
+				$frame.toggleClass( 'is-mobile', 'mobile' === $button.data( 'value' ) );
+				fit( $frame.get( 0 ) );
+				return;
+			}
 
 			refresh( $panel );
 		} );

@@ -206,10 +206,12 @@ class Messages {
 	 * with no orders yet.
 	 *
 	 * @param bool $plain True for a plain-text email.
+	 * @param int  $index Which made-up parcel: 0 for the first, 1 for a second
+	 *                    one on another carrier (the preview can show two).
 	 * @return array Tag => already escaped value.
 	 */
-	public function sample_replacements( $plain = false ) {
-		$shipment = $this->sample_shipment();
+	public function sample_replacements( $plain = false, $index = 0 ) {
+		$shipment = $this->sample_shipment( (int) $index );
 
 		$order_url = function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : home_url( '/' );
 
@@ -224,8 +226,9 @@ class Messages {
 		 *
 		 * @param array $replacements Tag => already escaped value.
 		 * @param bool  $plain        True for the plain-text email.
+		 * @param int   $index        Which made-up parcel (0 or 1).
 		 */
-		return apply_filters( 'vanstr_message_sample_replacements', $replacements, $plain );
+		return apply_filters( 'vanstr_message_sample_replacements', $replacements, $plain, (int) $index );
 	}
 
 	/**
@@ -236,10 +239,15 @@ class Messages {
 	 * and DHL when they never picked any, rather than whichever of 1,600
 	 * carriers comes first alphabetically.
 	 *
+	 * The second parcel travels with the next carrier that qualifies, so two
+	 * parcels in the preview do not look like a mistake; with only one carrier
+	 * to pick from, both use it.
+	 *
+	 * @param int $index 0 for the first parcel, 1 for the second.
 	 * @return array
 	 */
-	private function sample_shipment() {
-		$number   = 'VQ1234567890';
+	private function sample_shipment( $index = 0 ) {
+		$number   = $index > 0 ? 'VQ0987654321' : 'VQ1234567890';
 		$carriers = new Carriers();
 		$link     = new TrackingLink();
 		$default  = Carriers::get_default();
@@ -275,6 +283,17 @@ class Messages {
 		if ( '' === $chosen ) {
 			$enabled = array_keys( $carriers->get_enabled() );
 			$chosen  = $enabled ? $enabled[0] : '';
+		}
+
+		if ( $index > 0 ) {
+			foreach ( $candidates as $slug ) {
+				$carrier = $slug !== $chosen ? $carriers->get( $slug ) : null;
+
+				if ( null !== $carrier && '' !== Carriers::icon_url( $slug ) && Carriers::has_direct_link( $carrier['tracking_url'] ) ) {
+					$chosen = $slug;
+					break;
+				}
+			}
 		}
 
 		return array(

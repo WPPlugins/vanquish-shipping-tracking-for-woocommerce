@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,9 +59,11 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 
 **Messages**
 
-* **Two fully editable messages**, one for the order page and one for the emails, with a visual editor and a **live preview** beside it: a sample shipment on your own carrier, in your WooCommerce email colours, with the plain-text version one click away.
+* **Two fully editable messages**, one for the order page and one for the emails, with a visual editor and a **live preview** beside it: a sample shipment on your own carrier, in your WooCommerce email colours, with one parcel or two, at desktop or phone width, and the plain-text version one click away.
 * **Placeholders you insert with a click**: the carrier's logo and name, the tracking number and link, the "Track shipment" button, the order number, the order page and the dispatch date.
-* **Multilingual ready**: with WPML or Polylang active, every customer-facing message can be entered in each language, on the same screen.
+* **Three ready-made messages to start from**: one click fills the editor, and from there the text is yours to change.
+* **A box of its own in the emails**: the tracking sits in a bordered block, set apart from the order details around it.
+* **Multilingual ready**: with WPML or Polylang active, every customer-facing message can be entered in each language, one tab per language.
 
 **Built for the way a shop ships**
 
@@ -69,7 +71,7 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 * **The dispatch date can start on today's date**, for shops that enter the tracking on the day they ship.
 * **Mark the order as completed with one switch**, right under the tracking, on orders that are not completed yet.
 * **An order note every time the tracking is added or changed**, timestamped by WooCommerce — a record of when each parcel was booked, kept where your customers never see it.
-* **A tracking column** in the admin orders list, with each shipment marked **Shipped** or **Not shipped** — no extra order statuses to clutter your reports.
+* **A tracking column** in the admin orders list: the status, carrier, tracking link and dispatch date of each shipment in one compact box, with each shipment marked **Shipped** or **Not shipped** — no extra order statuses to clutter your reports.
 * **HPOS** (High-Performance Order Storage) compatible.
 
 **Works with your shipping tools**
@@ -87,14 +89,14 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 = Premium features =
 
 * **In-site shipping timeline** — show the live shipment status (picked up, in transit, out for delivery, delivered…) as a timeline on the order page, drawn by your own site rather than embedded from the provider. Bring your own API key from AfterShip, TrackingMore or track123; requests go straight from your site to the service you chose. Includes a one-click connection test.
-* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves.
+* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves. On the order screen each parcel folds into a row you open with a click, its products are ticked from a list that shows which parcel already has them, and the box tells you when a product is in no parcel.
 * **PayPal tracking** — with WooCommerce PayPal Payments, the tracking of each order paid through it is added to the PayPal transaction, whether you type it in, import it or a shipping service sends it. PayPal takes the tracking into account when releasing held payments and settling "item not received" disputes.
 * **Per-product tracking** — when a shipment is tied to specific products, its tracking link is shown next to those products on the order page and in the emails (can be turned off).
 * **Shipping estimates for products** — show an estimated shipping (dispatch) date on the product page, cart, checkout, order and emails, computed from rules you set per product, category or tag (shipping days, cut-off hour, processing days, holidays, optional date range), with a configurable out-of-stock text.
 * **Delivery estimates for shipping methods** — attach a "3–5 days" style estimate to each shipping method, shown with the method in the cart and at checkout. Works in both the block and the classic checkout.
 * **Requested delivery date** — let customers pick a preferred delivery date (and an optional merchant-defined time slot) at checkout, within the window you configure (lead time, latest date, excluded weekdays and dates). Works in both the block and the classic checkout; editable from the admin order screen.
 * **CSV import** — drag and drop a CSV of tracking codes (one row per shipment, separator detected on its own) and say how its dates are written, so 07/09 is never read the wrong way round; a progress bar follows the import. An optional scheduled import fetches a CSV from a URL you configure.
-* **Quick assign** — fill in tracking for many orders from a single screen, with filters, per-row notifications and an optional status change after saving.
+* **Quick assign** — fill in tracking for many orders from a single screen: set the carrier, the date and the customer email once for the whole batch, scan or type each number and press Enter for the next row, and see on every row whether it is ready, incomplete or untouched before you save. With filters and an optional status change after saving.
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
 * **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately. What the carrier reports also shows in the orders list (in transit, out for delivery, delivered, exception), each order is summed up as shipped, partially shipped or delivered, and a note is added when its last parcel arrives.
 
@@ -215,17 +217,31 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 == Screenshots ==
 
 1. Choose the carriers you ship with, each with its logo, its country and a "Direct link" mark when the link opens the parcel itself; set a default carrier for new orders.
-2. The Shipping tracking box on the order screen: carrier, tracking number and dispatch date, with a link to check the parcel. Premium adds a note, the items in each parcel and more shipments per order.
+2. The Shipping tracking box on the order screen: carrier, tracking number and dispatch date, with a link to check the parcel. Premium adds more shipments per order, each folded into a row, with a note and the items it carries.
 3. What your customer sees on their order page: the carrier's logo and a tracking link. Premium adds the live shipment status as a timeline.
-4. Edit the order page and email messages with a live preview beside them, and insert placeholders with a click.
+4. Edit the order page and email messages with a live preview beside them, insert placeholders with a click, or start from a ready-made message.
 5. Search the catalogue of 1,600+ carriers by name, country or slug, and enable all the results at once.
-6. The tracking column in the WooCommerce orders list.
+6. The tracking column in the WooCommerce orders list: status, carrier, tracking number and dispatch date of each shipment.
 7. Premium: import tracking from a CSV — drag and drop the file and say how its dates are written.
 8. Premium: set a delivery estimate for each shipping method of each shipping zone.
 9. Premium: estimated shipping dates and per-method delivery estimates in the classic checkout.
 10. Premium: the same estimates in the WooCommerce block checkout.
+11. Premium: Quick assign — set the carrier, the date and the customer email once, scan or type the tracking numbers, and see which orders are ready before you save.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: a redesigned Tracking column in the orders list. One compact box per order with two lines per shipment — status and carrier, tracking number and dispatch date — at a fixed width, so it no longer squeezes the other columns; long numbers are shortened and shown in full on hover. The line on top appears only when it adds something ("1 of 2 parcels delivered"), and orders without tracking say "No tracking yet · Add tracking".
+* New: the Messages page shows one tab per language instead of one editor under the other, lists every placeholder with what it does, previews the message with one parcel or two at desktop or phone width, and offers three ready-made messages to start from.
+* New: in the emails the tracking now sits in a bordered box with space below it; it used to run straight into the text that followed. If you copied the email template into your theme, your copy is used as it is.
+* New: the Shipping tracking box of the order screen says how it is saved — with the order, when you click Update — and turns that line into a warning once you change something. "Mark this order as completed" moved to the bottom of the box.
+* New (premium): several parcels on the order screen. From the second parcel on, each one folds into a row showing its status, carrier, tracking number, date and products, and opens on click. Products are ticked from a list that shows which parcel already has them, and the box tells you when a product is in no parcel. Removing the first parcel makes the next one the first.
+* New (premium): a redesigned Quick assign. Defaults for the whole batch (carrier, dispatch date, customer email), Enter to move to the next row for barcode scanners, a status on every row (ready, incomplete, not changed), a "+" to add a parcel to an order, and a bar at the bottom that says what is about to be saved. Incomplete rows are left out of the save.
+* Fixed (premium): a CSV import with notifications on sent two emails for each additional shipment.
+* Fixed (premium): saving Quick assign removed the parcels prepared in advance (through `vanstr_prepare_parcels`) from every order on the page.
+* Fixed (premium): adding a second parcel in Quick assign with the email switch on sent the first parcel's email again. The email is now about the parcel just added.
+* Fixed (premium): on shops that do not use High-Performance Order Storage, the "Only orders without tracking" filter of Quick assign listed every order, and shipment monitoring spent part of each pass on orders with no tracking.
+* Carrier catalogue: 5 new carriers (1,696 in all).
 
 = 1.3.1 =
 * New (premium): a "Suggest a feature" page in the plugin menu, next to Account. It opens our idea form and shows your license key and purchase email ready to copy, which the form asks for the first time.

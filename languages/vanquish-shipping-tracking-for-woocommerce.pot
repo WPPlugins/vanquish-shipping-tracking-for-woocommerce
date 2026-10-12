@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-07 16:10+0200\n"
+"POT-Creation-Date: 2026-10-12 16:30+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -56,7 +56,7 @@ msgid "Direct link"
 msgstr ""
 
 #: includes/Admin/CarrierSelect.php:46
-#: includes/Premium/QuickAssign/QuickAssignPage.php:113
+#: includes/Premium/QuickAssign/QuickAssignPage.php:115
 msgid "— Select a carrier —"
 msgstr ""
 
@@ -66,13 +66,13 @@ msgstr ""
 
 #: includes/Admin/CarrierSelect.php:53 includes/Admin/CompaniesPage.php:181
 #: includes/Admin/CompaniesPage.php:278
-#: includes/Premium/QuickAssign/QuickAssignPage.php:141
+#: includes/Premium/QuickAssign/QuickAssignPage.php:171
 msgid "Custom companies"
 msgstr ""
 
 #: includes/Admin/CarrierSelect.php:64 includes/Admin/CompaniesPage.php:117
 #: includes/Admin/CompaniesPage.php:192
-#: includes/Premium/QuickAssign/QuickAssignPage.php:155
+#: includes/Premium/QuickAssign/QuickAssignPage.php:185
 msgid "Carriers"
 msgstr ""
 
@@ -213,77 +213,130 @@ msgstr ""
 msgid "e.g. My Courier"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:80 includes/Admin/OrderMetabox.php:104
-#: templates/emails/tracking.php:18 templates/order/tracking.php:19
+#: includes/Admin/MessagesPage.php:85 includes/Admin/OrderMetabox.php:115
+#: templates/emails/tracking.php:30 templates/order/tracking.php:19
 msgid "Shipping tracking"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:133
+#: includes/Admin/MessagesPage.php:86
+msgid "Replace the message in the editor with this template?"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:114
+msgid "Simple line"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:118
+msgid "Line + Track button"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:122
+msgid "Full sentence"
+msgstr ""
+
+#. translators: [company_name] is a placeholder: keep it as it is.
+#: includes/Admin/MessagesPage.php:124
+msgid "Your parcel is on its way with [company_name]."
+msgstr ""
+
+#. translators: %s: the tracking number, as a link. Keep it.
+#: includes/Admin/MessagesPage.php:126
+#, php-format
+msgid "Tracking number: %s"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:178
 msgid "Order page"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:134
+#: includes/Admin/MessagesPage.php:179
 msgid "Order page message"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:135
+#: includes/Admin/MessagesPage.php:180
 msgid "Shown on the order details / My Account page, once per shipment."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:141 includes/Premium/SuggestFeature.php:227
+#: includes/Admin/MessagesPage.php:186
+#: includes/Premium/QuickAssign/QuickAssignPage.php:246
+#: includes/Premium/SuggestFeature.php:227
 msgid "Email"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:142
+#: includes/Admin/MessagesPage.php:187
 msgid "Email message"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:143
+#: includes/Admin/MessagesPage.php:188
 msgid "Shown in WooCommerce order emails, once per shipment."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:151
+#: includes/Admin/MessagesPage.php:196
 msgid "Shipping Tracking — Messages"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:154
+#: includes/Admin/MessagesPage.php:199
 msgid "Messages saved."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:182 includes/Admin/MessagesPage.php:190
+#: includes/Admin/MessagesPage.php:228 includes/Admin/MessagesPage.php:246
 msgid "Preview"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:184
+#: includes/Admin/MessagesPage.php:231
 msgid "Email format"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:185
+#: includes/Admin/MessagesPage.php:232
 msgid "HTML"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:186
+#: includes/Admin/MessagesPage.php:233
 msgid "Plain text"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:194
+#: includes/Admin/MessagesPage.php:236
+msgid "Parcels in the preview"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:237
+msgid "1 parcel"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:238
+msgid "2 parcels"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:240
+msgid "Preview width"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:241
+msgid "Desktop"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:242
+msgid "Mobile"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:250
 msgid ""
 "A made-up shipment, in your WooCommerce email colours. It updates as you "
 "type."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:196
+#: includes/Admin/MessagesPage.php:252
 msgid ""
 "A made-up shipment. It updates as you type; on your store, fonts and colours "
 "come from your theme."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:206
+#: includes/Admin/MessagesPage.php:262
 msgid "Customer tracking form"
 msgstr ""
 
 #. translators: 1: the shortcode, 2: the same shortcode with a title attribute.
-#: includes/Admin/MessagesPage.php:211
+#: includes/Admin/MessagesPage.php:267
 #, php-format
 msgid ""
 "Put %1$s on any page and customers can look up their own tracking: they "
@@ -292,80 +345,125 @@ msgid ""
 "cannot be used to fish for order numbers. Add a heading with %2$s."
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:235
+#: includes/Admin/MessagesPage.php:290
 msgid "Insert a placeholder"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:236
-msgid "Insert:"
+#: includes/Admin/MessagesPage.php:312
+msgid "Start from a template:"
 msgstr ""
 
-#: includes/Admin/MessagesPage.php:243
-msgid "What each placeholder does"
+#: includes/Admin/MessagesPage.php:392
+msgid "Language"
+msgstr ""
+
+#: includes/Admin/MessagesPage.php:403
+msgid "default text"
 msgstr ""
 
 #: includes/Admin/OrderListColumn.php:87 includes/Admin/OrderListColumn.php:95
 msgid "Tracking"
 msgstr ""
 
-#. translators: %s: dispatch date.
-#: includes/Admin/OrderListColumn.php:188
-#, php-format
-msgid "On: %s"
+#: includes/Admin/OrderListColumn.php:153
+msgid "No tracking yet"
 msgstr ""
 
-#: includes/Admin/OrderListColumn.php:221
+#: includes/Admin/OrderListColumn.php:155
+msgid "Add tracking"
+msgstr ""
+
+#. translators: %s: dispatch date.
+#: includes/Admin/OrderListColumn.php:199
+#, php-format
+msgid "Dispatched on %s"
+msgstr ""
+
+#: includes/Admin/OrderListColumn.php:231
 msgid "Some products are in no shipment"
 msgstr ""
 
 #. translators: 1: parcels with a tracking number, 2: all parcels.
-#: includes/Admin/OrderListColumn.php:224
+#: includes/Admin/OrderListColumn.php:234
+#: includes/Premium/AdditionalShipments.php:142
 #, php-format
 msgid "%1$d of %2$d parcels shipped"
 msgstr ""
 
 #. translators: %d: parcels prepared without a tracking number.
-#: includes/Admin/OrderListColumn.php:227
+#: includes/Admin/OrderListColumn.php:237
 #, php-format
 msgid "%d parcel to ship"
 msgid_plural "%d parcels to ship"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of parcels.
-#: includes/Admin/OrderListColumn.php:230
+#. translators: 1: parcels delivered, 2: all parcels.
+#: includes/Admin/OrderListColumn.php:240
+#: includes/Premium/AdditionalShipments.php:144
 #, php-format
-msgid "%d parcel"
-msgid_plural "%d parcels"
-msgstr[0] ""
-msgstr[1] ""
+msgid "%1$d of %2$d parcels delivered"
+msgstr ""
 
-#: includes/Admin/OrderMetabox.php:159
-#: includes/Premium/AdditionalShipments.php:392
-#: includes/Premium/QuickAssign/QuickAssignPage.php:219
+#. translators: short date in the orders list, as a PHP date() format: month and day.
+#: includes/Admin/OrderListColumn.php:280
+msgid "M j"
+msgstr ""
+
+#. translators: short date in the orders list, as a PHP date() format: month, day and year.
+#: includes/Admin/OrderListColumn.php:283
+msgid "M j, Y"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:173
+msgid "Create"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:174
+msgid "Update"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:199
+#: includes/Premium/AdditionalShipments.php:480
+#: includes/Premium/QuickAssign/QuickAssignPage.php:243
+#: includes/Premium/QuickAssign/QuickAssignPage.php:360
 #: templates/premium/emails/shipment-alert.php:56
 msgid "Carrier"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:164
-#: includes/Premium/AdditionalShipments.php:397
-#: includes/Premium/QuickAssign/QuickAssignPage.php:220
+#: includes/Admin/OrderMetabox.php:204
+#: includes/Premium/AdditionalShipments.php:485
+#: includes/Premium/QuickAssign/QuickAssignPage.php:244
 #: templates/premium/emails/shipment-alert.php:67
 msgid "Tracking number"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:171
+#: includes/Admin/OrderMetabox.php:211
 msgid "Track this shipment"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:183
+#: includes/Admin/OrderMetabox.php:218
+#: includes/Premium/AdditionalShipments.php:490
+#: includes/Premium/QuickAssign/QuickAssignPage.php:245
+#: includes/Premium/QuickAssign/QuickAssignPage.php:365
+msgid "Dispatch date"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:262
 msgid "Mark this order as completed"
 msgstr ""
 
-#: includes/Admin/OrderMetabox.php:190
-#: includes/Premium/AdditionalShipments.php:402
-#: includes/Premium/QuickAssign/QuickAssignPage.php:221
-msgid "Dispatch date"
+#. translators: %s: the name of the order's save button, "Update" or "Create".
+#: includes/Admin/OrderMetabox.php:278
+#, php-format
+msgid ""
+"The tracking is saved with the order: click %s in the Order actions box."
+msgstr ""
+
+#. translators: %s: the name of the order's save button, "Update" or "Create".
+#: includes/Admin/OrderMetabox.php:284
+#, php-format
+msgid "Not saved yet: click %s in the Order actions box to save the tracking."
 msgstr ""
 
 #: includes/Admin/PageGroups.php:71
@@ -822,46 +920,46 @@ msgid ""
 "fields fall back to the default."
 msgstr ""
 
-#: includes/Com/Messages.php:296
+#: includes/Com/Messages.php:315
 msgid "The tracking number"
 msgstr ""
 
-#: includes/Com/Messages.php:297
+#: includes/Com/Messages.php:316
 msgid "The shipping company name"
 msgstr ""
 
-#: includes/Com/Messages.php:298
+#: includes/Com/Messages.php:317
 msgid ""
 "The carrier logo, meant to sit next to [company_name]. Nothing when the "
 "carrier has no logo, and nothing in plain-text emails."
 msgstr ""
 
-#: includes/Com/Messages.php:299
+#: includes/Com/Messages.php:318
 msgid "The tracking URL"
 msgstr ""
 
-#: includes/Com/Messages.php:300
+#: includes/Com/Messages.php:319
 msgid ""
 "A \"Track shipment\" button to the carrier tracking page, in your email "
 "colours. Nothing when the carrier has no tracking link; a plain link in "
 "plain-text emails."
 msgstr ""
 
-#: includes/Com/Messages.php:301
+#: includes/Com/Messages.php:320
 msgid "The order number"
 msgstr ""
 
-#: includes/Com/Messages.php:302
+#: includes/Com/Messages.php:321
 msgid ""
 "The order details page URL. For guest orders, the order confirmation page, "
 "which needs no login."
 msgstr ""
 
-#: includes/Com/Messages.php:303
+#: includes/Com/Messages.php:322
 msgid "The dispatch date set on the order"
 msgstr ""
 
-#: includes/Com/Messages.php:409
+#: includes/Com/Messages.php:428
 msgid "Track shipment"
 msgstr ""
 
@@ -897,46 +995,46 @@ msgstr ""
 msgid "After the order table"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:164
+#: includes/Com/ShippingProgress.php:167
 msgid "Not shipped"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:165
+#: includes/Com/ShippingProgress.php:168
 msgid "Shipped"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:166
+#: includes/Com/ShippingProgress.php:169
 msgid "Partially shipped"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:167
+#: includes/Com/ShippingProgress.php:170
 #: includes/Premium/Monitor/Settings.php:43 includes/Premium/Shipment.php:156
 msgid "Delivered"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:168 includes/Premium/Shipment.php:152
+#: includes/Com/ShippingProgress.php:171 includes/Premium/Shipment.php:152
 msgid "In transit"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:169
+#: includes/Com/ShippingProgress.php:172
 #: includes/Premium/Monitor/Settings.php:41 includes/Premium/Shipment.php:153
 msgid "Out for delivery"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:170
+#: includes/Com/ShippingProgress.php:173
 #: includes/Premium/Monitor/Settings.php:42 includes/Premium/Shipment.php:155
 msgid "Available for pickup"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:171 includes/Premium/Shipment.php:154
+#: includes/Com/ShippingProgress.php:174 includes/Premium/Shipment.php:154
 msgid "Failed delivery attempt"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:172 includes/Premium/Shipment.php:157
+#: includes/Com/ShippingProgress.php:175 includes/Premium/Shipment.php:157
 msgid "Exception"
 msgstr ""
 
-#: includes/Com/ShippingProgress.php:173 includes/Premium/Shipment.php:158
+#: includes/Com/ShippingProgress.php:176 includes/Premium/Shipment.php:158
 msgid "Expired"
 msgstr ""
 
@@ -1101,74 +1199,115 @@ msgstr ""
 msgid "Invalid shipment tracking ID."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:251
+#: includes/Premium/AdditionalShipments.php:136
+msgid "edited"
+msgstr ""
+
+#. translators: %d: parcel number within the order.
+#: includes/Premium/AdditionalShipments.php:138
+#: includes/Premium/QuickAssign/QuickAssignPage.php:121
+#: includes/Premium/QuickAssign/QuickAssignPage.php:731
+#, php-format
+msgid "Parcel %d"
+msgstr ""
+
+#. translators: %d: parcel number within the order.
+#: includes/Premium/AdditionalShipments.php:140
+#, php-format
+msgid "(in parcel %d)"
+msgstr ""
+
+#. translators: %d: parcels prepared without a tracking number.
+#: includes/Premium/AdditionalShipments.php:146
+#, php-format
+msgid "%d parcels to ship"
+msgstr ""
+
+#. translators: %s: the product.
+#: includes/Premium/AdditionalShipments.php:148
+#, php-format
+msgid "1 product is in no parcel: %s"
+msgstr ""
+
+#. translators: 1: how many products, 2: their names.
+#: includes/Premium/AdditionalShipments.php:150
+#, php-format
+msgid "%1$d products are in no parcel: %2$s"
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:300
 msgid "The note you set on the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:252
+#: includes/Premium/AdditionalShipments.php:301
 msgid "The products carried by the shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:287
+#: includes/Premium/AdditionalShipments.php:337
 msgid "Two parcels, sent together."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:288
+#: includes/Premium/AdditionalShipments.php:339
+msgid "Desk lamp"
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:340
 msgid "Blue T-shirt, Coffee mug"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:332
-#: includes/Premium/AdditionalShipments.php:407
-msgid "Note"
+#: includes/Premium/AdditionalShipments.php:396
+#: includes/Premium/AdditionalShipments.php:497
+msgid "Note for the customer"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:337
-#: includes/Premium/AdditionalShipments.php:412
-msgid "Items in this shipment"
+#: includes/Premium/AdditionalShipments.php:414
+#: includes/Premium/QuickAssign/QuickAssignPage.php:749
+msgid "Remove this parcel"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:339
-msgid "Leave empty if the shipment contains the whole order."
-msgstr ""
-
-#: includes/Premium/AdditionalShipments.php:358
-msgid "Additional shipments"
-msgstr ""
-
-#: includes/Premium/AdditionalShipments.php:360
+#: includes/Premium/AdditionalShipments.php:447
 msgid ""
-"Add a shipment for each parcel sent separately. Every shipment is shown to "
-"the customer with its own tracking link and timeline."
+"For each parcel sent separately. Every shipment is shown to the customer "
+"with its own tracking link and timeline."
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:370
+#: includes/Premium/AdditionalShipments.php:447
 msgid "+ Add shipment"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:430
-#: includes/Premium/QuickAssign/QuickAssignPage.php:560
-msgid "Remove this shipment"
+#: includes/Premium/AdditionalShipments.php:554
+msgid "Items in this parcel"
+msgstr ""
+
+#: includes/Premium/AdditionalShipments.php:571
+msgid "Leave all unticked if the parcel holds the whole order."
+msgstr ""
+
+#. translators: %s: tracking number, with the carrier in brackets.
+#: includes/Premium/AdditionalShipments.php:682
+#, php-format
+msgid "The first shipment of the order is now %s."
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:587
+#: includes/Premium/AdditionalShipments.php:731
 #, php-format
 msgid "Additional shipment added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:590
+#: includes/Premium/AdditionalShipments.php:734
 #, php-format
 msgid "Additional shipment updated: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Premium/AdditionalShipments.php:597
+#: includes/Premium/AdditionalShipments.php:741
 #, php-format
 msgid "Additional shipment removed: %s"
 msgstr ""
 
-#: includes/Premium/AdditionalShipments.php:724
+#: includes/Premium/AdditionalShipments.php:868
 #, php-format
 msgid ""
 "%d parcel prepared for this order, with its products assigned: add its "
@@ -1179,7 +1318,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/AdditionalShipments.php:910
+#: includes/Premium/AdditionalShipments.php:1054
 #, php-format
 msgid ""
 "%d tracking received while the free version was active is now shown to your "
@@ -2053,11 +2192,11 @@ msgid ""
 "counts shipments already delivered, which are never polled again."
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:111
+#: includes/Premium/Monitor/Monitor.php:112
 msgid "Every 3 hours (Shipping Tracking)"
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:115
+#: includes/Premium/Monitor/Monitor.php:116
 msgid "Every 6 hours (Shipping Tracking)"
 msgstr ""
 
@@ -2109,7 +2248,7 @@ msgid "An update on your delivery"
 msgstr ""
 
 #: includes/Premium/Notification/Notifier.php:94
-msgid "Send the shipment notification email when the order is updated"
+msgid "Email the customer about this parcel"
 msgstr ""
 
 #. translators: %s: tracking number.
@@ -2240,85 +2379,201 @@ msgstr ""
 msgid "Copy the API key from your TrackingMore account (Settings → API keys)."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:114
-msgid "Remove"
+#. translators: %s: carrier name.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:117
+#, php-format
+msgid "%s (default)"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:182
+#: includes/Premium/QuickAssign/QuickAssignPage.php:118
+#: includes/Premium/QuickAssign/QuickAssignPage.php:367
+msgid "Today"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:119
+msgid "Scan or type, Enter for the next row"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:122
+msgid "Ready"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:123
+msgid "Incomplete"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:124
+msgid "Not changed"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:125
+msgid "Pick a carrier"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:126
+msgid "Add the tracking number"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:128
+#, php-format
+msgid "%d order ready"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:130
+#, php-format
+msgid "%d orders ready"
+msgstr ""
+
+#. translators: %d: number of parcels.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:132
+#, php-format
+msgid "%d parcel"
+msgstr ""
+
+#. translators: %d: number of parcels.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:134
+#, php-format
+msgid "%d parcels"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:136
+#, php-format
+msgid "%d order is incomplete and will not be saved"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:138
+#, php-format
+msgid "%d orders are incomplete and will not be saved"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:139
+msgid "No changes yet"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:141
+#, php-format
+msgid "Save %d order"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:143
+#, php-format
+msgid "Save %d orders"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:144
+msgid "You have tracking that is not saved yet."
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:212
 msgid ""
 "Fill in the tracking of several orders at once, then save them all together."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/Premium/QuickAssign/QuickAssignPage.php:190
+#: includes/Premium/QuickAssign/QuickAssignPage.php:220
 #, php-format
 msgid "%d order updated."
 msgid_plural "%d orders updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:204
+#: includes/Premium/QuickAssign/QuickAssignPage.php:234
 msgid "No orders match these filters."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:209
-msgid "Set this carrier on every row:"
-msgstr ""
-
-#: includes/Premium/QuickAssign/QuickAssignPage.php:217
+#: includes/Premium/QuickAssign/QuickAssignPage.php:242
 msgid "Order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:218
-#: templates/premium/emails/shipment-alert.php:52
-msgid "Customer"
+#: includes/Premium/QuickAssign/QuickAssignPage.php:247
+msgid "Status"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:222
-msgid "Notify"
+#: includes/Premium/QuickAssign/QuickAssignPage.php:248
+msgid "Parcels"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:269
-msgid "+ Add a shipment to this order"
+#. translators: %d: number of items in the order.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:264
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:299
+msgid "Add a parcel to this order"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:285
-msgid "After saving, set these orders to:"
-msgstr ""
-
-#: includes/Premium/QuickAssign/QuickAssignPage.php:287
-msgid "Leave unchanged"
-msgstr ""
-
-#: includes/Premium/QuickAssign/QuickAssignPage.php:294
+#: includes/Premium/QuickAssign/QuickAssignPage.php:322
 msgid ""
 "Only the orders you actually changed are affected. WooCommerce sends its own "
 "status email."
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:298
+#: includes/Premium/QuickAssign/QuickAssignPage.php:323
+msgid "After saving, set to:"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:325
+msgid "Leave unchanged"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:332
+msgid "Discard changes"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:334
 msgid "Save tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:512
+#: includes/Premium/QuickAssign/QuickAssignPage.php:357
+msgid "Defaults for every row"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:368
+msgid "No date"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:372
+msgid "Email customers"
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:374
+msgid ""
+"Used by the rows where you type a tracking number and leave the carrier or "
+"the date empty."
+msgstr ""
+
+#: includes/Premium/QuickAssign/QuickAssignPage.php:684
 msgid "Any status"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:518
-msgid "Search orders…"
+#: includes/Premium/QuickAssign/QuickAssignPage.php:690
+msgid "Order #, name or email"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:521
+#: includes/Premium/QuickAssign/QuickAssignPage.php:692
 msgid "Only orders without tracking"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:524
+#: includes/Premium/QuickAssign/QuickAssignPage.php:694
 msgid "Filter"
 msgstr ""
 
-#: includes/Premium/QuickAssign/QuickAssignPage.php:548
-msgid "Extra shipment"
-msgstr ""
+#. translators: %d: number of orders.
+#: includes/Premium/QuickAssign/QuickAssignPage.php:700
+#, php-format
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/Premium/Shipment.php:150
 msgid "Pending"
@@ -2435,6 +2690,10 @@ msgstr ""
 #: templates/premium/emails/status-update.php:34
 #, php-format
 msgid "Hi %1$s, there is news about your parcel: %2$s."
+msgstr ""
+
+#: templates/premium/emails/shipment-alert.php:52
+msgid "Customer"
 msgstr ""
 
 #: templates/premium/emails/shipment-alert.php:80

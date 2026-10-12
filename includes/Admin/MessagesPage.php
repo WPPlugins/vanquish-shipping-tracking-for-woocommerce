@@ -71,15 +71,60 @@ class MessagesPage {
 			'vanstr-messages',
 			'vanstrMessages',
 			array(
-				'html'  => $messages->sample_replacements( false ),
-				'plain' => $messages->sample_replacements( true ),
-				'email' => $this->email_colours(),
-				'site'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-				'i18n'  => array(
+				// Two made-up parcels: the preview shows one or both.
+				'html'      => array( $messages->sample_replacements( false, 0 ), $messages->sample_replacements( false, 1 ) ),
+				'plain'     => array( $messages->sample_replacements( true, 0 ), $messages->sample_replacements( true, 1 ) ),
+				'email'     => $this->email_colours(),
+				'site'      => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+				'templates' => array(
+					'order' => array_column( $this->templates( 'order' ), 'text' ),
+					'email' => array_column( $this->templates( 'email' ), 'text' ),
+				),
+				'i18n'      => array(
 					// The heading both templates print above the messages.
 					'heading' => __( 'Shipping tracking', 'vanquish-shipping-tracking-for-woocommerce' ),
+					'replace' => __( 'Replace the message in the editor with this template?', 'vanquish-shipping-tracking-for-woocommerce' ),
 				),
 			)
+		);
+	}
+
+	/**
+	 * Ready-made messages the merchant can start from.
+	 *
+	 * Not a setting: a click copies the text into the editor, where it is
+	 * theirs to change, and nothing remembers which one it was. Built only
+	 * from placeholders that never leave a dangling label behind — a line like
+	 * "Dispatched on [dispatch_date]" would read "Dispatched on" on every
+	 * order without a date.
+	 *
+	 * The link is written as in the default message of each kind: on the order
+	 * page the carrier's site opens in a new tab, in an email it is a plain link.
+	 *
+	 * @param string $kind 'order' or 'email'.
+	 * @return array List of array( 'label' => string, 'text' => string ).
+	 */
+	public function templates( $kind = 'order' ) {
+		$link = 'email' === $kind
+			? '<a href="[url_track]">[tracking_number]</a>'
+			: '<a href="[url_track]" target="_blank" rel="noopener noreferrer">[tracking_number]</a>';
+
+		return array(
+			array(
+				'label' => __( 'Simple line', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'text'  => "[company_icon] [company_name]\n" . $link,
+			),
+			array(
+				'label' => __( 'Line + Track button', 'vanquish-shipping-tracking-for-woocommerce' ),
+				'text'  => "[company_icon] [company_name] &middot; " . $link . "\n[track_button]",
+			),
+			array(
+				'label' => __( 'Full sentence', 'vanquish-shipping-tracking-for-woocommerce' ),
+				/* translators: [company_name] is a placeholder: keep it as it is. */
+				'text'  => __( 'Your parcel is on its way with [company_name].', 'vanquish-shipping-tracking-for-woocommerce' ) . "\n"
+					/* translators: %s: the tracking number, as a link. Keep it. */
+					. sprintf( __( 'Tracking number: %s', 'vanquish-shipping-tracking-for-woocommerce' ), $link ) . "\n[track_button]",
+			),
 		);
 	}
 
@@ -174,18 +219,29 @@ class MessagesPage {
 						<div class="vanstr-msg-layout">
 							<div class="vanstr-msg-editor">
 								<?php $this->render_i18n_editor( $panel['field'], $panel['stored'], $panel['default'] ); ?>
+								<?php $this->render_templates(); ?>
 								<?php $this->render_placeholders( $messages ); ?>
 							</div>
 
 							<div class="vanstr-msg-preview">
 								<div class="vanstr-msg-preview__head">
 									<strong><?php esc_html_e( 'Preview', 'vanquish-shipping-tracking-for-woocommerce' ); ?></strong>
-									<?php if ( 'email' === $key ) : ?>
-										<span class="vanstr-segmented" role="group" aria-label="<?php esc_attr_e( 'Email format', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
-											<button type="button" class="button is-active" data-format="html" aria-pressed="true"><?php esc_html_e( 'HTML', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
-											<button type="button" class="button" data-format="plain" aria-pressed="false"><?php esc_html_e( 'Plain text', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+									<span class="vanstr-msg-preview__switches">
+										<?php if ( 'email' === $key ) : ?>
+											<span class="vanstr-segmented" role="group" aria-label="<?php esc_attr_e( 'Email format', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+												<button type="button" class="button is-active" data-set="format" data-value="html" aria-pressed="true"><?php esc_html_e( 'HTML', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+												<button type="button" class="button" data-set="format" data-value="plain" aria-pressed="false"><?php esc_html_e( 'Plain text', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+											</span>
+										<?php endif; ?>
+										<span class="vanstr-segmented" role="group" aria-label="<?php esc_attr_e( 'Parcels in the preview', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+											<button type="button" class="button is-active" data-set="count" data-value="1" aria-pressed="true"><?php esc_html_e( '1 parcel', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+											<button type="button" class="button" data-set="count" data-value="2" aria-pressed="false"><?php esc_html_e( '2 parcels', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
 										</span>
-									<?php endif; ?>
+										<span class="vanstr-segmented" role="group" aria-label="<?php esc_attr_e( 'Preview width', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
+											<button type="button" class="button is-active" data-set="width" data-value="desktop" aria-pressed="true"><?php esc_html_e( 'Desktop', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+											<button type="button" class="button" data-set="width" data-value="mobile" aria-pressed="false"><?php esc_html_e( 'Mobile', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+										</span>
+									</span>
 								</div>
 								<iframe class="vanstr-msg-preview__frame" title="<?php esc_attr_e( 'Preview', 'vanquish-shipping-tracking-for-woocommerce' ); ?>" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
 								<p class="description">
@@ -223,35 +279,41 @@ class MessagesPage {
 	}
 
 	/**
-	 * The placeholders of a message: a button per tag that inserts it where the
-	 * cursor is, and the full descriptions folded underneath.
+	 * The placeholders of a message, each with what it does: a click inserts
+	 * the tag where the cursor is. Without JavaScript it is simply the list.
 	 *
 	 * @param Messages $messages Messages service.
 	 * @return void
 	 */
 	private function render_placeholders( Messages $messages ) {
-		$placeholders = $messages->placeholders();
 		?>
-		<div class="vanstr-chips" role="group" aria-label="<?php esc_attr_e( 'Insert a placeholder', 'vanquish-shipping-tracking-for-woocommerce' ); ?>">
-			<span class="vanstr-chips__label"><?php esc_html_e( 'Insert:', 'vanquish-shipping-tracking-for-woocommerce' ); ?></span>
-			<?php foreach ( $placeholders as $tag => $desc ) : ?>
-				<button type="button" class="vanstr-chip" data-tag="<?php echo esc_attr( $tag ); ?>" title="<?php echo esc_attr( $desc ); ?>"><?php echo esc_html( $tag ); ?></button>
+		<p class="vanstr-ph-title"><?php esc_html_e( 'Insert a placeholder', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
+		<div class="vanstr-ph-grid">
+			<?php foreach ( $messages->placeholders() as $tag => $desc ) : ?>
+				<button type="button" class="vanstr-ph" data-tag="<?php echo esc_attr( $tag ); ?>">
+					<code><?php echo esc_html( $tag ); ?></code>
+					<span><?php echo esc_html( $desc ); ?></span>
+				</button>
 			<?php endforeach; ?>
 		</div>
+		<?php
+	}
 
-		<details class="vanstr-placeholder-help">
-			<summary><?php esc_html_e( 'What each placeholder does', 'vanquish-shipping-tracking-for-woocommerce' ); ?></summary>
-			<table class="widefat striped">
-				<tbody>
-					<?php foreach ( $placeholders as $tag => $desc ) : ?>
-						<tr>
-							<td><code><?php echo esc_html( $tag ); ?></code></td>
-							<td><?php echo esc_html( $desc ); ?></td>
-						</tr>
-					<?php endforeach; ?>
-				</tbody>
-			</table>
-		</details>
+	/**
+	 * The "Start from a template" buttons (see templates()).
+	 *
+	 * Needs the script, so it stays hidden without it.
+	 *
+	 * @return void
+	 */
+	private function render_templates() {
+		?>
+		<div class="vanstr-templates">
+			<span class="vanstr-templates__label"><?php esc_html_e( 'Start from a template:', 'vanquish-shipping-tracking-for-woocommerce' ); ?></span>
+			<?php foreach ( $this->templates() as $index => $template ) : ?>
+				<button type="button" class="button button-small vanstr-template" data-index="<?php echo esc_attr( $index ); ?>"><?php echo esc_html( $template['label'] ); ?></button>
+			<?php endforeach; ?>
+		</div>
 		<?php
 	}
 
@@ -310,18 +372,48 @@ class MessagesPage {
 	 * @return void
 	 */
 	private function render_i18n_editor( $base_id, $stored, $default ) {
-		foreach ( Locale::field_variants( $base_id, $stored, $default ) as $variant ) {
-			if ( '' !== $variant['code'] ) {
-				// Locale::badge() returns pre-escaped HTML.
-				echo '<p style="margin:14px 0 4px;">' . Locale::badge( $variant ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				$editor_id = $base_id . '_' . preg_replace( '/[^a-z0-9_]/i', '_', $variant['code'] );
-			} else {
-				$editor_id = $base_id;
-			}
+		$variants = Locale::field_variants( $base_id, $stored, $default );
 
-			$content = '' !== $variant['value'] ? $variant['value'] : $variant['placeholder'];
+		// A single-language site: just the editor.
+		if ( 1 === count( $variants ) && '' === $variants[0]['code'] ) {
+			$this->render_editor( $base_id, '' !== $variants[0]['value'] ? $variants[0]['value'] : $variants[0]['placeholder'], $variants[0]['name'] );
+			return;
+		}
 
-			$this->render_editor( $editor_id, $content, $variant['name'] );
+		$ids = array();
+
+		foreach ( $variants as $index => $variant ) {
+			$ids[ $index ] = $base_id . '_' . preg_replace( '/[^a-z0-9_]/i', '_', $variant['code'] );
+		}
+
+		// One tab per language instead of one editor under the other. The script
+		// shows them; without it the editors simply follow each other, each under
+		// its own badge.
+		echo '<div class="vanstr-segmented vanstr-lang-tabs" role="tablist" aria-label="' . esc_attr__( 'Language', 'vanquish-shipping-tracking-for-woocommerce' ) . '">';
+
+		foreach ( $variants as $index => $variant ) {
+			printf(
+				'<button type="button" class="button%1$s" role="tab" data-editor="%2$s" aria-selected="%3$s" title="%4$s">%5$s%6$s</button>',
+				0 === $index ? ' is-active' : '',
+				esc_attr( $ids[ $index ] ),
+				0 === $index ? 'true' : 'false',
+				esc_attr( $variant['label'] ),
+				esc_html( strtoupper( $variant['code'] ) ),
+				// Nothing saved for this language yet: the editor shows the default text.
+				'' === $variant['value'] ? ' <small>&middot; ' . esc_html__( 'default text', 'vanquish-shipping-tracking-for-woocommerce' ) . '</small>' : ''
+			);
+		}
+
+		echo '</div>';
+
+		foreach ( $variants as $index => $variant ) {
+			echo '<div class="vanstr-lang-pane' . ( 0 === $index ? '' : ' is-hidden' ) . '" data-editor="' . esc_attr( $ids[ $index ] ) . '">';
+			// Locale::badge() returns pre-escaped HTML.
+			echo '<p class="vanstr-lang-pane__badge">' . Locale::badge( $variant ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+
+			$this->render_editor( $ids[ $index ], '' !== $variant['value'] ? $variant['value'] : $variant['placeholder'], $variant['name'] );
+
+			echo '</div>';
 		}
 	}
 

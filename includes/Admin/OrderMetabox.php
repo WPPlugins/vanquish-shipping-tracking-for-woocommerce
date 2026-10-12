@@ -10,6 +10,7 @@ namespace Vanquish\ShippingTracking\Admin;
 use Vanquish\ShippingTracking\Com\Carriers;
 use Vanquish\ShippingTracking\Com\Html;
 use Vanquish\ShippingTracking\Com\Settings;
+use Vanquish\ShippingTracking\Com\ShippingProgress;
 use Vanquish\ShippingTracking\Com\AdminAssets;
 use Vanquish\ShippingTracking\Com\DateField;
 use Vanquish\ShippingTracking\Com\CustomCompanies;
@@ -86,6 +87,16 @@ class OrderMetabox {
 		// premium ones (extra shipments, requested delivery date), so the picker
 		// is loaded once here for the whole screen.
 		AdminAssets::enqueue_datepicker();
+
+		// Turns the "saved with the order" line into a warning once a field of
+		// the box has been touched.
+		wp_enqueue_script(
+			'vanstr-order-box',
+			VANSTR_URL . 'assets/js/order-box.js',
+			array( 'jquery' ),
+			VANSTR_VERSION,
+			true
+		);
 	}
 
 	/**
@@ -152,30 +163,98 @@ class OrderMetabox {
 		$complete_start = $settings->completes_on_save();
 		$dispatch_start = $this->dispatch_start( $current_dispatch, $settings );
 
+		// What the carrier last reported for the saved number, when something
+		// knows (premium monitoring): the row of this parcel shows it.
+		$status = '' !== $current_number ? ( new ShippingProgress() )->shipment_status( $order, array( 'number' => $current_number ) ) : '';
+		$known  = ! in_array( $status, array( '', ShippingProgress::SHIPPED, ShippingProgress::NOT_SHIPPED ), true );
+
+		// WooCommerce labels its button "Create" on an order that is not saved yet.
+		$button = 'auto-draft' === $order->get_status()
+			? __( 'Create', 'vanquish-shipping-tracking-for-woocommerce' )
+			: __( 'Update', 'vanquish-shipping-tracking-for-woocommerce' );
+		$button = '<strong>' . esc_html( $button ) . '</strong>';
+
 		wp_nonce_field( 'vanstr_save_order_tracking', 'vanstr_tracking_nonce' );
 		?>
-		<div class="vanstr-shipment vanstr-shipment--main">
-			<p class="form-field">
-				<label for="vanstr_carrier"><?php esc_html_e( 'Carrier', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<?php CarrierSelect::render( 'vanstr_carrier', $selected_carrier, 'vanstr_carrier' ); ?>
-			</p>
+		<div class="vanstr-box">
+			<?php
+			/**
+			 * Extension point above the shipments (premium prints the order-wide
+			 * summary here).
+			 *
+			 * @param \WC_Order $order The order being edited.
+			 */
+			do_action( 'vanstr_order_metabox_before', $order );
+			?>
 
-			<p class="form-field">
-				<label for="vanstr_tracking_number"><?php esc_html_e( 'Tracking number', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<input type="text" id="vanstr_tracking_number" name="vanstr_tracking_number" value="<?php echo esc_attr( $current_number ); ?>" style="width:100%;max-width:340px;" />
-			</p>
+			<div class="vanstr-parcels vanstr-parcels--single">
+				<div class="vanstr-parcel vanstr-parcel--main vanstr-shipment vanstr-shipment--main"
+					data-number="<?php echo esc_attr( $current_number ); ?>"
+					<?php if ( $known ) : ?>
+						data-tone="<?php echo esc_attr( ShippingProgress::tone( $status ) ); ?>"
+						data-label="<?php echo esc_attr( ShippingProgress::label( $status ) ); ?>"
+					<?php endif; ?>>
+					<div class="vanstr-parcel__body">
+						<p class="form-field">
+							<label for="vanstr_carrier"><?php esc_html_e( 'Carrier', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
+							<?php CarrierSelect::render( 'vanstr_carrier', $selected_carrier, 'vanstr_carrier' ); ?>
+						</p>
 
-			<?php if ( '' !== $tracking_url ) : ?>
-				<p class="form-field" style="margin-top:-6px;">
-					<a href="<?php echo esc_url( $tracking_url ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Track this shipment', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
-						<span class="dashicons dashicons-external" style="font-size:14px;width:14px;height:14px;vertical-align:text-top;"></span>
-					</a>
-				</p>
-			<?php endif; ?>
+						<p class="form-field">
+							<label for="vanstr_tracking_number"><?php esc_html_e( 'Tracking number', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
+							<input type="text" id="vanstr_tracking_number" name="vanstr_tracking_number" class="vanstr-parcel__number" value="<?php echo esc_attr( $current_number ); ?>" autocomplete="off" />
+						</p>
+
+						<?php if ( '' !== $tracking_url ) : ?>
+							<p class="form-field vanstr-parcel__track">
+								<a href="<?php echo esc_url( $tracking_url ); ?>" target="_blank" rel="noopener noreferrer">
+									<?php esc_html_e( 'Track this shipment', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+									<span class="dashicons dashicons-external" style="font-size:14px;width:14px;height:14px;vertical-align:text-top;"></span>
+								</a>
+							</p>
+						<?php endif; ?>
+
+						<p class="form-field">
+							<label for="vanstr_dispatch_date"><?php esc_html_e( 'Dispatch date', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
+							<?php DateField::render( 'vanstr_dispatch_date', $dispatch_start, array( 'id' => 'vanstr_dispatch_date' ) ); ?>
+						</p>
+
+						<?php
+						/**
+						 * Extension point inside the main shipment (premium adds its
+						 * item selection and its note here).
+						 *
+						 * @param \WC_Order $order The order being edited.
+						 */
+						do_action( 'vanstr_order_metabox_main_extra', $order );
+						?>
+					</div>
+				</div>
+
+				<?php
+				/**
+				 * Extension point for more shipments, next to the main one (premium
+				 * prints the additional shipments here).
+				 *
+				 * @param \WC_Order $order The order being edited.
+				 */
+				do_action( 'vanstr_order_metabox_parcels', $order );
+				?>
+			</div>
+
+			<?php
+			/**
+			 * Extension point after the shipments (the "add shipment" button of
+			 * premium, the notice about trackings kept aside).
+			 *
+			 * @param \WC_Order $order The order being edited.
+			 */
+			do_action( 'vanstr_order_metabox_extra', $order );
+			?>
 
 			<?php if ( $can_complete ) : ?>
-				<p class="form-field">
+				<?php // About the order, not about one parcel: it sits below them all. ?>
+				<p class="vanstr-box__complete">
 					<?php
 					Html::toggle(
 						'vanstr_complete_order',
@@ -186,30 +265,28 @@ class OrderMetabox {
 				</p>
 			<?php endif; ?>
 
-			<p class="form-field">
-				<label for="vanstr_dispatch_date"><?php esc_html_e( 'Dispatch date', 'vanquish-shipping-tracking-for-woocommerce' ); ?></label>
-				<?php DateField::render( 'vanstr_dispatch_date', $dispatch_start, array( 'id' => 'vanstr_dispatch_date' ) ); ?>
-			</p>
-
 			<?php
-			/**
-			 * Extension point inside the main shipment (premium adds its note and
-			 * item selection here).
-			 *
-			 * @param \WC_Order $order The order being edited.
-			 */
-			do_action( 'vanstr_order_metabox_main_extra', $order );
+			// Nothing in this box is saved on its own: it travels with the order
+			// form. Said plainly, and louder once a field has been touched (the
+			// script swaps the two lines), because a box with its own fields and
+			// no button of its own reads as "saved as you type".
 			?>
+			<p class="vanstr-box__save">
+				<span class="vanstr-box__save-idle">
+					<?php
+					/* translators: %s: the name of the order's save button, "Update" or "Create". */
+					printf( esc_html__( 'The tracking is saved with the order: click %s in the Order actions box.', 'vanquish-shipping-tracking-for-woocommerce' ), $button ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+					?>
+				</span>
+				<span class="vanstr-box__save-dirty">
+					<?php
+					/* translators: %s: the name of the order's save button, "Update" or "Create". */
+					printf( esc_html__( 'Not saved yet: click %s in the Order actions box to save the tracking.', 'vanquish-shipping-tracking-for-woocommerce' ), $button ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+					?>
+				</span>
+			</p>
 		</div>
-
 		<?php
-		/**
-		 * Extension point after the main shipment (premium adds the additional
-		 * shipments here).
-		 *
-		 * @param \WC_Order $order The order being edited.
-		 */
-		do_action( 'vanstr_order_metabox_extra', $order );
 	}
 
 	/**

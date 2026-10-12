@@ -105,115 +105,234 @@
 }
 
 /* --------------------------------------------------------------------------
- * Tracking column of the orders list: one card per shipment.
+ * Tracking column of the orders list: one box per order, two lines per parcel.
+ *
+ * The orders table does not scroll sideways, so the column has a fixed width
+ * and long tracking numbers are cut with an ellipsis (full value on hover).
  * ----------------------------------------------------------------------- */
-.vanstr-track-cards {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	min-width: 150px;
+.wp-list-table .column-vanstr_tracking {
+	width: 236px;
 }
 
-.vanstr-track-card {
-	display: flex;
-	flex-direction: column;
-	gap: 1px;
-	padding: 8px 10px;
-	border: 1px solid #e0e0e0;
+.vanstr-trk {
+	border: 1px solid #c3c4c7;
 	border-radius: 3px;
-	line-height: 1.4;
 	background: #fff;
+	font-size: 12px;
+	line-height: 1.45;
 }
 
-/* Alternate the background so several parcels stay easy to tell apart. */
-.vanstr-track-card:nth-child(odd) {
-	background: #f0f0f1;
+.vanstr-trk-empty {
+	color: #646970;
+	font-size: 12px;
 }
 
-.vanstr-track-card__carrier {
-	font-weight: 600;
-}
-
-.vanstr-track-card__number {
-	word-break: break-all;
-}
-
-.vanstr-track-card__date {
-	font-size: 0.9em;
-	opacity: 0.7;
-}
-
-.vanstr-track-cards__empty {
-	opacity: 0.4;
-}
-
-/* Order-wide line: "Partially shipped · 1 of 3 parcels shipped". */
-.vanstr-track-summary {
+/* Order-wide line: "1 of 2 parcels delivered". */
+.vanstr-trk__summary {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: 2px 6px;
-	margin-bottom: 2px;
-}
-
-.vanstr-track-summary__detail {
-	font-size: 0.9em;
-	opacity: 0.75;
-}
-
-/* Shipment / order status badge. */
-.vanstr-status {
-	align-self: flex-start;
-	padding: 0 7px;
-	border-radius: 999px;
-	font-size: 11px;
-	font-weight: 500;
-	line-height: 18px;
-	white-space: nowrap;
+	gap: 8px;
+	padding: 5px 8px;
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 3px 3px 0 0;
+	background: #f6f7f7;
 	color: #50575e;
-	background: #e7e8e9;
 }
 
-.vanstr-track-card .vanstr-status {
-	margin-bottom: 3px;
+.vanstr-trk__summary:last-child {
+	border-bottom: 0;
+	border-radius: 3px;
 }
 
-.vanstr-status--info {
-	color: #135e96;
-	background: #e1eefa;
+.vanstr-trk__bar {
+	display: inline-flex;
+	flex: none;
+	gap: 2px;
 }
 
-.vanstr-status--partial {
-	color: #7a4a00;
-	background: #fcefd9;
+.vanstr-trk__seg {
+	width: 14px;
+	height: 4px;
+	border-radius: 2px;
+	background: #c3c4c7;
 }
 
-.vanstr-status--success {
-	color: #00701a;
-	background: #e3f5e6;
+.vanstr-trk__seg--info {
+	background: #2271b1;
 }
 
-.vanstr-status--error {
-	color: #a00;
-	background: #fbe6e6;
+.vanstr-trk__seg--success {
+	background: #00a32a;
 }
 
-/* --------------------------------------------------------------------------
- * Quick assign: one <tbody> per order, with its extra shipments beneath it.
- * ----------------------------------------------------------------------- */
-.vanstr-order-block {
-	border-bottom: 2px solid #dcdcde;
+.vanstr-trk__seg--error {
+	background: #d63638;
 }
 
-.vanstr-order-block__shipment td,
-.vanstr-order-block__actions td {
-	background: #fbfbfc;
+/* One parcel. */
+.vanstr-trk__parcel {
+	padding: 6px 8px;
+}
+
+.vanstr-trk__parcel + .vanstr-trk__parcel {
 	border-top: 1px solid #f0f0f1;
 }
 
-.vanstr-order-block__label {
+.vanstr-trk__line {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.vanstr-trk__line--detail {
+	align-items: baseline;
+	gap: 8px;
+	padding-left: 14px;
+}
+
+.vanstr-trk__dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+
+.vanstr-trk__status {
+	font-weight: 600;
+	white-space: nowrap;
+	color: #50575e;
+}
+
+.vanstr-trk__carrier,
+.vanstr-trk__number {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.vanstr-trk__carrier {
+	color: #50575e;
+}
+
+.vanstr-trk__number {
+	font-family: Consolas, Menlo, Monaco, monospace;
+	font-size: 11.5px;
+}
+
+.vanstr-trk__date {
+	flex: none;
+	margin-left: auto;
 	color: #646970;
-	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.vanstr-trk__parcel--info .vanstr-trk__dot {
+	background: #2271b1;
+}
+
+.vanstr-trk__parcel--info .vanstr-trk__status {
+	color: #135e96;
+}
+
+.vanstr-trk__parcel--success .vanstr-trk__dot {
+	background: #00a32a;
+}
+
+.vanstr-trk__parcel--success .vanstr-trk__status {
+	color: #00660f;
+}
+
+.vanstr-trk__parcel--error .vanstr-trk__dot {
+	background: #d63638;
+}
+
+.vanstr-trk__parcel--error .vanstr-trk__status {
+	color: #a00;
+}
+
+/* --------------------------------------------------------------------------
+ * Quick assign: filters and defaults on top, one <tbody> per order with its
+ * extra parcels beneath it, and a bar that stays at the bottom of the window.
+ * ----------------------------------------------------------------------- */
+.vanstr-quick-assign__filters,
+.vanstr-qa-defaults {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 10px 14px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.vanstr-quick-assign__filters {
+	margin-top: 14px;
+}
+
+.vanstr-quick-assign__count {
+	margin-left: auto;
+	color: #50575e;
+}
+
+.vanstr-qa-defaults {
+	gap: 8px 18px;
+	margin-bottom: 14px;
+	border-top: 0;
+	background: #f6f7f7;
+}
+
+.vanstr-qa-defaults label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.vanstr-qa-defaults__carrier .select2-container,
+.vanstr-qa-defaults__carrier select {
+	width: 220px !important;
+}
+
+.vanstr-qa-defaults .description {
+	margin: 0;
+}
+
+/* Fixed layout: the column widths come from the header, so a long value in one
+ * box cannot squeeze the tracking number, which takes what is left. */
+.vanstr-quick-assign__table {
+	table-layout: fixed;
+}
+
+.vanstr-quick-assign__table td {
+	vertical-align: middle;
+}
+
+.vanstr-quick-assign__table .vanstr-date {
+	width: 100%;
+}
+
+.vanstr-order-block {
+	border-bottom: 1px solid #dcdcde;
+}
+
+.vanstr-order-block.is-ready td {
+	background: #f0f6fc;
+}
+
+.vanstr-order-block.is-incomplete td {
+	background: #fcf9e8;
+}
+
+.vanstr-order-block__shipment td {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.vanstr-order-block__label {
+	padding-left: 22px !important;
+	color: #646970;
 	white-space: nowrap;
 }
 
@@ -222,7 +341,70 @@
 	height: 16px;
 	font-size: 16px;
 	vertical-align: text-bottom;
-	opacity: 0.5;
+	opacity: 0.6;
+}
+
+.vanstr-qa-number {
+	font-family: Consolas, Menlo, Monaco, monospace;
+}
+
+.vanstr-qa-number::placeholder {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.vanstr-qa-error {
+	display: block;
+	color: #b32d2e;
+	font-size: 12px;
+}
+
+.vanstr-qa-error:empty {
+	display: none;
+}
+
+.vanstr-qa-status {
+	color: #646970;
+	white-space: nowrap;
+}
+
+.is-ready .vanstr-qa-status,
+.is-incomplete .vanstr-qa-status {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.is-ready .vanstr-qa-status {
+	color: #00660f;
+	background: #dff3e2;
+}
+
+.is-incomplete .vanstr-qa-status {
+	color: #8a2424;
+	background: #fbe6e6;
+}
+
+/* A square button with the plus dead centre. The .wp-core-ui prefix is there to
+ * beat WordPress' own `.wp-core-ui .button`, which sets a line-height and a
+ * padding meant for a text label. */
+.wp-core-ui .vanstr-quick-assign .vanstr-add-shipment {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	min-width: 0;
+	height: 30px;
+	min-height: 0;
+	padding: 0;
+	line-height: 1;
+}
+
+.vanstr-quick-assign .vanstr-add-shipment svg {
+	display: block;
+	flex: none;
 }
 
 .wp-core-ui .vanstr-order-block .vanstr-remove-shipment-row {
@@ -235,6 +417,41 @@
 	height: 18px;
 	font-size: 18px;
 	vertical-align: middle;
+}
+
+/* Stays in view while the table scrolls: what is about to be saved is always
+ * next to the button that saves it. */
+.vanstr-qa-bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 18px;
+	margin-top: 14px;
+	padding: 10px 14px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.vanstr-qa-bar__summary {
+	margin-right: auto;
+}
+
+.vanstr-qa-bar__issue {
+	color: #b32d2e;
+}
+
+.vanstr-qa-bar__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wp-core-ui .vanstr-qa-discard {
+	color: #50575e;
 }
 
 /* Trash button of an estimation rule card. The .wp-core-ui prefix is needed to
@@ -271,19 +488,6 @@
 .vanstr-rule .select2-container {
 	max-width: 100%;
 	width: 100% !important;
-}
-
-/* "+N shipments" badge on the quick assign rows. */
-.vanstr-badge {
-	display: inline-block;
-	margin-top: 4px;
-	padding: 1px 7px;
-	border-radius: 999px;
-	font-size: 11px;
-	line-height: 1.7;
-	color: #2c3338;
-	background: #dcdcde;
-	cursor: help;
 }
 
 /* Delete button of the custom companies table.
@@ -363,10 +567,6 @@
 	max-width: 100%;
 }
 
-.vanstr-shipment .form-field textarea {
-	min-height: 70px;
-}
-
 /* Same selectWoo trap as the estimator rule cards below: the container gets an
  * inline pixel width at init time, measured before the box is in its final
  * place, and then overflows the narrow column. Forcing 100% beats the inline
@@ -382,21 +582,260 @@
 	font-style: italic;
 }
 
-/* "Remove this shipment" is a real button like "+ Add shipment", but red because
- * it destroys data. The .wp-core-ui prefix is needed to outrank WordPress' own
- * `.wp-core-ui .button { color: #2271b1 }`.
+/* "Remove this parcel" is a real button like "+ Add shipment" (full width, same
+ * shape), but red because it destroys data. The .wp-core-ui prefix is needed to
+ * outrank WordPress' own `.wp-core-ui .button { color: #2271b1 }`.
  */
 .wp-core-ui .vanstr-shipment .vanstr-remove-shipment {
-	color: #b32d2e;
+	width: 100%;
 	border-color: #b32d2e;
+	color: #b32d2e;
+	text-align: center;
 }
 
 .wp-core-ui .vanstr-shipment .vanstr-remove-shipment:hover,
 .wp-core-ui .vanstr-shipment .vanstr-remove-shipment:focus {
-	color: #fff;
-	background: #b32d2e;
 	border-color: #b32d2e;
+	background: #b32d2e;
+	color: #fff;
 	box-shadow: none;
+}
+
+.vanstr-parcel__remove {
+	margin: 0 0 10px;
+}
+
+/* With one parcel there is nothing to remove it from. */
+.vanstr-parcels--single .vanstr-parcel__remove {
+	display: none;
+}
+
+.vanstr-shipment .form-field.vanstr-parcel__track {
+	margin-top: -8px;
+}
+
+.vanstr-parcel__number {
+	font-family: Consolas, Menlo, Monaco, monospace;
+	font-size: 12px;
+}
+
+.vanstr-shipment .form-field textarea {
+	min-height: 54px;
+}
+
+/* --------------------------------------------------------------------------
+ * Order box: one parcel is the plain form; from the second on, each parcel
+ * folds into a row (the one of the orders list) and opens on click.
+ *
+ * The rows need the script, which adds .vanstr-js. Without it every parcel is
+ * an open form, one after the other.
+ * ----------------------------------------------------------------------- */
+.vanstr-parcel.is-removed,
+.vanstr-parcel__head {
+	display: none;
+}
+
+.vanstr-box:not(.vanstr-js) .vanstr-parcel + .vanstr-parcel {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) {
+	margin-bottom: 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel + .vanstr-parcel {
+	border-top: 1px solid #dcdcde;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel.is-removed + .vanstr-parcel {
+	border-top: 0;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel__head {
+	position: relative;
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 7px 28px 7px 8px;
+	border: 0;
+	background: #fff;
+	color: inherit;
+	font-size: 12px;
+	line-height: 1.45;
+	text-align: left;
+	cursor: pointer;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel__head:hover {
+	background: #f6f7f7;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel.is-open > .vanstr-parcel__head {
+	background: #f0f6fc;
+}
+
+.vanstr-parcel__head:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+/* The chevron. */
+.vanstr-parcel__head::after {
+	content: "";
+	position: absolute;
+	top: 12px;
+	right: 11px;
+	width: 6px;
+	height: 6px;
+	border-right: 2px solid #646970;
+	border-bottom: 2px solid #646970;
+	transform: rotate(45deg);
+}
+
+.vanstr-parcel.is-open > .vanstr-parcel__head::after {
+	top: 15px;
+	transform: rotate(-135deg);
+}
+
+.vanstr-parcel__items {
+	display: block;
+	padding-left: 14px;
+	overflow: hidden;
+	color: #646970;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.vanstr-parcel__edited {
+	flex: none;
+	margin-left: auto;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #fcefd9;
+	color: #7a4a00;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel__body {
+	display: none;
+	padding: 10px 8px 2px;
+	border-top: 1px solid #dcdcde;
+}
+
+.vanstr-js .vanstr-parcels:not(.vanstr-parcels--single) .vanstr-parcel.is-open > .vanstr-parcel__body {
+	display: block;
+}
+
+/* The order-wide line above the parcels. */
+.vanstr-box__summary:empty {
+	display: none;
+}
+
+.vanstr-box__summary .vanstr-trk__summary {
+	margin: 0 0 6px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 12px;
+}
+
+.vanstr-box__cover {
+	margin: 0 0 8px;
+	color: #8a4b00;
+	font-size: 12px;
+}
+
+.vanstr-box__cover::before {
+	content: "\26A0\00A0";
+}
+
+/* The products of a parcel, to tick. */
+.vanstr-items__list {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 7px 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+/* Three classes and an element, to outrank `.vanstr-shipment .form-field label`
+ * above, which makes every label of the box a bold block. */
+.vanstr-shipment .vanstr-items label.vanstr-items__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-weight: 400;
+}
+
+.vanstr-items__item input[type="checkbox"] {
+	flex: none;
+	margin: 0;
+}
+
+.vanstr-items__item.is-taken .vanstr-items__name,
+.vanstr-items__taken {
+	color: #a7aaad;
+}
+
+.vanstr-items__taken {
+	white-space: nowrap;
+}
+
+.vanstr-items__taken:empty {
+	display: none;
+}
+
+/* Below the parcels: add one, complete the order, and how it is all saved. */
+.vanstr-box__add {
+	margin: 0 0 12px;
+}
+
+.vanstr-box__add .button {
+	width: 100%;
+	text-align: center;
+}
+
+.vanstr-box__complete {
+	margin: 0 -12px;
+	padding: 12px 12px 0;
+	border-top: 1px solid #dcdcde;
+}
+
+.vanstr-box__save {
+	margin: 10px 0 0;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.vanstr-box__save-dirty {
+	display: none;
+}
+
+/* Something in the box was touched: the quiet line becomes a warning. */
+.vanstr-box.is-dirty .vanstr-box__save {
+	padding: 6px 8px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+	color: #1d2327;
+}
+
+.vanstr-box.is-dirty .vanstr-box__save-idle {
+	display: none;
+}
+
+.vanstr-box.is-dirty .vanstr-box__save-dirty {
+	display: inline;
 }
 
 /* --------------------------------------------------------------------------
@@ -772,8 +1211,7 @@
 }
 
 .vanstr-messages-tabs,
-.vanstr-msg-preview,
-.vanstr-chips {
+.vanstr-msg-preview {
 	display: none;
 }
 
@@ -823,13 +1261,26 @@
 	margin-bottom: 8px;
 }
 
+.vanstr-msg-preview__switches {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
 .vanstr-msg-preview__frame {
 	display: block;
 	width: 100%;
 	height: 220px;
+	margin: 0 auto;
 	border: 1px solid #dcdcde;
 	border-radius: 6px;
 	background: #fff;
+}
+
+/* "Mobile": the width of a phone, to see how the message wraps. */
+.vanstr-msg-preview__frame.is-mobile {
+	max-width: 360px;
 }
 
 .vanstr-msg-preview .description {
@@ -860,60 +1311,110 @@
 	color: #fff;
 }
 
-.vanstr-js .vanstr-chips {
+/* Languages: one tab per language once the script runs; without it the
+ * editors follow each other, each under its badge. */
+.vanstr-lang-tabs,
+.vanstr-templates {
+	display: none;
+}
+
+.vanstr-js .vanstr-lang-tabs {
+	display: inline-flex;
+	margin: 12px 0 8px;
+}
+
+.vanstr-lang-tabs .button:not(:first-child) {
+	margin-left: -1px;
+	border-radius: 0;
+}
+
+.vanstr-lang-tabs .button:last-child {
+	border-radius: 0 3px 3px 0;
+}
+
+.vanstr-lang-tabs small {
+	opacity: 0.75;
+}
+
+.vanstr-lang-pane__badge {
+	margin: 14px 0 4px;
+}
+
+.vanstr-js .vanstr-lang-pane__badge,
+.vanstr-js .vanstr-lang-pane.is-hidden {
+	display: none;
+}
+
+/* "Start from a template". */
+.vanstr-js .vanstr-templates {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 6px;
-	margin: 12px 0 8px;
+	margin: 10px 0 0;
 }
 
-.vanstr-chips__label {
+.vanstr-templates__label {
 	margin-right: 2px;
 	color: #50575e;
+}
+
+/* Placeholders: the tag and, next to it, what it does. */
+.vanstr-ph-title {
+	margin: 18px 0 6px;
 	font-weight: 600;
 }
 
-.vanstr-chip {
-	padding: 3px 9px;
-	border: 1px solid #c3c4c7;
-	border-radius: 999px;
-	background: #f6f7f7;
+.vanstr-ph-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: 2px 28px;
+}
+
+/* The tag column has one width for every placeholder (the longest tag,
+ * [associated_products], fits), so the descriptions line up in each column. */
+.vanstr-ph {
+	display: grid;
+	grid-template-columns: 172px minmax(0, 1fr);
+	align-items: start;
+	gap: 10px;
+	padding: 4px 0;
+	border: 0;
+	background: none;
 	color: #1d2327;
-	font-family: Consolas, Monaco, monospace;
-	font-size: 12px;
-	line-height: 1.6;
+	text-align: left;
 	cursor: pointer;
 }
 
-.vanstr-chip:hover,
-.vanstr-chip:focus {
-	border-color: #2271b1;
+.vanstr-ph code {
+	justify-self: start;
+	padding: 1px 6px;
+	border: 1px solid #c5d9ed;
+	border-radius: 3px;
 	background: #f0f6fc;
-	color: #2271b1;
+	color: #135e96;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.vanstr-ph span {
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.vanstr-ph:hover code,
+.vanstr-ph:focus code {
+	border-color: #2271b1;
+	background: #dcebf8;
+}
+
+.vanstr-ph:focus {
 	outline: none;
 }
 
-.vanstr-chip:focus-visible {
+.vanstr-ph:focus-visible code {
 	box-shadow: 0 0 0 2px #2271b1;
-}
-
-.vanstr-placeholder-help {
-	margin-top: 8px;
-}
-
-.vanstr-placeholder-help summary {
-	color: #2271b1;
-	cursor: pointer;
-}
-
-.vanstr-placeholder-help table {
-	margin-top: 8px;
-}
-
-.vanstr-placeholder-help td:first-child {
-	width: 1%;
-	white-space: nowrap;
 }
 
 @media (max-width: 1180px) {

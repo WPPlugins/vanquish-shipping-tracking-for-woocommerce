@@ -49,6 +49,7 @@ class ShippingProgress {
 	 *     @type array  $shipments The shipments, each with its 'status'.
 	 *     @type int    $total     Shipments plus the parcels still without tracking.
 	 *     @type int    $shipped   How many of them have a tracking number.
+	 *     @type int    $delivered How many of them have been delivered.
 	 *     @type bool   $left_out  Whether products are assigned to no shipment.
 	 *     @type string $summary   One of the class constants ('' with nothing to ship).
 	 * }
@@ -60,6 +61,7 @@ class ShippingProgress {
 			'shipments' => array(),
 			'total'     => 0,
 			'shipped'   => 0,
+			'delivered' => 0,
 			'left_out'  => false,
 			'summary'   => '',
 		);
@@ -104,6 +106,7 @@ class ShippingProgress {
 		}
 
 		$progress['shipments'] = $shipments;
+		$progress['delivered'] = $delivered;
 		$progress['total']     = count( $shipments ) + count( $parcels );
 		$progress['left_out']  = $this->leaves_products_out( $order, $groups );
 
@@ -226,24 +229,37 @@ class ShippingProgress {
 		}
 
 		foreach ( $order->get_items() as $item_id => $item ) {
-			if ( in_array( (int) $item_id, $covered, true ) ) {
-				continue;
+			if ( ! in_array( (int) $item_id, $covered, true ) && self::item_ships( $order, $item_id, $item ) ) {
+				return true;
 			}
-
-			$product = is_object( $item ) && is_callable( array( $item, 'get_product' ) ) ? $item->get_product() : null;
-
-			if ( is_object( $product ) && is_callable( array( $product, 'needs_shipping' ) ) && ! $product->needs_shipping() ) {
-				continue;
-			}
-
-			if ( is_object( $item ) && is_callable( array( $item, 'get_quantity' ) ) && is_callable( array( $order, 'get_qty_refunded_for_item' ) )
-				&& $item->get_quantity() + $order->get_qty_refunded_for_item( $item_id ) <= 0 ) {
-				continue;
-			}
-
-			return true;
 		}
 
 		return false;
+	}
+
+	/**
+	 * Whether an order line is something that gets shipped.
+	 *
+	 * Not a virtual or downloadable product, and not a line refunded in full.
+	 * When in doubt (a product deleted since) it counts as shipped goods.
+	 *
+	 * @param \WC_Order $order   Order.
+	 * @param int       $item_id Order item id.
+	 * @param mixed     $item    Order item.
+	 * @return bool
+	 */
+	public static function item_ships( $order, $item_id, $item ) {
+		$product = is_object( $item ) && is_callable( array( $item, 'get_product' ) ) ? $item->get_product() : null;
+
+		if ( is_object( $product ) && is_callable( array( $product, 'needs_shipping' ) ) && ! $product->needs_shipping() ) {
+			return false;
+		}
+
+		if ( is_object( $item ) && is_callable( array( $item, 'get_quantity' ) ) && is_callable( array( $order, 'get_qty_refunded_for_item' ) )
+			&& $item->get_quantity() + $order->get_qty_refunded_for_item( $item_id ) <= 0 ) {
+			return false;
+		}
+
+		return true;
 	}
 }
