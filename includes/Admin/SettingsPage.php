@@ -7,9 +7,11 @@
 
 namespace Vanquish\ShippingTracking\Admin;
 
+use Vanquish\ShippingTracking\Com\Carriers;
 use Vanquish\ShippingTracking\Com\Html;
 use Vanquish\ShippingTracking\Com\ProTeaser;
 use Vanquish\ShippingTracking\Com\Settings;
+use Vanquish\ShippingTracking\Com\UniversalTracker;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -26,6 +28,16 @@ class SettingsPage {
 	 * Menu/page slug.
 	 */
 	const SLUG = 'vanstr-settings';
+
+	/**
+	 * How many carriers the "where the link goes" table lists before it stops.
+	 */
+	const LINK_MAP_ROWS = 10;
+
+	/**
+	 * Tracking number used in the sample addresses of that table.
+	 */
+	const SAMPLE_NUMBER = '1234567890';
 
 	/**
 	 * Whether the settings were just saved.
@@ -71,6 +83,14 @@ class SettingsPage {
 			VANSTR_URL . 'assets/css/vanstr-admin.css',
 			array(),
 			VANSTR_VERSION
+		);
+
+		wp_enqueue_script(
+			'vanstr-settings-link',
+			VANSTR_URL . 'assets/js/settings-link.js',
+			array(),
+			VANSTR_VERSION,
+			true
 		);
 	}
 
@@ -137,6 +157,13 @@ class SettingsPage {
 						<th scope="row"><?php esc_html_e( 'Emails', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
 						<td>
 							<?php Html::toggle( 'vanstr_email_enabled', $email_enabled, __( 'Add the tracking info to WooCommerce order emails', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?>
+						</td>
+					</tr>
+
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Tracking link', 'vanquish-shipping-tracking-for-woocommerce' ); ?></th>
+						<td>
+							<?php $this->render_tracking_link(); ?>
 						</td>
 					</tr>
 
@@ -244,6 +271,224 @@ class SettingsPage {
 	}
 
 	/**
+	 * The "Tracking link" row: the carrier's page or a universal tracker.
+	 *
+	 * Everything is drawn for the saved choice, so the row is right without
+	 * JavaScript; assets/js/settings-link.js only shows and hides what is
+	 * already here when the merchant tries another choice before saving.
+	 *
+	 * @return void
+	 */
+	public function render_tracking_link() {
+		$universal = new UniversalTracker();
+		$services  = UniversalTracker::services();
+		$mode      = $universal->mode();
+		$service   = $universal->service();
+		$map       = $this->link_map();
+
+		$choices = array(
+			UniversalTracker::MODE_CARRIER  => array(
+				__( 'The carrier\'s own page', 'vanquish-shipping-tracking-for-woocommerce' ),
+				__( 'The link opens the tracking page of the carrier. For carriers with no direct link the customer lands on a generic page and types the number again.', 'vanquish-shipping-tracking-for-woocommerce' ),
+			),
+			UniversalTracker::MODE_FALLBACK => array(
+				__( 'A universal tracking page, when the carrier has no direct link', 'vanquish-shipping-tracking-for-woocommerce' ),
+				__( 'Carriers that open the parcel directly keep their own page. The others open a universal tracker with the number already filled in.', 'vanquish-shipping-tracking-for-woocommerce' ),
+			),
+			UniversalTracker::MODE_ALWAYS   => array(
+				__( 'Always a universal tracking page', 'vanquish-shipping-tracking-for-woocommerce' ),
+				__( 'Every carrier of the catalogue opens the universal tracker.', 'vanquish-shipping-tracking-for-woocommerce' ),
+			),
+		);
+		?>
+		<div class="vanstr-linkopt" data-mode="<?php echo esc_attr( $mode ); ?>" data-service="<?php echo esc_attr( $service ); ?>">
+			<fieldset class="vanstr-linkchoices">
+				<legend class="screen-reader-text"><?php esc_html_e( 'Tracking link', 'vanquish-shipping-tracking-for-woocommerce' ); ?></legend>
+				<?php foreach ( $choices as $vanstr_key => $vanstr_choice ) : ?>
+					<label class="vanstr-linkchoice<?php echo $vanstr_key === $mode ? ' is-on' : ''; ?>">
+						<input type="radio" name="vanstr_tracking_link_mode" value="<?php echo esc_attr( $vanstr_key ); ?>" <?php checked( $mode, $vanstr_key ); ?> />
+						<span class="vanstr-linkchoice__text">
+							<strong>
+								<?php echo esc_html( $vanstr_choice[0] ); ?>
+								<?php if ( UniversalTracker::MODE_FALLBACK === $vanstr_key ) : ?>
+									<em class="vanstr-linkchoice__tag"><?php esc_html_e( 'recommended', 'vanquish-shipping-tracking-for-woocommerce' ); ?></em>
+								<?php endif; ?>
+							</strong>
+							<span><?php echo esc_html( $vanstr_choice[1] ); ?></span>
+						</span>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
+
+			<p class="vanstr-linksvc<?php echo UniversalTracker::MODE_CARRIER === $mode ? ' is-off' : ''; ?>">
+				<label for="vanstr_tracking_link_service"><strong><?php esc_html_e( 'Universal tracker', 'vanquish-shipping-tracking-for-woocommerce' ); ?></strong></label>
+				<select name="vanstr_tracking_link_service" id="vanstr_tracking_link_service">
+					<?php foreach ( $services as $vanstr_key => $vanstr_service ) : ?>
+						<option value="<?php echo esc_attr( $vanstr_key ); ?>" <?php selected( $service, $vanstr_key ); ?>><?php echo esc_html( $vanstr_service['name'] ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<span class="description"><?php esc_html_e( 'A free service of another company, with its own brand and, on some pages, ads. Track123 has the plainer page; 17TRACK knows more carriers. Your own custom companies always keep the link you gave them.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></span>
+			</p>
+
+			<div class="vanstr-linkmap">
+				<h3>
+					<?php
+					echo esc_html(
+						$map['chosen']
+							? __( 'Where the link goes, for the carriers you enabled', 'vanquish-shipping-tracking-for-woocommerce' )
+							: __( 'Where the link goes', 'vanquish-shipping-tracking-for-woocommerce' )
+					);
+					?>
+				</h3>
+
+				<?php if ( ! empty( $map['rows'] ) ) : ?>
+					<table>
+						<?php foreach ( $map['rows'] as $vanstr_row ) : ?>
+							<?php $vanstr_universal = $universal->replaces( $vanstr_row['carrier'] ); ?>
+							<tr data-direct="<?php echo 'direct' === $vanstr_row['kind'] ? '1' : '0'; ?>">
+								<td class="vanstr-linkmap__name"><?php echo esc_html( $vanstr_row['name'] ); ?></td>
+								<td class="vanstr-linkmap__kind"><?php echo esc_html( $this->link_kind_label( $vanstr_row['kind'] ) ); ?></td>
+								<td>
+									<div class="vanstr-linkmap__own" <?php echo $vanstr_universal ? 'hidden' : ''; ?>>
+										<?php if ( '' === $vanstr_row['own'] ) : ?>
+											<span class="vanstr-pill vanstr-pill--none"><?php esc_html_e( 'No link', 'vanquish-shipping-tracking-for-woocommerce' ); ?></span>
+										<?php else : ?>
+											<span class="vanstr-pill vanstr-pill--own"><?php echo esc_html( 'direct' === $vanstr_row['kind'] ? __( 'Carrier\'s page', 'vanquish-shipping-tracking-for-woocommerce' ) : __( 'Carrier\'s page, generic', 'vanquish-shipping-tracking-for-woocommerce' ) ); ?></span>
+											<code><?php echo esc_html( $vanstr_row['own'] ); ?></code>
+										<?php endif; ?>
+									</div>
+									<?php foreach ( $services as $vanstr_key => $vanstr_service ) : ?>
+										<div class="vanstr-linkmap__uni" data-service="<?php echo esc_attr( $vanstr_key ); ?>" <?php echo ( $vanstr_universal && $vanstr_key === $service ) ? '' : 'hidden'; ?>>
+											<span class="vanstr-pill vanstr-pill--uni"><?php echo esc_html( $vanstr_service['name'] ); ?></span>
+											<code><?php echo esc_html( $map['samples'][ $vanstr_key ] ); ?></code>
+										</div>
+									<?php endforeach; ?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</table>
+				<?php endif; ?>
+
+				<p class="vanstr-linkmap__sum">
+					<?php if ( $map['more'] > 0 ) : ?>
+						<?php
+						/* translators: %d: number of carriers not listed in the table. */
+						echo esc_html( sprintf( __( 'And %d more of your carriers, by the same rule.', 'vanquish-shipping-tracking-for-woocommerce' ), $map['more'] ) );
+						?>
+						<br />
+					<?php endif; ?>
+
+					<span data-mode="<?php echo esc_attr( UniversalTracker::MODE_CARRIER ); ?>" <?php echo UniversalTracker::MODE_CARRIER === $mode ? '' : 'hidden'; ?>>
+						<?php
+						/* translators: 1: number of carriers with a direct link, 2: total number of carriers. */
+						echo esc_html( sprintf( __( 'Carriers whose link opens the parcel directly: %1$d of %2$d.', 'vanquish-shipping-tracking-for-woocommerce' ), $map['direct'], $map['total'] ) );
+						?>
+					</span>
+
+					<?php foreach ( array( UniversalTracker::MODE_FALLBACK, UniversalTracker::MODE_ALWAYS ) as $vanstr_mode ) : ?>
+						<?php foreach ( $services as $vanstr_key => $vanstr_service ) : ?>
+							<span data-mode="<?php echo esc_attr( $vanstr_mode ); ?>" data-service="<?php echo esc_attr( $vanstr_key ); ?>" <?php echo ( $vanstr_mode === $mode && $vanstr_key === $service ) ? '' : 'hidden'; ?>>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: 1: name of the universal tracking service (17TRACK, Track123), 2: number of carriers, 3: total number of carriers. */
+										__( 'Carriers whose link will open %1$s: %2$d of %3$d.', 'vanquish-shipping-tracking-for-woocommerce' ),
+										$vanstr_service['name'],
+										UniversalTracker::MODE_ALWAYS === $vanstr_mode ? $map['total'] : $map['total'] - $map['direct'],
+										$map['total']
+									)
+								);
+								?>
+							</span>
+						<?php endforeach; ?>
+					<?php endforeach; ?>
+
+					<?php if ( ! $map['chosen'] ) : ?>
+						<?php esc_html_e( 'You have not picked your carriers yet, so this counts the whole catalogue.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
+					<?php endif; ?>
+				</p>
+			</div>
+
+			<p class="description"><?php esc_html_e( 'Applies to every tracking link: the order page, the emails, the "Track shipment" button and the admin. The carrier name and logo stay as they are.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
+			<p class="description vanstr-linkopt__lang"><?php esc_html_e( 'The universal page opens in your customer\'s language when the service offers it, in English otherwise. The updates written by the carrier stay in the carrier\'s language.', 'vanquish-shipping-tracking-for-woocommerce' ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * What the "where the link goes" table shows.
+	 *
+	 * The carriers are the ones the merchant enabled. A merchant who never
+	 * picked any has all of the catalogue enabled, and 1,600 rows explain
+	 * nothing: there the table is left out and only the counts are given.
+	 *
+	 * @return array {
+	 *     @type bool  $chosen  Whether the merchant picked their carriers.
+	 *     @type int   $total   Carriers counted.
+	 *     @type int   $direct  How many of them link straight to the parcel.
+	 *     @type array $rows    First carriers: name, kind (direct|generic|none), own (sample address), carrier.
+	 *     @type int   $more    Carriers counted but not listed.
+	 *     @type array $samples Sample address of each universal service, keyed by service id.
+	 * }
+	 */
+	public function link_map() {
+		$carriers  = new Carriers();
+		$universal = new UniversalTracker();
+		$enabled   = $carriers->get_enabled();
+		$chosen    = count( $enabled ) < count( $carriers->get_all() );
+		$direct    = 0;
+		$rows      = array();
+
+		foreach ( $enabled as $slug => $carrier ) {
+			$url  = isset( $carrier['tracking_url'] ) ? (string) $carrier['tracking_url'] : '';
+			$kind = Carriers::has_direct_link( $url ) ? 'direct' : ( '' === $url ? 'none' : 'generic' );
+
+			if ( 'direct' === $kind ) {
+				++$direct;
+			}
+
+			if ( $chosen && count( $rows ) < self::LINK_MAP_ROWS ) {
+				$rows[] = array(
+					'name'    => isset( $carrier['name'] ) ? (string) $carrier['name'] : (string) $slug,
+					'kind'    => $kind,
+					'own'     => $carriers->get_tracking_url( $slug, self::SAMPLE_NUMBER ),
+					'carrier' => $carrier,
+				);
+			}
+		}
+
+		$samples = array();
+		foreach ( array_keys( UniversalTracker::services() ) as $service ) {
+			$samples[ $service ] = $universal->get_url( self::SAMPLE_NUMBER, null, $service );
+		}
+
+		return array(
+			'chosen'  => $chosen,
+			'total'   => count( $enabled ),
+			'direct'  => $direct,
+			'rows'    => $rows,
+			'more'    => $chosen ? count( $enabled ) - count( $rows ) : 0,
+			'samples' => $samples,
+		);
+	}
+
+	/**
+	 * The words for a kind of carrier link.
+	 *
+	 * @param string $kind direct, generic or none.
+	 * @return string
+	 */
+	private function link_kind_label( $kind ) {
+		if ( 'direct' === $kind ) {
+			return __( 'direct link', 'vanquish-shipping-tracking-for-woocommerce' );
+		}
+
+		return 'none' === $kind
+			? __( 'no link at all', 'vanquish-shipping-tracking-for-woocommerce' )
+			: __( 'no direct link', 'vanquish-shipping-tracking-for-woocommerce' );
+	}
+
+	/**
 	 * Handle the "reset settings" submission.
 	 *
 	 * Guarded three ways, because it is destructive and cannot be undone: its own
@@ -348,6 +593,19 @@ class SettingsPage {
 		// off behind the merchant's back (an absent checkbox reads as "off").
 		if ( isset( $input['vanstr_held_digest_shown'] ) ) {
 			$values['held_digest'] = isset( $input['vanstr_held_digest'] );
+		}
+
+		// The tracking link is read only when its radio was on the form: an
+		// absent field must never move every customer link back to the default.
+		if ( isset( $input['vanstr_tracking_link_mode'] ) ) {
+			$link_mode    = sanitize_key( $input['vanstr_tracking_link_mode'] );
+			$link_service = isset( $input['vanstr_tracking_link_service'] ) ? sanitize_key( $input['vanstr_tracking_link_service'] ) : '';
+			$services     = UniversalTracker::services();
+
+			$values['tracking_link_mode'] = in_array( $link_mode, UniversalTracker::modes(), true ) ? $link_mode : UniversalTracker::MODE_CARRIER;
+
+			// An unknown service is not stored: the first of the list is then used.
+			$values['tracking_link_service'] = isset( $services[ $link_service ] ) ? $link_service : '';
 		}
 
 		( new Settings() )->save( $values );

@@ -1,11 +1,11 @@
-=== Vanquish Shipping Tracking for WooCommerce ===
+=== Vanquish Shipping Tracking – Order Tracking & Carrier Links for WooCommerce ===
 Contributors: vanquish83, freemius
 Tags: dispatch date, carrier tracking link, parcel tracking, shipment tracking, custom carrier
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,11 +42,14 @@ The free version sends your customer to the carrier's website. Premium brings th
 
 It runs on your own AfterShip, TrackingMore or track123 account: you bring the API key, requests go straight from your store to the service.
 
+No account with a tracking service? The **17TRACK widget** shows the steps of the parcel on the same page with nothing to set up, in 17TRACK's own box.
+
 = Free features =
 
 **Carriers**
 
 * **1,600+ predefined carriers worldwide**, most of them with their logo, each linking to its own tracking page. For about 400 of them the link opens the parcel directly, with the tracking number already filled in.
+* **A universal tracking page for the others** — optionally, the carriers that have no direct link (or all of them) open Track123 or 17TRACK with the tracking number already filled in. These are free pages of other companies, with their own brand and ads.
 * **Only the carriers you use** — pick them from a searchable grid showing each carrier's logo, country and a "Direct link" mark, so the order screen offers three carriers instead of 1,600.
 * **A default carrier**, optionally, preselected on orders that have no tracking yet.
 * **Your own carriers** — a local courier, your own deliveries — with a tracking URL template that takes the tracking code, the postcode and the country.
@@ -59,7 +62,7 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 
 **Messages**
 
-* **Two fully editable messages**, one for the order page and one for the emails, with a visual editor and a **live preview** beside it: a sample shipment on your own carrier, in your WooCommerce email colours, with one parcel or two, at desktop or phone width, and the plain-text version one click away.
+* **Two fully editable messages**, one for the order page and one for the emails, with a visual editor and a **live preview** beside it, in your WooCommerce email colours, with one parcel or two, at desktop or phone width.
 * **Placeholders you insert with a click**: the carrier's logo and name, the tracking number and link, the "Track shipment" button, the order number, the order page and the dispatch date.
 * **Three ready-made messages to start from**: one click fills the editor, and from there the text is yours to change.
 * **A box of its own in the emails**: the tracking sits in a bordered block, set apart from the order details around it.
@@ -76,35 +79,40 @@ It runs on your own AfterShip, TrackingMore or track123 account: you bring the A
 
 **Works with your shipping tools**
 
-* **A REST API compatible with WooCommerce Shipment Tracking** — shipping services, label tools and ERPs built to send tracking to the official WooCommerce Shipment Tracking extension send it to this plugin just the same, with nothing to set up: the tracking appears on the order, in the emails and on your customer's order page. Active whenever neither that extension nor Advanced Shipment Tracking is installed.
+* **A REST API compatible with WooCommerce Shipment Tracking** — shipping services, label tools and ERPs built to send tracking to the official WooCommerce Shipment Tracking extension send it to this plugin just the same, with nothing to set up. Active whenever neither that extension nor Advanced Shipment Tracking is installed.
 * **ShipStation** — the tracking ShipStation for WooCommerce reports when it ships an order is added automatically, and ShipStation's own tracking note is kept private, so your customer is not told twice.
 * **One tracking per order in the free version** — when a service sends a second one for the same order, it is kept on the order, never lost, and you are told: on the order itself, in the admin, and in a summary email at most once a day, which you can turn off.
 
 **For developers and for switching plugins**
 
 * **`vanstr_set_tracking()`**, a documented function for attaching tracking from your own code when your warehouse software or carrier plugin books the parcel.
-* **Migration from WooCommerce Shipment Tracking** — each order's tracking is brought over the first time the order is shown, and the extension's own data is left in place.
 * **Automatic migration** of your settings and each order's tracking from the legacy "WooCommerce Shipping Tracking" (CodeCanyon) plugin.
 
 = Premium features =
 
 * **In-site shipping timeline** — show the live shipment status (picked up, in transit, out for delivery, delivered…) as a timeline on the order page, drawn by your own site rather than embedded from the provider. Bring your own API key from AfterShip, TrackingMore or track123; requests go straight from your site to the service you chose. Includes a one-click connection test.
-* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves. On the order screen each parcel folds into a row you open with a click, its products are ticked from a list that shows which parcel already has them, and the box tells you when a product is in no parcel.
+* **Tracking without an account** — as an alternative to the timeline, the 17TRACK widget shows the steps of each parcel on the order page with no account and no API key. It is 17TRACK's own widget, with its logo and an advertising banner that cannot be removed, and it does not feed the status emails, the alerts or the orders list.
+* **Multiple shipments per order** — each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves. On the order screen each parcel folds into a row you open with a click, and the box tells you when a product is in no parcel.
 * **PayPal tracking** — with WooCommerce PayPal Payments, the tracking of each order paid through it is added to the PayPal transaction, whether you type it in, import it or a shipping service sends it. PayPal takes the tracking into account when releasing held payments and settling "item not received" disputes.
 * **Per-product tracking** — when a shipment is tied to specific products, its tracking link is shown next to those products on the order page and in the emails (can be turned off).
 * **Shipping estimates for products** — show an estimated shipping (dispatch) date on the product page, cart, checkout, order and emails, computed from rules you set per product, category or tag (shipping days, cut-off hour, processing days, holidays, optional date range), with a configurable out-of-stock text.
 * **Delivery estimates for shipping methods** — attach a "3–5 days" style estimate to each shipping method, shown with the method in the cart and at checkout. Works in both the block and the classic checkout.
 * **Requested delivery date** — let customers pick a preferred delivery date (and an optional merchant-defined time slot) at checkout, within the window you configure (lead time, latest date, excluded weekdays and dates). Works in both the block and the classic checkout; editable from the admin order screen.
-* **CSV import** — drag and drop a CSV of tracking codes (one row per shipment, separator detected on its own) and say how its dates are written, so 07/09 is never read the wrong way round; a progress bar follows the import. An optional scheduled import fetches a CSV from a URL you configure.
+* **CSV import** — drag and drop a CSV of tracking codes (one row per shipment, separator detected on its own) and say how its dates are written, so 07/09 is never read the wrong way round. An optional scheduled import fetches a CSV from a URL you configure.
 * **Quick assign** — fill in tracking for many orders from a single screen: set the carrier, the date and the customer email once for the whole batch, scan or type each number and press Enter for the next row, and see on every row whether it is ready, incomplete or untouched before you save. With filters and an optional status change after saving.
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
-* **Automatic shipment monitoring** — check your tracked shipments on a schedule and act on what changes. Tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment, delivered parcels are never polled again, and a "check now" button runs a pass immediately. What the carrier reports also shows in the orders list (in transit, out for delivery, delivered, exception), each order is summed up as shipped, partially shipped or delivered, and a note is added when its last parcel arrives.
+* **Automatic shipment monitoring** — check your tracked shipments on a schedule: tell customers when their parcel is out for delivery, ready for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment. What the carrier reports also shows in the orders list (in transit, out for delivery, delivered, exception), with each order summed up as shipped, partially shipped or delivered.
 
 Carrier names and logos are trademarks of their respective owners, shown only to identify each carrier. The logos ship with the plugin: displaying them never contacts any external server.
 
 == External services ==
 
-**The free version does not send any data to external services.** It only builds direct links to the carriers' own tracking pages, which the customer opens in their browser.
+**The free version does not send any data to external services.** It only builds links, which the customer opens in their own browser: by default, links to the carriers' own tracking pages.
+
+If you choose so under **Shipping Tracking → Settings → Tracking link** (off by default), those links open a universal tracking page instead, with the tracking number in the address. Your site still sends nothing: the customer opens the page by clicking the link. These are free services of other companies, subject to their own terms:
+
+* Track123 — [https://www.track123.com/](https://www.track123.com/) ([terms](https://www.track123.com/en/termsOfService), [privacy](https://www.track123.com/privacy))
+* 17TRACK — [https://www.17track.net/](https://www.17track.net/) ([privacy](https://www.17track.net/en/about/privacy), [copyright notice](https://www.17track.net/en/about/copyright))
 
 The **premium version** can connect to external services. All of them are configured and controlled entirely by you:
 
@@ -112,8 +120,9 @@ The **premium version** can connect to external services. All of them are config
    * AfterShip — [https://www.aftership.com/](https://www.aftership.com/) ([terms](https://www.aftership.com/legal/terms-of-service), [privacy](https://www.aftership.com/legal/privacy))
    * TrackingMore, operated by CWILL — [https://www.trackingmore.com/](https://www.trackingmore.com/) ([terms](https://www.cwill.com/terms-of-service/), [privacy](https://www.cwill.com/privacy-policy/))
    * track123 — [https://www.track123.com/](https://www.track123.com/) ([terms](https://www.track123.com/en/termsOfService), [privacy](https://www.track123.com/privacy))
-2. **Scheduled CSV import.** If you enable the scheduled bulk import, the plugin periodically downloads a CSV file from the URL that you configure (typically a feed published by your own warehouse or fulfilment service). No data is sent to that URL; the file is only fetched.
-3. **PayPal.** When WooCommerce PayPal Payments is active, the tracking number and carrier name of each order paid through it are passed to that plugin, which adds them to the order's PayPal transaction with your own PayPal account. Nothing is sent for orders paid any other way. PayPal — [https://www.paypal.com/](https://www.paypal.com/) ([terms](https://www.paypal.com/us/legalhub/paypal/useragreement-full), [privacy](https://www.paypal.com/us/legalhub/paypal/privacy-full))
+2. **17TRACK widget.** If you choose the 17TRACK widget instead of a provider, the order page and the tracking form load 17TRACK's script in your customer's browser, which shows each parcel in a frame served by 17TRACK. The browser sends 17TRACK the tracking number, the address of your site and, as with any embedded content, its IP address. Nothing is loaded until you select the widget. 17TRACK's privacy policy is linked above.
+3. **Scheduled CSV import.** If you enable the scheduled bulk import, the plugin periodically downloads a CSV file from the URL that you configure (typically a feed published by your own warehouse or fulfilment service). No data is sent to that URL; the file is only fetched.
+4. **PayPal.** When WooCommerce PayPal Payments is active, the tracking number and carrier name of each order paid through it are passed to that plugin, which adds them to the order's PayPal transaction with your own PayPal account. Nothing is sent for orders paid any other way. PayPal — [https://www.paypal.com/](https://www.paypal.com/) ([terms](https://www.paypal.com/us/legalhub/paypal/useragreement-full), [privacy](https://www.paypal.com/us/legalhub/paypal/privacy-full))
 
 = More WooCommerce plugins by Vanquish =
 
@@ -142,9 +151,19 @@ In the WooCommerce order emails — before or after the order table, as you pref
 
 Yes, in the free version. Under **Shipping Tracking → Shipping companies → Custom companies**, give it a name and a tracking URL template: `%s` becomes the tracking number, and `%post_code` and `%country_code` the order's postcode and country. Leave the URL empty for a carrier with no online tracking, such as your own deliveries: the "Track shipment" button is then left out.
 
+= The link of my carrier opens a generic page, not the parcel. Can I change that? =
+
+Yes. Most carriers of the list only have a generic tracking page, where your customer has to type the number again. Under **Shipping Tracking → Settings → Tracking link** you can send the link to a universal tracking page instead — Track123 or 17TRACK — which finds the carrier from the number and opens the parcel. Use it only for the carriers that have no direct link, so the others keep their own page, or for all of them; a table on the same screen shows where the link of each of your carriers will go. Your own custom carriers always keep the link you wrote for them.
+
+Good to know before you turn it on: these are free pages of other companies, so they show their own brand and ads. They open in your customer's language when they offer it, in English otherwise, and the updates written by the carrier stay in the carrier's language.
+
 = Can I add more than one tracking number to an order? =
 
 In the premium version, yes: an order can have several shipments, each with its own carrier, tracking number, dispatch date, note and the products it contains, and each is shown to the customer with its own link. The free version has one shipment per order; a second tracking sent by a shipping service is kept on the order and shown to your customer as soon as you switch to premium.
+
+= Can I try the plugin before buying Premium? =
+
+Yes, and it is the best way to start. The free version on WordPress.org is the same plugin with fewer features: install it on your own site, with your own theme, and check that the tracking fits your order emails and your order pages before upgrading. Premium adds features on top of it, on the same foundations.
 
 = Does it work with ShipStation and other shipping services? =
 
@@ -164,7 +183,7 @@ In the premium version, under **Shipping Tracking → Bulk tracking**. Drop in a
 
 = Does it work without a third-party account? =
 
-Yes. The free version links to the carriers' tracking pages and needs no external account or API key. In the premium version, the in-site timeline is the only feature that uses a tracking service — with your own API key.
+Yes. The free version links to the carriers' tracking pages — or, if you choose so, to a universal tracking page (Track123 or 17TRACK) — and needs no external account or API key. In the premium version, the shipment status on the order page is the only feature that uses a tracking service: with your own API key, or through the 17TRACK widget, which needs no account.
 
 = Can customers look up their own tracking? =
 
@@ -227,8 +246,15 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 9. Premium: estimated shipping dates and per-method delivery estimates in the classic checkout.
 10. Premium: the same estimates in the WooCommerce block checkout.
 11. Premium: Quick assign — set the carrier, the date and the customer email once, scan or type the tracking numbers, and see which orders are ready before you save.
+12. Send the tracking link to a universal tracking page — Track123 or 17TRACK — for the carriers that have no direct link, or for all of them; the table shows where the link of each of your carriers goes.
+13. Premium: the shipment status on your customer's order page with no account, through the 17TRACK widget.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: a universal tracking page for the carriers that have no direct link. Under Shipping Tracking → Settings → Tracking link, the links of the carriers that only have a generic page — or of every carrier — can open Track123 or 17TRACK with the tracking number already filled in, in your customer's language. It is off until you choose it, so nothing changes on its own. Your own custom carriers always keep the link you wrote, and a table shows where the link of each of your carriers will go. These are free pages of other companies, with their own brand and, on some pages, ads.
+* New (premium): the shipment status without an account. Instead of a provider with an API key you can choose the 17TRACK widget, which shows the steps of each parcel on your customer's order page with nothing to set up. It is 17TRACK's own widget, so it carries its logo, an invitation to its app and an advertising banner; and since the status stays inside it, it does not feed the status emails, the alerts or the statuses of the orders list.
+* Changed (premium): in Settings, "Tracking provider" is now "Where the status comes from", and the switch under it reads "Show the shipment status to your customers": it has always been about the order page and the tracking form, never the emails.
 
 = 1.4.0 =
 * New: a redesigned Tracking column in the orders list. One compact box per order with two lines per shipment — status and carrier, tracking number and dispatch date — at a fixed width, so it no longer squeezes the other columns; long numbers are shortened and shown in full on hover. The line on top appears only when it adds something ("1 of 2 parcels delivered"), and orders without tracking say "No tracking yet · Add tracking".

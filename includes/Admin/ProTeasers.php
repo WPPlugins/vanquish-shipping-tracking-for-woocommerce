@@ -150,7 +150,7 @@ class ProTeasers {
 	public function render_settings_cards() {
 		ProTeaser::card(
 			__( 'Shipping timeline', 'vanquish-shipping-tracking-for-woocommerce' ),
-			__( 'Show the live shipment status (picked up, in transit, out for delivery, delivered) as a timeline on the order page and in emails, rendered by your own site. Bring your own API key from AfterShip, TrackingMore or track123.', 'vanquish-shipping-tracking-for-woocommerce' )
+			__( 'Show the live shipment status (picked up, in transit, out for delivery, delivered) as a timeline on the order page and in emails, rendered by your own site. Bring your own API key from AfterShip, TrackingMore or track123 — or, with no account at all, show the steps of the parcel through the 17TRACK widget.', 'vanquish-shipping-tracking-for-woocommerce' )
 		);
 
 		ProTeaser::card(

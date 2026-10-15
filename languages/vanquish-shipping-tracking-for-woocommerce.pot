@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-12 16:30+0200\n"
+"POT-Creation-Date: 2026-10-13 14:01+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -76,7 +76,7 @@ msgstr ""
 msgid "Carriers"
 msgstr ""
 
-#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:105
+#: includes/Admin/CompaniesPage.php:113 includes/Admin/SettingsPage.php:125
 msgid "Settings saved."
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Add extra shipments inline, without leaving the screen."
 msgstr ""
 
-#: includes/Admin/ProTeasers.php:152 includes/Premium/PremiumSettings.php:167
+#: includes/Admin/ProTeasers.php:152 includes/Premium/PremiumSettings.php:243
 msgid "Shipping timeline"
 msgstr ""
 
@@ -752,7 +752,9 @@ msgstr ""
 msgid ""
 "Show the live shipment status (picked up, in transit, out for delivery, "
 "delivered) as a timeline on the order page and in emails, rendered by your "
-"own site. Bring your own API key from AfterShip, TrackingMore or track123."
+"own site. Bring your own API key from AfterShip, TrackingMore or track123 — "
+"or, with no account at all, show the steps of the parcel through the 17TRACK "
+"widget."
 msgstr ""
 
 #: includes/Admin/ProTeasers.php:157
@@ -777,50 +779,54 @@ msgid ""
 "per-shipment toggle so you decide when it goes out."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:102
+#: includes/Admin/SettingsPage.php:122
 msgid "Shipping Tracking — Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/SettingsPage.php:129
 msgid "Settings reset. The tracking on your orders was left untouched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:113
+#: includes/Admin/SettingsPage.php:133
 msgid "Nothing was reset: tick the confirmation box first."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:120
+#: includes/Admin/SettingsPage.php:140
 #: includes/Premium/DeliveryDate/Page.php:102
 msgid "General"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:123
+#: includes/Admin/SettingsPage.php:143
 msgid "Show tracking on statuses"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:126
+#: includes/Admin/SettingsPage.php:146
 msgid ""
 "Show the tracking info only when the order has one of these statuses. Leave "
 "them all off to always show it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:137
+#: includes/Admin/SettingsPage.php:157
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:139
+#: includes/Admin/SettingsPage.php:159
 msgid "Add the tracking info to WooCommerce order emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:144
+#: includes/Admin/SettingsPage.php:164 includes/Admin/SettingsPage.php:306
+msgid "Tracking link"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:171
 msgid "Order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:146
+#: includes/Admin/SettingsPage.php:173
 msgid "Tick \"Mark this order as completed\" by default on the order screen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:148
+#: includes/Admin/SettingsPage.php:175
 msgid ""
 "For warehouses that complete an order as soon as the tracking is entered: "
 "with this on, typing the tracking number and pressing Update is enough. "
@@ -828,56 +834,56 @@ msgid ""
 "there on the order itself either way."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:152
+#: includes/Admin/SettingsPage.php:179
 msgid "Start the dispatch date on today's date"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:155
+#: includes/Admin/SettingsPage.php:182
 msgid ""
 "Only on orders that have no dispatch date yet, and only in the box: nothing "
 "is written to the order until you press Update. Turn it on if you enter the "
 "tracking on the day you ship."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:162
+#: includes/Admin/SettingsPage.php:189
 msgid "Trackings from shipping services"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:165
+#: includes/Admin/SettingsPage.php:192
 msgid "Email me a daily summary of the trackings my customers cannot see"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:167
+#: includes/Admin/SettingsPage.php:194
 msgid ""
 "When a shipping service sends a second tracking for an order, the free "
 "version keeps it on the order but shows your customer only the first one. "
 "The summary lists those orders, at most once a day, and only when it happens."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:174
+#: includes/Admin/SettingsPage.php:201
 msgid "Position in emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:181
+#: includes/Admin/SettingsPage.php:208
 msgid ""
 "Where the tracking appears inside the order emails. Before the table puts it "
 "at the top, which is usually what a customer is looking for in a shipping "
 "email."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:186
+#: includes/Admin/SettingsPage.php:213
 msgid "Position on the order page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:220
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:219 includes/Admin/SettingsPage.php:238
+#: includes/Admin/SettingsPage.php:246 includes/Admin/SettingsPage.php:265
 msgid "Reset settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:222
+#: includes/Admin/SettingsPage.php:249
 msgid ""
 "Deletes every setting of this plugin and returns it to its defaults: general "
 "options, message templates, custom carriers, enabled carriers, and — with "
@@ -885,18 +891,129 @@ msgid ""
 "options and import settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:226
+#: includes/Admin/SettingsPage.php:253
 msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:227
+#: includes/Admin/SettingsPage.php:254
 msgid ""
 "Carriers, tracking numbers and dispatch dates stay on every order, exactly "
 "as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:233
+#: includes/Admin/SettingsPage.php:260
 msgid "Yes, delete all the settings of this plugin."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:291
+msgid "The carrier's own page"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:292
+msgid ""
+"The link opens the tracking page of the carrier. For carriers with no direct "
+"link the customer lands on a generic page and types the number again."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:295
+msgid "A universal tracking page, when the carrier has no direct link"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:296
+msgid ""
+"Carriers that open the parcel directly keep their own page. The others open "
+"a universal tracker with the number already filled in."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:299
+msgid "Always a universal tracking page"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:300
+msgid "Every carrier of the catalogue opens the universal tracker."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:314
+msgid "recommended"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:324
+msgid "Universal tracker"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:330
+msgid ""
+"A free service of another company, with its own brand and, on some pages, "
+"ads. Track123 has the plainer page; 17TRACK knows more carriers. Your own "
+"custom companies always keep the link you gave them."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:338
+msgid "Where the link goes, for the carriers you enabled"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:339
+msgid "Where the link goes"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:354
+msgid "No link"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:356
+msgid "Carrier's page"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:356
+msgid "Carrier's page, generic"
+msgstr ""
+
+#. translators: %d: number of carriers not listed in the table.
+#: includes/Admin/SettingsPage.php:376
+#, php-format
+msgid "And %d more of your carriers, by the same rule."
+msgstr ""
+
+#. translators: 1: number of carriers with a direct link, 2: total number of carriers.
+#: includes/Admin/SettingsPage.php:384
+#, php-format
+msgid "Carriers whose link opens the parcel directly: %1$d of %2$d."
+msgstr ""
+
+#. translators: 1: name of the universal tracking service (17TRACK, Track123), 2: number of carriers, 3: total number of carriers.
+#: includes/Admin/SettingsPage.php:395
+#, php-format
+msgid "Carriers whose link will open %1$s: %2$d of %3$d."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:407
+msgid ""
+"You have not picked your carriers yet, so this counts the whole catalogue."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:412
+msgid ""
+"Applies to every tracking link: the order page, the emails, the \"Track "
+"shipment\" button and the admin. The carrier name and logo stay as they are."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:413
+msgid ""
+"The universal page opens in your customer's language when the service offers "
+"it, in English otherwise. The updates written by the carrier stay in the "
+"carrier's language."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:483
+msgid "direct link"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:487
+msgid "no link at all"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:488
+msgid "no direct link"
 msgstr ""
 
 #. translators: a date pattern. Translate the letters (D day, M month, Y year) if your language uses others, but keep their order.
@@ -1457,7 +1574,7 @@ msgid "CSV URL"
 msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:226
-#: includes/Premium/Monitor/Loader.php:107
+#: includes/Premium/Monitor/Loader.php:108
 msgid "How often"
 msgstr ""
 
@@ -1495,7 +1612,7 @@ msgstr ""
 
 #: includes/Premium/BulkImport/BulkImportPage.php:327
 #: includes/Premium/BulkImport/BulkImportPage.php:391
-#: includes/Premium/PremiumSettings.php:292 includes/Premium/Timeline.php:160
+#: includes/Premium/PremiumSettings.php:416 includes/Premium/Timeline.php:160
 msgid "Not allowed."
 msgstr ""
 
@@ -1981,7 +2098,7 @@ msgid "spanning"
 msgstr ""
 
 #: includes/Premium/Estimator/RulesPage.php:366
-#: includes/Premium/Monitor/Loader.php:174
+#: includes/Premium/Monitor/Loader.php:175
 msgid "days"
 msgstr ""
 
@@ -2082,26 +2199,26 @@ msgstr ""
 msgid "Example: %s"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:86
+#: includes/Premium/Monitor/Loader.php:87
 msgid "Shipment monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:88
+#: includes/Premium/Monitor/Loader.php:89
 msgid ""
 "Check your tracked shipments on a schedule and act on what changes: tell "
 "customers when their parcel is about to arrive, and tell yourself when one "
 "is in trouble. Requires a tracking provider with an API key."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:93
+#: includes/Premium/Monitor/Loader.php:94
 msgid "Monitoring"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:99
+#: includes/Premium/Monitor/Loader.php:100
 msgid "Check tracked shipments automatically"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:102
+#: includes/Premium/Monitor/Loader.php:103
 msgid ""
 "Your provider counts each tracking number once, when it is first sent to "
 "them (by the timeline or by the first check): checking it again costs "
@@ -2109,84 +2226,91 @@ msgid ""
 "orders list. Delivered parcels are never checked again."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:118
+#: includes/Premium/Monitor/Loader.php:119
 msgid "Tell the customer when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:133
+#: includes/Premium/Monitor/Loader.php:134
 msgid ""
 "Wording and branding are in WooCommerce → Settings → Emails → \"Shipment "
 "status update\". Each status is announced once per shipment, never twice."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:139
+#: includes/Premium/Monitor/Loader.php:140
 msgid "Tell me when"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:147
+#: includes/Premium/Monitor/Loader.php:148
 msgid "A shipment reports a problem or a failed delivery"
 msgstr ""
 
 #. translators: %s: number input for the days without movement.
-#: includes/Premium/Monitor/Loader.php:159
+#: includes/Premium/Monitor/Loader.php:160
 #, php-format
 msgid "A shipment has not moved for %s days"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:165
+#: includes/Premium/Monitor/Loader.php:166
 msgid ""
 "Sent to you, not to the customer. The recipient is set in WooCommerce → "
 "Settings → Emails → \"Shipment needs attention (admin)\"."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:171
+#: includes/Premium/Monitor/Loader.php:172
 msgid "Stop watching after"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:175
+#: includes/Premium/Monitor/Loader.php:176
 msgid ""
 "Orders older than this are left alone, so a parcel that never reported "
 "delivery is not checked forever."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:180
+#: includes/Premium/Monitor/Loader.php:181
 msgid "Check now"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:183
+#: includes/Premium/Monitor/Loader.php:184
 msgid "Save and check now"
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:189
+#: includes/Premium/Monitor/Loader.php:190
 msgid ""
 "Monitoring is off: tick \"Check tracked shipments automatically\" above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:190
+#: includes/Premium/Monitor/Loader.php:191
 msgid ""
 "No tracking provider configured. Choose one and save its API key in the "
 "Shipping timeline section above."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:191
+#: includes/Premium/Monitor/Loader.php:192
 msgid ""
 "No orders to check: none within the age limit have a tracking number, or "
 "they are all cancelled or refunded."
 msgstr ""
 
+#: includes/Premium/Monitor/Loader.php:196
+msgid ""
+"Nothing to check: with the 17TRACK widget the status is shown to your "
+"customer and never reaches your site. Monitoring needs a service with an API "
+"key, chosen in the Shipping timeline section above."
+msgstr ""
+
 #. translators: 1: shipments polled, 2: shipments recorded for the first time, 3: shipments whose status changed, 4: shipments skipped.
-#: includes/Premium/Monitor/Loader.php:204
+#: includes/Premium/Monitor/Loader.php:210
 #, php-format
 msgid "Checked %1$d — first seen %2$d, changed %3$d, skipped %4$d."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:212
+#: includes/Premium/Monitor/Loader.php:218
 msgid ""
 "No emails are selected, so nothing was announced: the statuses only show in "
 "the orders list."
 msgstr ""
 
-#: includes/Premium/Monitor/Loader.php:218
+#: includes/Premium/Monitor/Loader.php:224
 msgid ""
 "Runs one pass immediately instead of waiting for the schedule. \"Skipped\" "
 "counts shipments already delivered, which are never polled again."
@@ -2289,48 +2413,132 @@ msgstr ""
 msgid "Tracking sent to PayPal: %1$s (%2$s)."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:151
+#: includes/Premium/PremiumSettings.php:122
+msgid "Compact"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:123
+msgid "Standard"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:124
+msgid "Tall"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:219
 msgid "Testing…"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:152
+#: includes/Premium/PremiumSettings.php:220
 msgid "Enter and save the API key first."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:169
+#: includes/Premium/PremiumSettings.php:245
 msgid ""
-"Show the shipment status as a timeline on your site. Choose a tracking "
-"service and enter your own API key — the requests go straight from your site "
-"to that service."
+"Show the shipment status on your site, on the order page of your customer."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:174
-msgid "Tracking provider"
+#: includes/Premium/PremiumSettings.php:250
+msgid "Where the status comes from"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:177
+#: includes/Premium/PremiumSettings.php:253
 msgid "— Disabled —"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:188
+#: includes/Premium/PremiumSettings.php:254
+msgid "With your own account (API key)"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:261
+msgid "Without an account"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:262
+msgid "17TRACK widget"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:267
+msgid ""
+"Enter your own API key: the requests go straight from your site to that "
+"service. The timeline is drawn by your store, in your theme, with no logos "
+"and no ads, and the same data feeds the statuses of the orders list, the "
+"emails and the alerts."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:272
+msgid ""
+"No account and no API key: when the order page opens, your customer's "
+"browser loads the tracking of each parcel straight from 17TRACK. It is "
+"17TRACK's own widget, so it shows its logo, an invitation to its app and an "
+"advertising banner, and these cannot be removed."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:275
+msgid ""
+"The steps of the parcel on the order page, for every carrier 17TRACK knows, "
+"found from the number alone."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:276
+msgid "Nothing to pay and nothing to set up."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:277
+msgid ""
+"No status in the admin orders list, no \"out for delivery\" or \"delivered\" "
+"emails, no alerts: the status never reaches your site. These need a service "
+"with an API key."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:278
+msgid ""
+"Not in the emails: a widget cannot run there. The emails keep the tracking "
+"link."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:281
+msgid ""
+"Like any embedded content, the widget lets 17TRACK see the tracking number, "
+"the address of your site and the visitor's IP address: worth a line in your "
+"privacy policy."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:288
 msgid "Display"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:190
-msgid "Show the tracking timeline on orders and emails"
+#: includes/Premium/PremiumSettings.php:290
+msgid "Show the shipment status to your customers"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:191
+#: includes/Premium/PremiumSettings.php:291
 msgid ""
-"Turn this off to temporarily hide the timeline without removing your "
-"provider or API key."
+"On the order page and in the tracking form. Turn this off to hide it for a "
+"while without losing what you set here."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:196
+#: includes/Premium/PremiumSettings.php:296
+msgid "Maximum height of the widget"
+msgstr ""
+
+#. translators: 1: name of a size (Compact, Standard, Tall), 2: height in pixels.
+#: includes/Premium/PremiumSettings.php:303
+#, php-format
+msgid "%1$s — %2$d px"
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:308
+msgid ""
+"The widget grows with the steps of the parcel up to this height, then "
+"scrolls inside it. On a phone it takes the full width of the page."
+msgstr ""
+
+#: includes/Premium/PremiumSettings.php:313
 msgid "Events shown"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:199
+#: includes/Premium/PremiumSettings.php:316
 msgid ""
 "How many of the most recent tracking events to show. The older ones are "
 "folded into a \"show earlier updates\" toggle, so a long history stays "
@@ -2338,31 +2546,31 @@ msgid ""
 msgstr ""
 
 #. translators: %s: provider name.
-#: includes/Premium/PremiumSettings.php:210
+#: includes/Premium/PremiumSettings.php:327
 #, php-format
 msgid "%s API key"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:224
+#: includes/Premium/PremiumSettings.php:341
 msgid "Test connection"
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:299
+#: includes/Premium/PremiumSettings.php:423
 msgid "Unknown provider."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:303
+#: includes/Premium/PremiumSettings.php:427
 msgid "No API key saved for this provider yet."
 msgstr ""
 
-#: includes/Premium/PremiumSettings.php:311
+#: includes/Premium/PremiumSettings.php:435
 msgid ""
 "The provider did not answer. Check the API key and that the plan allows API "
 "access."
 msgstr ""
 
 #. translators: %s: provider name.
-#: includes/Premium/PremiumSettings.php:320
+#: includes/Premium/PremiumSettings.php:444
 #, php-format
 msgid "Connected to %s. This is what your customers would see:"
 msgstr ""
@@ -2638,7 +2846,7 @@ msgstr ""
 msgid "Open the suggestion form"
 msgstr ""
 
-#: includes/Premium/Timeline.php:132
+#: includes/Premium/Timeline.php:132 includes/Premium/TrackingWidget.php:106
 msgid "Loading tracking details…"
 msgstr ""
 

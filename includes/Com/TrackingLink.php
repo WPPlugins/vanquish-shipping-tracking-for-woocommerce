@@ -15,6 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Resolves the final tracking URL (and display name) for a stored carrier id,
  * picking the right source: a user-defined custom company first, otherwise a
  * predefined carrier from the bundled list.
+ *
+ * Every tracking link of the plugin is built here (order page, emails, the
+ * "Track shipment" button, the admin), which is what lets one setting send them
+ * to a universal tracking page instead: see UniversalTracker.
  */
 class TrackingLink {
 
@@ -40,12 +44,20 @@ class TrackingLink {
 	private $order_service;
 
 	/**
+	 * Universal tracking page service.
+	 *
+	 * @var UniversalTracker
+	 */
+	private $universal;
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 		$this->carriers      = new Carriers();
 		$this->custom        = new CustomCompanies();
 		$this->order_service = new Order();
+		$this->universal     = new UniversalTracker();
 	}
 
 	/**
@@ -62,6 +74,18 @@ class TrackingLink {
 		$company = $this->custom->get( $carrier_id );
 		if ( null !== $company ) {
 			return $this->custom->build_tracking_url( $company, $tracking_code, $order );
+		}
+
+		// A custom company keeps the link the merchant wrote for it, whatever
+		// the setting: it is returned above, before the universal page is even
+		// considered.
+		if ( $this->universal->replaces( $this->carriers->get( $carrier_id ) ) ) {
+			$url = $this->universal->get_url( $tracking_code, $order );
+
+			// No number, no universal link: what the carrier has is no worse.
+			if ( '' !== $url ) {
+				return $url;
+			}
 		}
 
 		return $this->carriers->get_tracking_url( $carrier_id, $tracking_code, $order );

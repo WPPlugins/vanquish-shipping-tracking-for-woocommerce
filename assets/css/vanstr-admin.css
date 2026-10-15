@@ -1426,3 +1426,241 @@
 		position: static;
 	}
 }
+
+/* Settings > Tracking link: the carrier's page or a universal tracker. */
+.vanstr-linkopt {
+	max-width: 720px;
+}
+
+.vanstr-linkopt [hidden] {
+	display: none !important;
+}
+
+.vanstr-linkchoices {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* WordPress styles ".form-table td fieldset label" as an inline block with
+   its own margin, marked !important: it takes this much to lay the card out. */
+.vanstr-linkchoice,
+.form-table td fieldset label.vanstr-linkchoice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0 !important;
+	padding: 10px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.vanstr-linkchoice:hover {
+	border-color: #8c8f94;
+}
+
+.vanstr-linkchoice.is-on {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	background: #f6fafd;
+}
+
+.vanstr-linkchoice input[type="radio"] {
+	flex: 0 0 auto;
+	margin: 2px 0 0;
+}
+
+.vanstr-linkchoice__text strong {
+	display: block;
+	color: #1d2327;
+}
+
+.vanstr-linkchoice__text > span {
+	color: #50575e;
+}
+
+.vanstr-linkchoice__tag {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #e3f5e6;
+	color: #00660f;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 18px;
+	vertical-align: 1px;
+}
+
+.vanstr-linksvc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin: 12px 0 0;
+}
+
+.vanstr-linksvc .description {
+	flex: 1 1 320px;
+	margin: 0;
+}
+
+.vanstr-linksvc.is-off {
+	opacity: 0.45;
+}
+
+.vanstr-linkmap {
+	margin-top: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.vanstr-linkmap h3 {
+	margin: 0;
+	padding: 8px 12px;
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 4px 4px 0 0;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 13px;
+}
+
+.vanstr-linkmap table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.form-table .vanstr-linkmap td {
+	padding: 7px 12px;
+	border-top: 1px solid #f0f0f1;
+	vertical-align: middle;
+}
+
+.form-table .vanstr-linkmap tr:first-child td {
+	border-top: 0;
+}
+
+.form-table .vanstr-linkmap td.vanstr-linkmap__name {
+	width: 150px;
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.form-table .vanstr-linkmap td.vanstr-linkmap__kind {
+	width: 110px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.vanstr-linkmap code {
+	display: block;
+	margin-top: 2px;
+	padding: 0;
+	background: none;
+	color: #50575e;
+	font-size: 11.5px;
+	word-break: break-all;
+}
+
+.vanstr-pill {
+	display: inline-block;
+	padding: 0 7px;
+	border-radius: 9px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.vanstr-pill--own {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.vanstr-pill--uni {
+	background: #e1eefa;
+	color: #135e96;
+}
+
+.vanstr-pill--none {
+	background: #fbe6e6;
+	color: #a00;
+}
+
+.vanstr-linkmap__sum {
+	margin: 0;
+	padding: 8px 12px;
+	border-top: 1px solid #dcdcde;
+	border-radius: 0 0 4px 4px;
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+.vanstr-linkmap h3 + .vanstr-linkmap__sum {
+	border-top: 0;
+}
+
+.vanstr-linkopt > .description {
+	margin-top: 10px;
+}
+
+.vanstr-linkopt > .vanstr-linkopt__lang {
+	margin-top: 2px;
+	font-size: 12px;
+}
+
+@media (max-width: 782px) {
+	.form-table .vanstr-linkmap td {
+		display: table-cell;
+	}
+
+	.form-table .vanstr-linkmap td.vanstr-linkmap__kind {
+		display: none;
+	}
+}
+
+/* Settings > Shipping timeline: what the 17TRACK widget gives and what it does not. */
+.vanstr-facts {
+	max-width: 640px;
+	margin: 12px 0;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	list-style: none;
+}
+
+.vanstr-facts li {
+	position: relative;
+	margin: 0;
+	padding: 8px 12px 8px 38px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.vanstr-facts li:first-child {
+	border-top: 0;
+}
+
+.vanstr-facts li::before {
+	position: absolute;
+	top: 8px;
+	left: 14px;
+	font-weight: 700;
+}
+
+.vanstr-facts__yes::before {
+	content: "\2713";
+	color: #00660f;
+}
+
+.vanstr-facts__no {
+	background: #fcf9f9;
+}
+
+.vanstr-facts__no::before {
+	content: "\2715";
+	color: #a00;
+}
