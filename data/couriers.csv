@@ -13,7 +13,6 @@ Yanwen,yanwen,"86 400-108-5656",https://track.yw56.com.cn/,express,//s.trackingm
 "Deutsche Post",deutsche-post,"0228 4333118",https://www.deutschepost.de/,express,//s.trackingmore.com/images/icons/express/companylogo/7040.jpg,DE,https://www.deutschepost.de/sendung/simpleQuery.html,"Deutsche Post"
 "PFC Express",pfcexpress,+86-755-83727415,http://www.pfcexpress.com/,express,//s.trackingmore.com/images/icons/express/pfcexpress.png,cn,http://www.pfcexpress.com/Manage/WebManage/Inquire.aspx?txtID=No,"PFC Express"
 "CNE Express",cnexps,"86 400 021 5600",https://www.cne.com/,express,//s.trackingmore.com/images/icons/express/cnexps.png,CN,https://www.cne.com/English/?no=******,"CNE Express"
-"SF Express",sf-express,"+86 95338",https://www.sf-express.com/,express,//s.trackingmore.com/images/icons/express/sf-express.png,CN,https://www.sf-express.com/chn/sc/waybill/waybill-detail/******,"SF Express"
 "STO Express",sto,95543,http://www.sto.cn/,express,//s.trackingmore.com/images/icons/express/sto.png,cn,http://www.sto.cn,"STO Express"
 "YTO Express",yto,95554,http://www.yto.net.cn/,express,//s.trackingmore.com/images/icons/express/yto.png,cn,http://www.yto.net.cn/gw/service/Shipmenttracking.html,"YTO Express"
 "JD Express",jd,400-603-3600,http://www.jdwl.com/,express,//s.trackingmore.com/images/icons/express/jd.png,CN,http://www.jdwl.com/order/search?waybillCodes=******,"JD Express"
@@ -83,6 +82,7 @@ Cainiao,cainiao,9519656,https://global.cainiao.com/,express,//s.trackingmore.com
 Anjun,anjun,"+86 400-999-6128",http://www.szanjun.com/,express,//s.trackingmore.com/images/icons/express/anjun.png,CN,http://www.szanjun.com,Anjun
 "XQ Express",xqwl,"020-2917 2361",http://121.40.73.213/,express,//s.trackingmore.com/images/icons/express/xqwl.png,CN,http://121.40.73.213:8082/trackIndex.htm,"XQ Express"
 "Yunda Express",yunda,"+86 95546",http://www.udalogistic.com/,express,//s.trackingmore.com/images/icons/express/yunda.png,CN,http://www.udalogistic.com/index,"Yunda Express"
+"SF Express",sf-express,"+86 95338",https://www.sf-express.com/,express,//s.trackingmore.com/images/icons/express/sf-express.png,CN,https://www.sf-express.com/chn/sc/waybill/waybill-detail/******,"SF Express"
 "QFKD Express",qfkd,4001000001,http://www.qfkd.com.cn/,express,//s.trackingmore.com/images/icons/express/qfkd.png,CN,http://www.qfkd.com.cn/,"QFKD Express"
 "TTKD Express",ttkd,4001-888888,http://www.ttkdex.com/,express,//s.trackingmore.com/images/icons/express/ttkd.png,CN,http://www.ttkdex.com/staticFiles/pages/queryExpress.html,"TTKD Express"
 "Chukou1 Logistics",chukou1,,http://www.chukou1.com/,express,//s.trackingmore.com/images/icons/express/chukou1.png,CN,http://www.chukou1.com/LogistictsTrack.aspx?trackNo=******,"Chukou1 Logistics"
@@ -536,7 +536,7 @@ Airfex,airfex,"+86 400-186-6365",http://www.airfex.net/,express,//s.trackingmore
 "King Kong Express",kke,852-23329918,http://www.szkke.com/,express,//s.trackingmore.com/images/icons/express/kke.png,CN,http://www.szkke.com/index.php/Index/index/select.html,"King Kong Express"
 800best,800best,"+86 400-8856-561",http://www.800best.com/,express,//s.trackingmore.com/images/icons/express/800best.png,CN,http://www.800best.com/freight/track.asp,800best
 YJI,yji,,http://www.yanjin-gj.com/,express,//s.trackingmore.com/images/icons/express/yji.png,CN,http://www.yanjin-gj.com/track.aspx,YJI
-"eBay edis SpeedPAK",speedpak,86-21-60556068,http://www.orangeconnex.com.cn/,express,//s.trackingmore.com/images/icons/express/speedpak.png,CN,http://www.orangeconnex.com.cn/tracking,"eBay edis SpeedPAK"
+SpeedPAK,speedpak,86-21-60556068,http://www.orangeconnex.com.cn/,express,//s.trackingmore.com/images/icons/express/speedpak.png,CN,http://www.orangeconnex.com.cn/tracking,SpeedPAK
 Zajil,zajil,920000177,https://zajil-express.com/,express,//s.trackingmore.com/images/icons/express/zajil.png,SA,https://zajil-express.com/en/,Zajil
 LEX,lgs,,https://logistics.lazada.vn/,express,//s.trackingmore.com/images/icons/express/lgs.png,VN,https://logistics.lazada.vn/,LEX
 Dekun,dekun,"+86 400-830-8686",http://www.dekuncn.com/,express,//s.trackingmore.com/images/icons/express/dekun.png,CN,http://www.dekuncn.com/goods-num_1324657987.html,Dekun
@@ -573,7 +573,7 @@ Spoton,spoton,"1800 102 1414",,express,//s.trackingmore.com/images/icons/express
 Dachser,dachser,"+49 831 5916 0",,express,//s.trackingmore.com/images/icons/express/dachser.png,DE,,Dachser
 Topyou,topyou,0755-28222577,,express,//s.trackingmore.com/images/icons/express/topyou.png,CN,,Topyou
 "Sap express",sap-express,"021 2280 6611",https://www.sap-express.id/,express,//s.trackingmore.com/images/icons/express/sap-express.png,IN,https://www.sap-express.id/layanan/tracking/track,"Sap express"
-Gdwse,gdwse,"+86 4008-456-856",,express,//s.trackingmore.com/images/icons/express/gdwse.png,CN,,Gdwse
+Gdwse,gdwse,"+86 4008-456-856",http://www.gdwse.com/,express,//s.trackingmore.com/images/icons/express/gdwse.png,CN,http://www.gdwse.com/,Gdwse
 Kingruns,kingruns,"+86 0755 88606701",,express,//s.trackingmore.com/images/icons/express/kingruns.png,TR,,Kingruns
 "YingNuo Supply Chain",szyn,,,express,//s.trackingmore.com/images/icons/express/szyn.png,CN,,"YingNuo Supply Chain"
 Redpack,redpack-mexico,"+52 1800-013-3333",,express,//s.trackingmore.com/images/icons/express/redpack-mexico.png,MX,,Redpack
@@ -616,7 +616,7 @@ Cosco,cosco,,https://elines.coscoshipping.com/,express,//s.trackingmore.com/imag
 "Spee-Dee Delivery",speedee,800-862-5578,,express,//s.trackingmore.com/images/icons/express/speedee.png,US,,"Spee-Dee Delivery"
 "LP Express",lpexpress,"+370 700 55400",https://lpexpress.lt/,express,//s.trackingmore.com/images/icons/express/lpexpress.png,LT,https://lpexpress.lt,"LP Express"
 Venipak,venipak,"+370 5 2107717",,express,//s.trackingmore.com/images/icons/express/venipak.png,LT,,Venipak
-smartcat,smartcat,,,express,//s.trackingmore.com/images/icons/express/smartcat.png,CN,,smartcat
+smartcat,smartcat,,http://viphm56.com/,express,//s.trackingmore.com/images/icons/express/smartcat.png,CN,http://viphm56.com,smartcat
 pitneybowes,pitneybowes,844-256-6444,,express,//s.trackingmore.com/images/icons/express/pitneybowes.png,US,,pitneybowes
 "DPD Belgium",dpd-be,"070/222 222",https://www.dpdgroup.com/,express,//s.trackingmore.com/images/icons/express/dpd-be.png,BE,https://www.dpdgroup.com/be/mydpd/my-parcels/incoming?parcelNumber=******,"DPD Belgium"
 v-xpress,v-xpress,"9870 242 243",http://www.vxpress.in/,express,//s.trackingmore.com/images/icons/express/v-xpress.png,IN,http://www.vxpress.in/track/,v-xpress
@@ -635,7 +635,7 @@ intelcom,intelcom,,https://intelcom.ca/,express,//s.trackingmore.com/images/icon
 Esnad,esnad,920034000,,express,//s.trackingmore.com/images/icons/express/esnad.png,KE,,Esnad
 XingYunYi,xingyunyi,,,express,//s.trackingmore.com/images/icons/express/xingyunyi.png,CN,,XingYunYi
 "TNT LT",tnt-lt,,http://www.tnt.com/,express,//s.trackingmore.com/images/icons/express/tnt-lt.png,LT,http://www.tnt.com,"TNT LT"
-"gls pl",gls-pl,,,express,//s.trackingmore.com/images/icons/express/gls-pl.png,PL,,"gls pl"
+"gls pl",gls-pl,,https://gls-group.eu/,express,//s.trackingmore.com/images/icons/express/gls-pl.png,PL,https://gls-group.eu/PL/pl/home,"gls pl"
 PostaPlus,postaplus,1881881,,express,//s.trackingmore.com/images/icons/express/postaplus.png,KW,,PostaPlus
 1SD,1shida,,,express,//s.trackingmore.com/images/icons/express/1shida.png,CN,,1SD
 vncpost,vncpost,"1900 1031",https://vncpost.com/,express,//s.trackingmore.com/images/icons/express/vncpost.png,vn,https://vncpost.com/hanh-trinh-don-hang,vncpost
@@ -1255,7 +1255,7 @@ kunyi,kunyi,,http://1.117.249.36/,express,//s.trackingmore.com/images/icons/expr
 "Go Swift",goswift,,https://checkout.goswift.in/,express,//s.trackingmore.com/images/icons/express/goswift.png,IN,https://checkout.goswift.in/tracking,"Go Swift"
 Sending,sending,,https://www.sending.es/,express,//s.trackingmore.com/images/icons/express/sending.png,ES,https://www.sending.es/localiza-tu-envio/,Sending
 Bosta,bosta,,https://bosta.co/,express,//s.trackingmore.com/images/icons/express/bosta.png,EG,https://bosta.co/en-eg/tracking-shipments,Bosta
-Bestfulfill,bestfulfill,,https://bestfulfill.com/,express,//s.trackingmore.com/images/icons/express/bestfulfill.png,US,https://bestfulfill.com/,Bestfulfill
+Bestfulfill,bestfulfill,,https://www.bestfulfillpacket.com/,express,//s.trackingmore.com/images/icons/express/bestfulfill.png,CN,https://www.bestfulfillpacket.com/track?number=******,Bestfulfill
 RHENUS,rhenus,,https://trackandtrace.roadit.rhenus.com/,express,//s.trackingmore.com/images/icons/express/rhenus.png,DE,https://trackandtrace.roadit.rhenus.com/Track/,RHENUS
 Emile,emile,,https://www.emileps.com/,express,//s.trackingmore.com/images/icons/express/emile.png,GB,https://www.emileps.com/index.html#home-lnquire,Emile
 "SPL Express",spl-express,,https://www.spl-express.com/,express,//s.trackingmore.com/images/icons/express/spl-express.png,US,https://www.spl-express.com/,"SPL Express"
@@ -1629,7 +1629,7 @@ DADA,dada,,http://www.dadalastmile.com/,express,//s.trackingmore.com/images/icon
 CMT,cmt,,http://www.cmtexpress.com.cn/,express,//s.trackingmore.com/images/icons/express/cmt.png,CN,http://www.cmtexpress.com.cn:8082/trackIndex.htm,CMT
 Logisimple,logisimple,,https://portal.logisimple.pt/,express,//s.trackingmore.com/images/icons/express/logisimple.png,PT,https://portal.logisimple.pt/pt/tracking?tracking={tn},Logisimple
 QQT56,qqt56,,http://129.204.175.224/,express,//s.trackingmore.com/images/icons/express/qqt56.png,CN,http://129.204.175.224:8082/trackIndex.htm?,QQT56
-HCDLINK,hcdlink,,https://www.hcdlink.com/,express,//s.trackingmore.com/images/icons/express/hcdlink.png,CN,https://www.hcdlink.com/?m=home&c=Index&a=track&card_num={tn},HCDLINK
+"Jishunda Express",hcdlink,,https://www.jishundaexpress.com/,express,//s.trackingmore.com/images/icons/express/hcdlink.png,CN,https://www.jishundaexpress.com/?m=home&c=Index&a=track&card_num=******,"Jishunda Express"
 "GOFO Spain",gofo-es,,https://www.gofo.com/,express,//s.trackingmore.com/images/icons/express/gofo-es.png,ES,https://www.gofo.com/es/tracking-results/,"GOFO Spain"
 "ji Kuaida logistics",ji-kuala-logistics,,https://www.jikuaida.com/,express,//s.trackingmore.com/images/icons/express/ji-kuala-logistics.png,CN,https://www.jikuaida.com/track.html?nums={tn},"ji Kuaida logistics"
 "Vinted Go",vinted-go,,https://vintedgo.com/,express,//s.trackingmore.com/images/icons/express/vinted-go.png,FR,https://vintedgo.com/en/tracking?country=fr&region=europe,"Vinted Go"
@@ -1642,7 +1642,7 @@ YUNJI,yunji,,http://www.yjexp.com/,express,//s.trackingmore.com/images/icons/exp
 "MEYER-JUMBO Logistics",meyer-jumbo,,https://tracking.meyer-jumbo.de/,express,//s.trackingmore.com/images/icons/express/meyer-jumbo.png,DE,https://tracking.meyer-jumbo.de/?,"MEYER-JUMBO Logistics"
 Ruiguantong,ruiguantong,,http://track.ruiguantong.com/,express,//s.trackingmore.com/images/icons/express/ruiguantong.png,CN,http://track.ruiguantong.com/?trackingInput={tn},Ruiguantong
 QLS,qls-quince,,https://qls.quince.com/,express,//s.trackingmore.com/images/icons/express/qls-quince.png,US,https://qls.quince.com/qls/track/{tn},QLS
-SheenSync,sheensync,,https://www.sheen-sync.com/,express,//s.trackingmore.com/images/icons/express/sheensync.png,US,https://www.sheen-sync.com/track.html?c={tn},SheenSync
+SheenSync,sheensync,,https://www.sheen-sync.com/,express,//s.trackingmore.com/images/icons/express/sheensync.png,CN,https://www.sheen-sync.com/track.html?c={tn},SheenSync
 247Express,247express,,https://247express.vn/,express,//s.trackingmore.com/images/icons/express/247express.png,VN,https://247express.vn/tra-cuu-van-don/{tn},247Express
 "Nhat Tin Logistics",ntlogistics,,https://ntlogistics.vn/,express,//s.trackingmore.com/images/icons/express/ntlogistics.png,VN,https://ntlogistics.vn/en/tra-van-don.html?bill=,"Nhat Tin Logistics"
 LZFBA,lzfba,,https://ywlz.rtb56.com/,express,//s.trackingmore.com/images/icons/express/lzfba.png,CN,https://ywlz.rtb56.com/track_query.aspx,LZFBA
@@ -1655,7 +1655,7 @@ ShipShap,shipshap,,https://tracking.shipshap.com/,express,//s.trackingmore.com/i
 "City Express",city-express,,https://www.cityexpress.rs/,express,//s.trackingmore.com/images/icons/express/city-express.png,RS,https://www.cityexpress.rs/en/shipment-tracing,"City Express"
 ZYL,zyl,,https://www.xinzhtech.com/,express,//s.trackingmore.com/images/icons/express/zyl.png,CN,https://www.xinzhtech.com/trackings/?number=,ZYL
 Espoirer,espoirer,,https://www.console.espoirer.com/,express,//s.trackingmore.com/images/icons/express/espoirer.png,CN,https://www.console.espoirer.com/express-tracking,Espoirer
-TWB,twb,,http://track.twbgo.com/,express,//s.trackingmore.com/images/icons/express/twb.png,US,http://track.twbgo.com/home/index,TWB
+TWB,twb,,http://track.twbgo.com/,express,//s.trackingmore.com/images/icons/express/twb.png,CN,http://track.twbgo.com/home/index,TWB
 VRL,vrl,,https://www.vrlgroup.in/,express,//s.trackingmore.com/images/icons/express/vrl.png,IN,https://www.vrlgroup.in/Tracking/TrackShipment,VRL
 M&P,mp,,https://www.mulphilog.com/,express,//s.trackingmore.com/images/icons/express/mp.png,MY,https://www.mulphilog.com/tracking/,M&P
 Bookurier,bookurier,,https://t.bookurier.ro/,express,//s.trackingmore.com/images/icons/express/bookurier.png,RO,https://t.bookurier.ro/,Bookurier
@@ -1693,4 +1693,10 @@ Eushipments,eushipments,,https://eushipments.com/,express,//s.trackingmore.com/i
 "Flash News",flash-news,,http://www.kxun56.com/,express,//s.trackingmore.com/images/icons/express/flash-news.png,CN,http://www.kxun56.com/track.php?number=******,"Flash News"
 SPEEDEX,speedex,,https://www.speedex.gr/,express,//s.trackingmore.com/images/icons/express/speedex.png,GR,https://www.speedex.gr/speedex/NewTrackAndTrace.aspx?number=,SPEEDEX
 Vayulogi,vayulogi,,https://vayulogi.com/,express,//s.trackingmore.com/images/icons/express/vayulogi.png,US,https://vayulogi.com/track,Vayulogi
+"Guangdong Dalu Nanduan International Supply Chain",guangdong-dalu-nanduan-international-supply-chain,,http://43.138.185.25/,express,//s.trackingmore.com/images/icons/express/guangdong-dalu-nanduan-international-supply-chain.png,CN,http://43.138.185.25:8082/trackIndex.htm,"Guangdong Dalu Nanduan International Supply Chain"
+"Zhongyun Tongda",zhongyun-tongda,,http://www.gdasgyl.com/,express,//s.trackingmore.com/images/icons/express/zhongyun-tongda.png,CN,http://www.gdasgyl.com:8082/trackIndex.htm,"Zhongyun Tongda"
+"UJD Logistics",ujd-logistics,,http://123.207.250.52/,express,//s.trackingmore.com/images/icons/express/ujd-logistics.png,CN,http://123.207.250.52:8082/trackIndex.htm?documentCode=******,"UJD Logistics"
+"Mayi Yinfu",mayi-yinfu,,http://www.mayiyinfu.com.cn/,express,//s.trackingmore.com/images/icons/express/mayi-yinfu.png,CN,http://www.mayiyinfu.com.cn:8082/trackIndex.htm,"Mayi Yinfu"
+"Jetline Couriers",jetline-couriers,,https://jetlinecouriers.in/,express,//s.trackingmore.com/images/icons/express/jetline-couriers.png,IN,https://jetlinecouriers.in/track.aspx,"Jetline Couriers"
+"GAP AKIS Express",gap-akis-express,,https://gapakisexpress.com/,express,//s.trackingmore.com/images/icons/express/gap-akis-express.png,CY,https://gapakisexpress.com/track-your-packages/?tracking_num=,"GAP AKIS Express"
 andreani,andreani,,https://www.andreani.com/,express,//s.trackingmore.com/images/icons/express/andreani.png,,https://www.andreani.com,andreani
