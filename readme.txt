@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,7 +165,7 @@ In the premium version, yes: an order can have several shipments, each with its 
 
 = Can I try the plugin before buying Premium? =
 
-Yes, and it is the best way to start. The free version on WordPress.org is the same plugin with fewer features: install it on your own site, with your own theme, and check that the tracking fits your order emails and your order pages before upgrading. Premium adds features on top of it, on the same foundations.
+Yes, and it is strongly recommended. The free version on WordPress.org is the same plugin with fewer features: install it on your own site, with your own theme, and check that the tracking fits your order emails and your order pages before upgrading. Premium adds features on top of it, on the same foundations.
 
 = Does it work with ShipStation and other shipping services? =
 
@@ -252,6 +252,9 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 13. Premium: the shipment status on your customer's order page with no account, through the 17TRACK widget.
 
 == Changelog ==
+
+= 1.5.2 =
+* The plugin's homepage, linked from the Plugins screen, is now its page on vanquishplugins.com.
 
 = 1.5.1 =
 * New colours for the plugin icon, which also appears on the screen that asks whether to share usage data.

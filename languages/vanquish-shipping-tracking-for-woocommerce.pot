@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-13 14:01+0200\n"
+"POT-Creation-Date: 2026-10-20 19:09+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2956,8 +2956,7 @@ msgid "Vanquish Shipping Tracking for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid ""
-"https://wordpress.org/plugins/vanquish-shipping-tracking-for-woocommerce/"
+msgid "https://vanquishplugins.com/plugins/shipping-tracking/"
 msgstr ""
 
 #. Description of the plugin/theme
