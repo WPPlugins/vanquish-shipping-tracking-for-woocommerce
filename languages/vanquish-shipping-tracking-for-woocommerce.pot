@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-20 19:09+0200\n"
+"POT-Creation-Date: 2026-10-22 11:10+0200\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1080,18 +1080,18 @@ msgstr ""
 msgid "Track shipment"
 msgstr ""
 
-#: includes/Com/Order.php:193
+#: includes/Com/Order.php:198
 msgid "Shipping tracking removed."
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Com/Order.php:204
+#: includes/Com/Order.php:210
 #, php-format
 msgid "Shipping tracking added: %s"
 msgstr ""
 
 #. translators: %s: tracking number, followed by the carrier name in brackets.
-#: includes/Com/Order.php:206
+#: includes/Com/Order.php:212
 #, php-format
 msgid "Shipping tracking updated: %s"
 msgstr ""
@@ -1435,7 +1435,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Premium/AdditionalShipments.php:1054
+#: includes/Premium/AdditionalShipments.php:1089
 #, php-format
 msgid ""
 "%d tracking received while the free version was active is now shown to your "

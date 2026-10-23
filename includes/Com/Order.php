@@ -190,7 +190,13 @@ class Order {
 		}
 
 		if ( '' === $number ) {
-			$order->add_order_note( __( 'Shipping tracking removed.', 'vanquish-shipping-tracking-for-woocommerce' ) );
+			// Only a number that was there can be removed. With no number before
+			// and none now, only the carrier changed: the order screen preselects
+			// the default carrier, so the first Update of an order with no
+			// tracking did that, and was logged as "removed" (found in 1.5.2).
+			if ( '' !== $was_number ) {
+				$order->add_order_note( __( 'Shipping tracking removed.', 'vanquish-shipping-tracking-for-woocommerce' ) );
+			}
 			return;
 		}
 

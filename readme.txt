@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,7 +92,7 @@ No account with a tracking service? The **17TRACK widget** shows the steps of th
 * **In-site shipping timeline** — show the live shipment status (picked up, in transit, out for delivery, delivered…) as a timeline on the order page, drawn by your own site rather than embedded from the provider. Bring your own API key from AfterShip, TrackingMore or track123; requests go straight from your site to the service you chose. Includes a one-click connection test.
 * **Tracking without an account** — as an alternative to the timeline, the 17TRACK widget shows the steps of each parcel on the order page with no account and no API key. It is 17TRACK's own widget, with its logo and an advertising banner that cannot be removed, and it does not feed the status emails, the alerts or the orders list.
 * **Multiple shipments per order** — added with **+ Add shipment**, each parcel with its own carrier, tracking number, dispatch date, note and the products it contains. Every further tracking a shipping service or ShipStation sends becomes one, and those the free version kept appear by themselves. On the order screen each parcel folds into a row you open with a click, and the box tells you when a product is in no parcel.
-* **Works with Vanquish Multiple Addresses Premium** — an order it splits by destination opens here with one shipment per destination and its products already assigned: you only type the tracking numbers.
+* **Works with Vanquish Multiple Addresses** — with the Premium of both plugins, an order split by destination opens here with one shipment per destination and its products already assigned: you only type the tracking numbers.
 * **PayPal tracking** — with WooCommerce PayPal Payments, the tracking of each order paid through it is added to the PayPal transaction, whether you type it in, import it or a shipping service sends it. PayPal takes the tracking into account when releasing held payments and settling "item not received" disputes.
 * **Per-product tracking** — when a shipment is tied to specific products, its tracking link is shown next to those products on the order page and in the emails (can be turned off).
 * **Shipping estimates for products** — show an estimated shipping (dispatch) date on the product page, cart, checkout, order and emails, computed from rules you set per product, category or tag (shipping days, cut-off hour, processing days, holidays, optional date range), with a configurable out-of-stock text. The `[vanstr_estimated_date]` shortcode places it anywhere, with `product_id` to choose the product.
@@ -129,7 +129,7 @@ The **premium version** can connect to external services. All of them are config
 = More WooCommerce plugins by Vanquish =
 
 * [Vanquish Upload Files for WooCommerce](https://wordpress.org/plugins/vanquish-upload-files-for-woocommerce/) - let customers upload files (even large ones) on the product, cart, checkout and order pages, for custom, personalized and print-on-demand products.
-* [Vanquish Multiple Addresses for WooCommerce](https://wordpress.org/plugins/vanquish-multiple-addresses-for-woocommerce/) - give customers an address book: save multiple billing and shipping addresses and pick one at checkout.
+* [Vanquish Multiple Addresses for WooCommerce](https://wordpress.org/plugins/vanquish-multiple-addresses-for-woocommerce/) - give customers an address book: save multiple addresses, pick one at checkout, and ship each product to a different address.
 * [Vanquish Attach Me - Order & Product Attachments for WooCommerce](https://wordpress.org/plugins/vanquish-attach-me-for-woocommerce/) - attach files to orders and products, show them to the customer and send them with the order emails.
 
 == Installation ==
@@ -252,6 +252,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 13. Premium: the shipment status on your customer's order page with no account, through the 17TRACK widget.
 
 == Changelog ==
+
+= 1.5.3 =
+* Fixed (premium): a tracking sent by ShipStation or through the REST API now fills a parcel prepared in advance — for example one Vanquish Multiple Addresses lays out for each destination — keeping its products, instead of being added as a new shipment next to it. With several prepared parcels they are filled in order.
+* Fixed: the first Update of an order with no tracking added the order note "Shipping tracking removed." when a default carrier was set, although nothing had been removed.
 
 = 1.5.2 =
 * The plugin's homepage, linked from the Plugins screen, is now its page on vanquishplugins.com.
