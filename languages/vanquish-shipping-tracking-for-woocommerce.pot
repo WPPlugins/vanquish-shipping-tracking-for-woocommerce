@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-10-22 11:10+0200\n"
+"POT-Creation-Date: 2026-10-27 09:49+0100\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2316,11 +2316,11 @@ msgid ""
 "counts shipments already delivered, which are never polled again."
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:112
+#: includes/Premium/Monitor/Monitor.php:118
 msgid "Every 3 hours (Shipping Tracking)"
 msgstr ""
 
-#: includes/Premium/Monitor/Monitor.php:116
+#: includes/Premium/Monitor/Monitor.php:122
 msgid "Every 6 hours (Shipping Tracking)"
 msgstr ""
 

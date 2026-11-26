@@ -2,10 +2,10 @@
 Contributors: vanquish83, freemius
 Tags: dispatch date, carrier tracking link, parcel tracking, shipment tracking, custom carrier
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,8 @@ No account with a tracking service? The **17TRACK widget** shows the steps of th
 * **"Order shipped" notification email** — a real WooCommerce email, configured under WooCommerce → Settings → Emails like any other.
 * **Automatic shipment monitoring** — check your tracked shipments on a schedule: tell customers when their parcel is out for delivery, available for pickup or delivered, and be alerted yourself when one reports a problem or stops moving for a number of days you choose. Each event is announced once per shipment. What the carrier reports also shows in the orders list (in transit, out for delivery, delivered, exception), with each order summed up as shipped, partially shipped or delivered.
 
+Questions before buying Premium? Ask at [vanquishplugins.com/support/pre-sales](https://vanquishplugins.com/support/pre-sales/?plugin=34506).
+
 Screenshots, plans and answers on the plugin's page: [vanquishplugins.com/plugins/shipping-tracking](https://vanquishplugins.com/plugins/shipping-tracking/).
 
 Carrier names and logos are trademarks of their respective owners, shown only to identify each carrier. The logos ship with the plugin: displaying them never contacts any external server.
@@ -167,6 +169,10 @@ In the premium version, yes: an order can have several shipments, each with its 
 
 Yes, and it is strongly recommended. The free version on WordPress.org is the same plugin with fewer features: install it on your own site, with your own theme, and check that the tracking fits your order emails and your order pages before upgrading. Premium adds features on top of it, on the same foundations.
 
+= Where can I ask questions about Premium before buying? =
+
+On the pre-sales form at [vanquishplugins.com/support/pre-sales](https://vanquishplugins.com/support/pre-sales/?plugin=34506), which needs no license. The WordPress.org support forum is for questions about the free version.
+
 = Does it work with ShipStation and other shipping services? =
 
 Yes. ShipStation for WooCommerce reports the tracking of each shipment, and the plugin adds it to the order by itself. Services, label tools and ERPs that send tracking to the official WooCommerce Shipment Tracking extension find the same REST API here (`/wp-json/wc/v3/orders/<id>/shipment-trackings`, and the `wc/v1`, `wc/v2` and `wc-shipment-tracking/v3` versions of it), so they work unchanged. The carrier they name is matched to the plugin's list; one it does not know becomes a custom company, with the link that came with it. If WooCommerce Shipment Tracking or Advanced Shipment Tracking is active, the API is left to them.
@@ -208,6 +214,10 @@ Your settings are migrated as well: the tracking messages (including every langu
 The migration never overwrites anything you have already configured here. It does, however, clear the old plugin's data as it converts each piece — the custom companies once they have been imported, and each order's old tracking fields once that order has been converted — because that is how it knows not to run twice. Your messages and the order-status setting are left untouched.
 
 So nothing is lost, but going back to the old plugin is not clean: it would find its custom companies gone and no tracking on the orders you had opened. If you want a way back, take a database backup before you start.
+
+= Will my translations of the old plugin carry over? =
+
+In part. The old plugin translated under its own text domain, `woocommerce-shipping-tracking`, and this one under `vanquish-shipping-tracking-for-woocommerce`, so a translation made for the old plugin — with Loco Translate, or the French one it shipped — does not apply to the new texts as it is. Since 1.5.4 the plugin reuses it for the texts that did not change, among them those your customers see first: "Shipping tracking", "Tracking number", "Dispatch date" and "Tracking link". It reads the old files where Loco Translate and WordPress keep them and never changes them, and a translation of this plugin always comes first. The other texts are new wording and need translating once, on translate.wordpress.org or with Loco Translate on the new text domain. Your own tracking messages are not affected: they are migrated with your settings, in every language.
 
 = Can I add tracking to an order from my own code? =
 
@@ -253,6 +263,10 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 
 == Changelog ==
 
+= 1.5.4 =
+* New: a shop moving from the CodeCanyon "WooCommerce Shipping Tracking" in another language keeps its translation for the texts that did not change — "Shipping tracking", "Tracking number", "Dispatch date", "Tracking link" and a few more — instead of seeing them in English. The old translation files are only read, and a translation of this plugin always comes first.
+* Fixed (premium): the names of the monitoring schedules are no longer translated before WordPress is ready, which made it warn when another plugin read the schedules early.
+
 = 1.5.3 =
 * Fixed (premium): a tracking sent by ShipStation or through the REST API now fills a parcel prepared in advance — for example one Vanquish Multiple Addresses lays out for each destination — keeping its products, instead of being added as a new shipment next to it. With several prepared parcels they are filled in order.
 * Fixed: the first Update of an order with no tracking added the order note "Shipping tracking removed." when a default carrier was set, although nothing had been removed.
@@ -283,7 +297,7 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 * Carrier catalogue: 5 new carriers (1,696 in all).
 
 = 1.3.1 =
-* New (premium): a "Suggest a feature" page in the plugin menu, next to Account. It opens our idea form and shows your license key and purchase email ready to copy, which the form asks for the first time.
+* New (premium): a "Suggest a feature" page in the plugin menu, next to Account. It opens the idea form and shows your license key and purchase email ready to copy, which the form asks for the first time.
 
 = 1.3.0 =
 * New: shipment statuses in the orders list. Each shipment in the Tracking column now says whether it has shipped, and orders with several parcels get a summary on top: "Partially shipped · 1 of 3 parcels shipped", "Some products are in no shipment", "Delivered · 3 parcels". Your orders keep their WooCommerce status: no custom statuses that reports, other plugins or a deactivation could trip over.
@@ -317,11 +331,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 * Fixed: `[order_url]` sent guest customers to a login form they had no account for. It now takes them to the order confirmation page, which needs no login.
 * Fixed: migrating from the CodeCanyon plugin now brings across the carriers you had enabled and your default carrier, including on sites that migrated before this version.
 * Fixed: the carrier dropdown on the order screen could come up empty if the saved carrier list named no carrier that still exists. It now falls back to all carriers.
-* Updated the carrier list: 29 carriers added. Andreani is no longer listed by our catalogue source and has been kept as it was, so orders using it keep their link; from now on no carrier is ever removed from the list.
+* Updated the carrier list: 29 carriers added. Andreani is no longer listed by the catalogue source and has been kept as it was, so orders using it keep their link; from now on no carrier is ever removed from the list.
 
 = 1.0.16 =
-* New: `vanstr_set_tracking()`, a documented function for attaching tracking to an order from your own code — for shops whose warehouse software or carrier plugin books the parcel. It was already possible by calling an internal class, but that tied an integration to a class name we might refactor one day; this signature is the one that stays. See the FAQ for an example.
-* The "Support Forum" entry in the plugin menu now sends premium customers to our own support page. Nothing changes in the free version, where it still points at the WordPress.org forum.
+* New: `vanstr_set_tracking()`, a documented function for attaching tracking to an order from your own code — for shops whose warehouse software or carrier plugin books the parcel. It was already possible by calling an internal class, but that tied an integration to a class name that might change one day; this signature is the one that stays. See the FAQ for an example.
+* The "Support Forum" entry in the plugin menu now sends premium customers to the support page on vanquishplugins.com. Nothing changes in the free version, where it still points at the WordPress.org forum.
 
 = 1.0.15 =
 * New: an order note whenever the tracking is added, changed or removed. WooCommerce timestamps its own notes to the minute, so this is a record of *when* each parcel was booked — asked for by a merchant who cross-references it with their security-camera footage. A correction adds a second note instead of rewriting the first, so the trail keeps both moments, and saving an order without touching the tracking adds nothing.

@@ -73,6 +73,9 @@ final class Plugin {
         Com\OrderQuery::boot();
         // Common (hook registrars).
         new Com\Migration();
+        // The translations made for the old CodeCanyon plugin, for the texts
+        // that did not change. Not admin-only: the customer sees them.
+        new Com\LegacyTranslations();
         new Com\Settings();
         new Com\Shortcodes();
         // Trackings sent by other systems. Not admin-only: they arrive through
