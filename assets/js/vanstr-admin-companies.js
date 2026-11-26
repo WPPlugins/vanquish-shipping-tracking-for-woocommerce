@@ -84,7 +84,7 @@
 		}
 
 		function redraw() {
-			var query = $.trim( $search.val() ).toLowerCase();
+			var query = String( $search.val() || '' ).trim().toLowerCase();
 			var shown = 0;
 
 			for ( var i = 0; i < cards.length; i++ ) {

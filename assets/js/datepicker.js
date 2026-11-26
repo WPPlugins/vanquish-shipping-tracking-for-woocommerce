@@ -56,7 +56,7 @@
 	 * @return {void}
 	 */
 	function sync( $visible, $value ) {
-		var typed = $.trim( $visible.val() );
+		var typed = String( $visible.val() || '' ).trim();
 
 		if ( '' === typed ) {
 			$value.val( '' );

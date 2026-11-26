@@ -23,9 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The classic store does offer a supported way in: a filter on the query it is
  * about to run, which receives the arguments it did not recognise. So the meta
- * query travels twice — as `meta_query` for HPOS, and under a key of ours that
- * boot() adds to the classic query. Each storage reads the one it understands
- * and ignores the other.
+ * query always travels under a key of ours, which boot() adds to the classic
+ * query, and also as `meta_query` when HPOS is on. Each storage reads the one
+ * it understands and ignores the other. 1.5.5: `meta_query` is no longer passed
+ * to the classic storage, which logs a "not supported" notice for it.
  */
 class OrderQuery {
 
@@ -51,10 +52,24 @@ class OrderQuery {
 	 * @return array
 	 */
 	public static function with_meta( array $args, array $meta_query ) {
-		$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the callers bound it by status, date and limit.
-		$args[ self::ARG ]  = $meta_query;
+		if ( self::uses_hpos() ) {
+			$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the callers bound it by status, date and limit.
+		}
+		$args[ self::ARG ] = $meta_query;
 
 		return $args;
+	}
+
+	/**
+	 * Whether orders live in the HPOS tables.
+	 *
+	 * A WooCommerce without OrderUtil predates HPOS: the classic storage.
+	 *
+	 * @return bool
+	 */
+	private static function uses_hpos() {
+		return class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' )
+			&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 	}
 
 	/**

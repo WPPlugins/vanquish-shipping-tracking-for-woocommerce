@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -262,6 +262,12 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 13. Premium: the shipment status on your customer's order page with no account, through the 17TRACK widget.
 
 == Changelog ==
+
+= 1.5.5 =
+* Tested with WordPress 7.2.
+* Changed: the admin screens no longer use `jQuery.trim()`, which jQuery 4 removes, so they keep working when WordPress moves to it. Nothing changes on screen.
+* Fixed (premium): on shops that do not use High-Performance Order Storage, Quick assign with "Only orders without tracking" and shipment monitoring made WooCommerce log a notice that `meta_query` is not supported. The orders found were already right; the notice is gone.
+* Carrier catalogue: 22 new carriers (1,724 in all), and 11 more carrier logos.
 
 = 1.5.4 =
 * New: a shop moving from the CodeCanyon "WooCommerce Shipping Tracking" in another language keeps its translation for the texts that did not change — "Shipping tracking", "Tracking number", "Dispatch date", "Tracking link" and a few more — instead of seeing them in English. The old translation files are only read, and a translation of this plugin always comes first.

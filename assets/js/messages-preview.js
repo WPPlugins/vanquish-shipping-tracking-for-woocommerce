@@ -340,7 +340,7 @@
 			var $panel   = $( this ).closest( '.vanstr-msg-panel' );
 			var id       = activeId( $panel );
 			var template = ( ( data.templates || {} )[ $panel.data( 'kind' ) ] || [] )[ parseInt( $( this ).data( 'index' ), 10 ) ];
-			var current  = $.trim( source( id ) );
+			var current  = String( source( id ) ).trim();
 
 			if ( 'string' !== typeof template || current === template ) {
 				return;
