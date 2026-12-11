@@ -749,6 +749,7 @@ return array(
 	'jet-ship' => 1,
 	'jetline-couriers' => 1,
 	'jetlogistic' => 1,
+	'jetspeed-express' => 1,
 	'jetstarexp' => 1,
 	'ji-kuala-logistics' => 1,
 	'jiachenexpress' => 1,

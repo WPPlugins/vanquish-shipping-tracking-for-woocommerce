@@ -282,6 +282,9 @@ class HeldTrackings {
 		}
 
 		$dismiss = wp_nonce_url( add_query_arg( 'vanstr_dismiss_held', '1' ), 'vanstr_dismiss_held' );
+
+		/** One notice of the plugin at a time: the review request waits (1.5.6). */
+		do_action( 'vanstr_admin_notice_shown' );
 		?>
 		<div class="notice notice-warning">
 			<p>

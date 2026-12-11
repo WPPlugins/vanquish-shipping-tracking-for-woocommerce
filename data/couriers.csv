@@ -46,7 +46,7 @@ PostNord,sweden-posten,"+46 771 33 33 10",https://www.postnord.se/,globalpost,//
 "Aland Post",aland-post,"358 18 6360",https://www.alandpost.ax/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/91020.jpg,AX,https://www.alandpost.ax/en,"Aland Post"
 "Czech Post",czech-post,"420 954 292 102",https://www.postaonline.cz/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/3220.jpg,CZ,https://www.postaonline.cz/trackandtrace/-/zasilka/cislo?parcelNumbers=******,"Czech Post"
 Colissimo,colissimo,3634,https://www.laposte.fr/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/6051.jpg,FR,https://www.laposte.fr/outils/suivre-vos-envois?code=******,Colissimo
-Chronopost,chronopost,"0969 391 391",https://www.chronopost.fr/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/6052.jpg,FR,https://www.chronopost.fr/en/private/track-your-parcel,Chronopost
+Chronopost,chronopost,"0969 391 391",https://www.chronopost.fr/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/6052.jpg,FR,https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT=******,Chronopost
 "ELTA Hellenic Post",greece-post,"(+30) 800-11-82000",https://www.elta.gr/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/7070.jpg,GR,https://www.elta.gr/en/track?code=******,"ELTA Hellenic Post"
 "Magyar Posta",magyar-posta,"(36)/06 40 46 46 46",https://www.posta.hu/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/8050.jpg,HU,https://www.posta.hu/nyomkovetes/nyitooldal,"Magyar Posta"
 "India Post",india-post,"1800 266 6868",https://www.indiapost.gov.in/,globalpost,//s.trackingmore.com/images/icons/express/companylogo/9020.jpg,IN,https://www.indiapost.gov.in/,"India Post"
@@ -571,7 +571,7 @@ Nippon,nippon,,,express,//s.trackingmore.com/images/icons/express/nippon.png,JP,
 Szendex,szendex,"93 790 15 15",,express,//s.trackingmore.com/images/icons/express/szendex.png,ES,,Szendex
 Spoton,spoton,"1800 102 1414",https://web1.spoton.co.in/,express,//s.trackingmore.com/images/icons/express/spoton.png,IN,https://web1.spoton.co.in/spotoncontracker.html,Spoton
 Dachser,dachser,"+49 831 5916 0",,express,//s.trackingmore.com/images/icons/express/dachser.png,DE,,Dachser
-Topyou,topyou,0755-28222577,,express,//s.trackingmore.com/images/icons/express/topyou.png,CN,,Topyou
+Topyou,topyou,0755-28222577,http://www.szty56.com/,express,//s.trackingmore.com/images/icons/express/topyou.png,CN,http://www.szty56.com/,Topyou
 "Sap express",sap-express,"021 2280 6611",https://www.sap-express.id/,express,//s.trackingmore.com/images/icons/express/sap-express.png,IN,https://www.sap-express.id/layanan/tracking/track,"Sap express"
 Gdwse,gdwse,"+86 4008-456-856",http://www.gdwse.com/,express,//s.trackingmore.com/images/icons/express/gdwse.png,CN,http://www.gdwse.com/,Gdwse
 Kingruns,kingruns,"+86 0755 88606701",,express,//s.trackingmore.com/images/icons/express/kingruns.png,TR,,Kingruns
@@ -1555,7 +1555,7 @@ P2P,p2p,,https://www.p2pg.com/,express,//s.trackingmore.com/images/icons/express
 ZXSY,zxsy,,http://www.zxsywl.cn/,express,//s.trackingmore.com/images/icons/express/zxsy.png,CN,http://www.zxsywl.cn/track.aspx,ZXSY
 "Shenzhen Pony Supply Chain",pony-supply-chain,,http://120.77.149.241/,express,//s.trackingmore.com/images/icons/express/pony-supply-chain.png,CN,http://120.77.149.241:8082/trackIndex.htm,"Shenzhen Pony Supply Chain"
 Sequel,sequel,,https://sequel247.com/,express,//s.trackingmore.com/images/icons/express/sequel.png,US,https://sequel247.com/login,Sequel
-Teleship,teleship,,https://teleship.com/,express,//s.trackingmore.com/images/icons/express/teleship.png,US,https://teleship.com/tracking,Teleship
+Teleship,teleship,,https://teleship.com/,express,//s.trackingmore.com/images/icons/express/teleship.png,US,https://teleship.com/tracking?number=******,Teleship
 Alphast,alphast,,https://www.alphastline.com/,express,//s.trackingmore.com/images/icons/express/alphast.png,US,https://www.alphastline.com,Alphast
 "Emirates Courier Express",emirates-courier-express,,https://www.emiratescx.com/,express,//s.trackingmore.com/images/icons/express/emirates-courier-express.png,AE,https://www.emiratescx.com/en,"Emirates Courier Express"
 "Lion Queen",lion-queen,,http://120.77.151.112/,express,//s.trackingmore.com/images/icons/express/lion-queen.png,CN,http://120.77.151.112:16832/ws/track/get/query/view,"Lion Queen"
@@ -1720,5 +1720,8 @@ Yunlian,yunlian,,http://134.175.243.207/,express,//s.trackingmore.com/images/ico
 GoPeople,gopeople,,https://www.gopeople.com.au/,express,//s.trackingmore.com/images/icons/express/gopeople.png,AU,https://www.gopeople.com.au/tracking-express/,GoPeople
 "Jiayang International",jiayang-international,,https://www.szjygj.com/,express,//s.trackingmore.com/images/icons/express/jiayang-international.png,CN,https://www.szjygj.com/track.aspx,"Jiayang International"
 "DPD China",dpd-china,,https://tracking.dpd.cn/,express,//s.trackingmore.com/images/icons/express/dpd-china.png,CN,https://tracking.dpd.cn/,"DPD China"
+XJD,xjd,,http://www.xjd-exp.cn/,express,//s.trackingmore.com/images/icons/express/xjd.png,CN,http://www.xjd-exp.cn/track.aspx,XJD
+COLL-8,coll-8,,https://coll8.drop2shop.ie/,express,//s.trackingmore.com/images/icons/express/coll-8.png,IE,https://coll8.drop2shop.ie/tracking,COLL-8
+"JETSPEED EXPRESS",jetspeed-express,,https://www.jetspeed-express.com/,express,//s.trackingmore.com/images/icons/express/jetspeed-express.png,HK,https://www.jetspeed-express.com/search_kuai_di/search/orderid/,"JETSPEED EXPRESS"
 "Guangdong Dalu Nanduan International Supply Chain",guangdong-dalu-nanduan-international-supply-chain,,http://43.138.185.25/,express,//s.trackingmore.com/images/icons/express/guangdong-dalu-nanduan-international-supply-chain.png,CN,http://43.138.185.25:8082/trackIndex.htm,"Guangdong Dalu Nanduan International Supply Chain"
 andreani,andreani,,https://www.andreani.com/,express,//s.trackingmore.com/images/icons/express/andreani.png,,https://www.andreani.com,andreani

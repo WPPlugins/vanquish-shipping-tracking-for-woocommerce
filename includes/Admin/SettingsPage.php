@@ -181,6 +181,15 @@ class SettingsPage {
 							<p class="description">
 								<?php esc_html_e( 'Only on orders that have no dispatch date yet, and only in the box: nothing is written to the order until you press Update. Turn it on if you enter the tracking on the day you ship.', 'vanquish-shipping-tracking-for-woocommerce' ); ?>
 							</p>
+
+							<?php
+							/**
+							 * Under the order screen options: other plugins that work with them.
+							 *
+							 * @since 1.5.6
+							 */
+							do_action( 'vanstr_settings_order_screen' );
+							?>
 						</td>
 					</tr>
 

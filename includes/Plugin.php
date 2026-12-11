@@ -109,6 +109,10 @@ final class Plugin {
             // free package has no licence field, which is correct but leaves a
             // paying customer with nowhere to go. Only active in the free build.
             new Admin\PremiumActivation();
+            // Other Vanquish plugins that work with this one, in Settings, and a
+            // review request once the plugin has done its job (1.5.6).
+            new Admin\Companions();
+            new Admin\ReviewRequest();
         }
     }
 

@@ -1664,3 +1664,40 @@
 	content: "\2715";
 	color: #a00;
 }
+
+/* Another Vanquish plugin that works with this one (1.5.6). */
+.vanstr-companion {
+	position: relative;
+	max-width: 720px;
+	box-sizing: border-box;
+	margin: 14px 0 4px;
+	padding: 10px 40px 10px 16px;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #72aee6;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.vanstr-companion p {
+	margin: 6px 0;
+}
+
+.vanstr-companion__close {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #787c82;
+	font-size: 20px;
+	line-height: 28px;
+	cursor: pointer;
+}
+
+.vanstr-companion__close:hover,
+.vanstr-companion__close:focus {
+	color: #d63638;
+}

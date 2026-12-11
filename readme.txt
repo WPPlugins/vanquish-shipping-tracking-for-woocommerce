@@ -1,21 +1,21 @@
 === Vanquish Shipping Tracking – Order Tracking & Carrier Links for WooCommerce ===
 Contributors: vanquish83, freemius
-Tags: dispatch date, carrier tracking link, parcel tracking, shipment tracking, custom carrier
+Tags: order tracking, carrier tracking link, parcel tracking, shipment tracking, custom carrier
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Tracking numbers on WooCommerce orders and emails: 1,600+ carriers with logos, a direct tracking link and a Track button. No account needed.
+Tracking numbers on WooCommerce orders and emails: 1,700+ carriers with logos, a direct tracking link and a Track button. No account needed.
 
 == Description ==
 
 Every parcel you ship brings the same question: where is my order? Vanquish Shipping Tracking for WooCommerce answers it before it is asked. Add a carrier and a tracking number to an order, and your customer finds them in the order emails and on their order page — with the carrier's logo and a link to the carrier's tracking page, the tracking number already filled in whenever the carrier supports it.
 
-**HPOS compatible** · **1,600+ carriers, with logos** · **Works with ShipStation** · **Shipment Tracking API compatible** · **No account, no API key, no data sent** · **WPML & Polylang ready**
+**HPOS compatible** · **1,700+ carriers, with logos** · **Works with ShipStation** · **Shipment Tracking API compatible** · **No account, no API key, no data sent** · **WPML & Polylang ready**
 
 = How it works =
 
@@ -48,9 +48,9 @@ No account with a tracking service? The **17TRACK widget** shows the steps of th
 
 **Carriers**
 
-* **1,600+ predefined carriers worldwide**, most of them with their logo, each linking to its own tracking page. For about 400 of them the link opens the parcel directly, with the tracking number already filled in.
+* **1,700+ predefined carriers worldwide**, most of them with their logo, each linking to its own tracking page. For about 400 of them the link opens the parcel directly, with the tracking number already filled in.
 * **A universal tracking page for the others** — optionally, the carriers that have no direct link (or all of them) open Track123 or 17TRACK with the tracking number already filled in. These are free pages of other companies, with their own brand and ads.
-* **Only the carriers you use** — pick them from a searchable grid showing each carrier's logo, country and a "Direct link" mark, so the order screen offers three carriers instead of 1,600.
+* **Only the carriers you use** — pick them from a searchable grid showing each carrier's logo, country and a "Direct link" mark, so the order screen offers three carriers instead of 1,700.
 * **A default carrier**, optionally, preselected on orders that have no tracking yet.
 * **Your own carriers** — a local courier, your own deliveries — with a tracking URL template that takes the tracking code, the postcode and the country.
 
@@ -251,7 +251,7 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 2. The Shipping tracking box on the order screen: carrier, tracking number and dispatch date, with a link to check the parcel. Premium adds more shipments per order, each folded into a row, with a note and the items it carries.
 3. What your customer sees on their order page: the carrier's logo and a tracking link. Premium adds the live shipment status as a timeline.
 4. Edit the order page and email messages with a live preview beside them, insert placeholders with a click, or start from a ready-made message.
-5. Search the catalogue of 1,600+ carriers by name, country or slug, and enable all the results at once.
+5. Search the catalogue of 1,700+ carriers by name, country or slug, and enable all the results at once.
 6. The tracking column in the WooCommerce orders list: status, carrier, tracking number and dispatch date of each shipment.
 7. Premium: import tracking from a CSV — drag and drop the file and say how its dates are written.
 8. Premium: set a delivery estimate for each shipping method of each shipping zone.
@@ -262,6 +262,11 @@ The plugin ships translation-ready (POT file included). On top of that, if WPML 
 13. Premium: the shipment status on your customer's order page with no account, through the 17TRACK widget.
 
 == Changelog ==
+
+= 1.5.6 =
+* New: under Settings → Order screen, a small box names Vanquish Multiple Addresses, which lays out one shipment per address on the order screen. It closes for good with its ×, and does not show once that plugin is active.
+* New: after two weeks of use, and once an order has a tracking number, the plugin's own screens ask administrators once for a review on WordPress.org: "Leave a review", "Maybe later" (30 days) or "Don't ask again".
+* Carrier catalogue: 3 new carriers (1,727 in all), and 1 more carrier logo.
 
 = 1.5.5 =
 * Tested with WordPress 7.2.

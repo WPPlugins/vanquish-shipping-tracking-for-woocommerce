@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vanquish Shipping Tracking for WooCommerce\n"
-"POT-Creation-Date: 2026-11-26 10:54+0100\n"
+"POT-Creation-Date: 2026-12-02 12:01+0100\n"
 "PO-Revision-Date: 2026-08-17 15:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:66
 #: includes/Admin/CompaniesPage.php:110
-#: includes/Integrations/HeldTrackings.php:288
+#: includes/Integrations/HeldTrackings.php:291
 msgid "Shipping Tracking"
 msgstr ""
 
@@ -211,6 +211,23 @@ msgstr ""
 
 #: includes/Admin/CompaniesPage.php:320
 msgid "e.g. My Courier"
+msgstr ""
+
+#: includes/Admin/Companions.php:63
+msgid ""
+"Let customers ship one order to several addresses. An order split by "
+"destination opens here with one shipment per address, products already "
+"assigned; that part needs the Premium edition of both plugins."
+msgstr ""
+
+#: includes/Admin/Companions.php:177
+msgid "Do not show this again"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/Admin/Companions.php:187
+#, php-format
+msgid "Get %s"
 msgstr ""
 
 #: includes/Admin/MessagesPage.php:85 includes/Admin/OrderMetabox.php:115
@@ -501,13 +518,13 @@ msgstr ""
 msgid "Customer's choice"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:96
+#: includes/Admin/PremiumActivation.php:99
 msgid ""
 "Vanquish Shipping Tracking: your Premium licence is active, but the free "
 "version is installed."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:99
+#: includes/Admin/PremiumActivation.php:102
 msgid ""
 "The premium features are not part of this package, so they stay unavailable "
 "until you install the Premium one. This usually happens after taking the "
@@ -516,22 +533,22 @@ msgid ""
 "saved on your orders are not affected."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:103
+#: includes/Admin/PremiumActivation.php:106
 msgid "How to restore Premium"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:132
-#: includes/Admin/PremiumActivation.php:133
-#: includes/Admin/PremiumActivation.php:150
-#: includes/Admin/PremiumActivation.php:172
+#: includes/Admin/PremiumActivation.php:135
+#: includes/Admin/PremiumActivation.php:136
+#: includes/Admin/PremiumActivation.php:153
+#: includes/Admin/PremiumActivation.php:175
 msgid "Activate Premium"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:175
+#: includes/Admin/PremiumActivation.php:178
 msgid "Already bought Premium? Here is how to get it"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:178
+#: includes/Admin/PremiumActivation.php:181
 msgid ""
 "Premium is a separate download rather than a key you type in here. This copy "
 "is the free version from WordPress.org, and it does not contain the premium "
@@ -541,75 +558,75 @@ msgid ""
 msgstr ""
 
 #. translators: %s: link to the Freemius user dashboard.
-#: includes/Admin/PremiumActivation.php:186
+#: includes/Admin/PremiumActivation.php:189
 #, php-format
 msgid "Sign in to %s with the email address you used for the purchase."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:192
+#: includes/Admin/PremiumActivation.php:195
 msgid ""
 "If you converted a CodeCanyon purchase code, use the email address you gave "
 "during the conversion."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:195
+#: includes/Admin/PremiumActivation.php:198
 msgid "Download the Premium version of this plugin (a .zip file)."
 msgstr ""
 
 #. translators: %s: the WordPress menu path for uploading a plugin.
-#: includes/Admin/PremiumActivation.php:200
+#: includes/Admin/PremiumActivation.php:203
 #, php-format
 msgid "In WordPress, go to %s and upload that .zip."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:201
+#: includes/Admin/PremiumActivation.php:204
 msgid "Plugins → Add New Plugin → Upload Plugin"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:205
+#: includes/Admin/PremiumActivation.php:208
 msgid ""
 "WordPress will tell you a version of the plugin is already installed: choose "
 "to replace it."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:207
+#: includes/Admin/PremiumActivation.php:210
 msgid "Activate it, then enter your licence key when prompted."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:210
+#: includes/Admin/PremiumActivation.php:213
 msgid ""
 "Do not skip this step: the licence is also what delivers Premium updates. "
 "Without it the only update WordPress can offer is the free version from "
 "WordPress.org, and installing that one would put you back on the free build."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:216
+#: includes/Admin/PremiumActivation.php:219
 msgid "Nothing is lost in the process."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:217
+#: includes/Admin/PremiumActivation.php:220
 msgid ""
 "Your settings, your carriers, your messages and the tracking saved on every "
 "order all stay exactly where they are: the Premium package is the same "
 "plugin with the advanced features included."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:222
+#: includes/Admin/PremiumActivation.php:225
 msgid "Open my Freemius account"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:229
+#: includes/Admin/PremiumActivation.php:232
 msgid "Not bought it yet?"
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:232
+#: includes/Admin/PremiumActivation.php:235
 msgid ""
 "Premium adds the in-site shipping timeline, multiple shipments per order, "
 "shipping and delivery estimates, the requested delivery date at checkout, "
 "bulk import, quick assign and automatic shipment monitoring."
 msgstr ""
 
-#: includes/Admin/PremiumActivation.php:237
+#: includes/Admin/PremiumActivation.php:240
 msgid "See the plans"
 msgstr ""
 
@@ -779,6 +796,28 @@ msgid ""
 "per-shipment toggle so you decide when it goes out."
 msgstr ""
 
+#: includes/Admin/ReviewRequest.php:150
+msgid ""
+"Is Vanquish Shipping Tracking doing its job? A short review on WordPress.org "
+"helps other store owners find it."
+msgstr ""
+
+#: includes/Admin/ReviewRequest.php:153
+msgid "Leave a review"
+msgstr ""
+
+#: includes/Admin/ReviewRequest.php:156
+msgid "Maybe later"
+msgstr ""
+
+#: includes/Admin/ReviewRequest.php:159
+msgid "Don't ask again"
+msgstr ""
+
+#: includes/Admin/ReviewRequest.php:175
+msgid "You are not allowed to do this."
+msgstr ""
+
 #: includes/Admin/SettingsPage.php:122
 msgid "Shipping Tracking — Settings"
 msgstr ""
@@ -814,7 +853,7 @@ msgstr ""
 msgid "Add the tracking info to WooCommerce order emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:164 includes/Admin/SettingsPage.php:306
+#: includes/Admin/SettingsPage.php:164 includes/Admin/SettingsPage.php:315
 msgid "Tracking link"
 msgstr ""
 
@@ -845,45 +884,45 @@ msgid ""
 "tracking on the day you ship."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:189
+#: includes/Admin/SettingsPage.php:198
 msgid "Trackings from shipping services"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:192
+#: includes/Admin/SettingsPage.php:201
 msgid "Email me a daily summary of the trackings my customers cannot see"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:194
+#: includes/Admin/SettingsPage.php:203
 msgid ""
 "When a shipping service sends a second tracking for an order, the free "
 "version keeps it on the order but shows your customer only the first one. "
 "The summary lists those orders, at most once a day, and only when it happens."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:201
+#: includes/Admin/SettingsPage.php:210
 msgid "Position in emails"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:208
+#: includes/Admin/SettingsPage.php:217
 msgid ""
 "Where the tracking appears inside the order emails. Before the table puts it "
 "at the top, which is usually what a customer is looking for in a shipping "
 "email."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:213
+#: includes/Admin/SettingsPage.php:222
 msgid "Position on the order page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:220
+#: includes/Admin/SettingsPage.php:229
 msgid "Where the tracking appears on the order details / My Account page."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:246 includes/Admin/SettingsPage.php:265
+#: includes/Admin/SettingsPage.php:255 includes/Admin/SettingsPage.php:274
 msgid "Reset settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:249
+#: includes/Admin/SettingsPage.php:258
 msgid ""
 "Deletes every setting of this plugin and returns it to its defaults: general "
 "options, message templates, custom carriers, enabled carriers, and — with "
@@ -891,128 +930,128 @@ msgid ""
 "options and import settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:253
+#: includes/Admin/SettingsPage.php:262
 msgid "The tracking saved on your orders is not touched."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:254
+#: includes/Admin/SettingsPage.php:263
 msgid ""
 "Carriers, tracking numbers and dispatch dates stay on every order, exactly "
 "as they are. Only the configuration is cleared, and it cannot be undone."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:260
+#: includes/Admin/SettingsPage.php:269
 msgid "Yes, delete all the settings of this plugin."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:291
+#: includes/Admin/SettingsPage.php:300
 msgid "The carrier's own page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:292
+#: includes/Admin/SettingsPage.php:301
 msgid ""
 "The link opens the tracking page of the carrier. For carriers with no direct "
 "link the customer lands on a generic page and types the number again."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:295
+#: includes/Admin/SettingsPage.php:304
 msgid "A universal tracking page, when the carrier has no direct link"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:296
+#: includes/Admin/SettingsPage.php:305
 msgid ""
 "Carriers that open the parcel directly keep their own page. The others open "
 "a universal tracker with the number already filled in."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:299
+#: includes/Admin/SettingsPage.php:308
 msgid "Always a universal tracking page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:300
+#: includes/Admin/SettingsPage.php:309
 msgid "Every carrier of the catalogue opens the universal tracker."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/SettingsPage.php:323
 msgid "recommended"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:324
+#: includes/Admin/SettingsPage.php:333
 msgid "Universal tracker"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:330
+#: includes/Admin/SettingsPage.php:339
 msgid ""
 "A free service of another company, with its own brand and, on some pages, "
 "ads. Track123 has the plainer page; 17TRACK knows more carriers. Your own "
 "custom companies always keep the link you gave them."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:338
+#: includes/Admin/SettingsPage.php:347
 msgid "Where the link goes, for the carriers you enabled"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:339
+#: includes/Admin/SettingsPage.php:348
 msgid "Where the link goes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:354
+#: includes/Admin/SettingsPage.php:363
 msgid "No link"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:356
+#: includes/Admin/SettingsPage.php:365
 msgid "Carrier's page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:356
+#: includes/Admin/SettingsPage.php:365
 msgid "Carrier's page, generic"
 msgstr ""
 
 #. translators: %d: number of carriers not listed in the table.
-#: includes/Admin/SettingsPage.php:376
+#: includes/Admin/SettingsPage.php:385
 #, php-format
 msgid "And %d more of your carriers, by the same rule."
 msgstr ""
 
 #. translators: 1: number of carriers with a direct link, 2: total number of carriers.
-#: includes/Admin/SettingsPage.php:384
+#: includes/Admin/SettingsPage.php:393
 #, php-format
 msgid "Carriers whose link opens the parcel directly: %1$d of %2$d."
 msgstr ""
 
 #. translators: 1: name of the universal tracking service (17TRACK, Track123), 2: number of carriers, 3: total number of carriers.
-#: includes/Admin/SettingsPage.php:395
+#: includes/Admin/SettingsPage.php:404
 #, php-format
 msgid "Carriers whose link will open %1$s: %2$d of %3$d."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:407
+#: includes/Admin/SettingsPage.php:416
 msgid ""
 "You have not picked your carriers yet, so this counts the whole catalogue."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:412
+#: includes/Admin/SettingsPage.php:421
 msgid ""
 "Applies to every tracking link: the order page, the emails, the \"Track "
 "shipment\" button and the admin. The carrier name and logo stay as they are."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:413
+#: includes/Admin/SettingsPage.php:422
 msgid ""
 "The universal page opens in your customer's language when the service offers "
 "it, in English otherwise. The updates written by the carrier stay in the "
 "carrier's language."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:483
+#: includes/Admin/SettingsPage.php:492
 msgid "direct link"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:487
+#: includes/Admin/SettingsPage.php:496
 msgid "no link at all"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:488
+#: includes/Admin/SettingsPage.php:497
 msgid "no direct link"
 msgstr ""
 
@@ -1239,7 +1278,7 @@ msgstr ""
 msgid "Upgrade to Premium"
 msgstr ""
 
-#: includes/Integrations/HeldTrackings.php:294
+#: includes/Integrations/HeldTrackings.php:297
 #, php-format
 msgid ""
 "%d tracking arrived from a shipping service for an order that already had "
@@ -1252,15 +1291,15 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Integrations/HeldTrackings.php:305
+#: includes/Integrations/HeldTrackings.php:308
 msgid "Orders:"
 msgstr ""
 
-#: includes/Integrations/HeldTrackings.php:310
+#: includes/Integrations/HeldTrackings.php:313
 msgid "Show every parcel with Premium"
 msgstr ""
 
-#: includes/Integrations/HeldTrackings.php:312
+#: includes/Integrations/HeldTrackings.php:315
 msgid "Dismiss"
 msgstr ""
 
