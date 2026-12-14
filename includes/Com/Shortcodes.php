@@ -114,7 +114,7 @@ class Shortcodes {
 
 		// Deliberately generic: never reveal whether an order exists.
 		$not_found        = $empty;
-		$not_found['error'] = __( 'We could not find that order. Please check the order number and the billing email address.', 'vanquish-shipping-tracking-for-woocommerce' );
+		$not_found['error'] = __( 'That order was not found. Please check the order number and the billing email address.', 'vanquish-shipping-tracking-for-woocommerce' );
 
 		$raw_order = isset( $_POST['vanstr_order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['vanstr_order_id'] ) ) : '';
 		$email     = isset( $_POST['vanstr_billing_email'] ) ? sanitize_email( wp_unslash( $_POST['vanstr_billing_email'] ) ) : '';

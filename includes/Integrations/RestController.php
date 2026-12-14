@@ -75,9 +75,7 @@ class RestController extends \WP_REST_Controller {
 	 * @return bool
 	 */
 	public static function should_register() {
-		$other = class_exists( 'WC_Shipment_Tracking' )
-			|| class_exists( 'WC_Advanced_Shipment_Tracking_Actions' )
-			|| function_exists( 'ast_get_tracking_items' );
+		$other = OfficialImport::owner_active();
 
 		/**
 		 * Whether this plugin answers the shipment-tracking REST routes.

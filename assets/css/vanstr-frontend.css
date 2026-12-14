@@ -9,7 +9,18 @@
 	border: 1px solid #dedede;
 	padding: 50px 50px 10px 30px;
 	margin: 0 0 10px 0;
-	display: inline-block;
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* 1.5.7: block themes centre every child of the content column with
+   "margin: auto !important"; an inline-block box ignored that and sat at the
+   left edge of the page. The box now lines up with the text of the column. */
+.is-layout-constrained > .vanstr-tracking-form {
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 100%)) / 2)) !important;
+	margin-right: auto !important;
 }
 
 /* Two-column grid: the label column sizes itself on the longest label, so every
@@ -48,6 +59,7 @@
 @media (max-width: 480px) {
 	.vanstr-tracking-form {
 		display: block;
+		width: auto;
 		padding: 24px;
 	}
 

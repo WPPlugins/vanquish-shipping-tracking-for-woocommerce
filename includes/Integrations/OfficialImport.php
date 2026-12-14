@@ -35,8 +35,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    WooCommerce REST API, as some do — is brought in the next time the order
  *    is read.
  *
- * It runs only while the extension is not active: with it active, it is the one
- * showing the tracking, and converting its orders would show every parcel twice.
+ * It runs only while neither the extension nor Advanced Shipment Tracking is
+ * active: AST keeps its tracking in the same meta, and whichever of the two is
+ * active is the one showing the tracking, so converting its orders would show
+ * every parcel twice. Once they are deactivated, their tracking comes over.
  */
 class OfficialImport {
 
@@ -72,12 +74,25 @@ class OfficialImport {
 	 */
 	public static function active() {
 		/**
-		 * Whether the tracking of the official Shipment Tracking extension is
-		 * brought in.
+		 * Whether the tracking of the official Shipment Tracking extension (and
+		 * of Advanced Shipment Tracking, which uses the same meta) is brought in.
 		 *
-		 * @param bool $active True unless the extension itself is active.
+		 * @param bool $active True unless the extension or AST is active.
 		 */
-		return (bool) apply_filters( 'vanstr_official_import', ! class_exists( 'WC_Shipment_Tracking' ) );
+		return (bool) apply_filters( 'vanstr_official_import', ! self::owner_active() );
+	}
+
+	/**
+	 * Whether a plugin that keeps its tracking in OFFICIAL_META is active: the
+	 * official extension, or Advanced Shipment Tracking (1.5.7: before, the
+	 * import also ran next to AST and each parcel showed twice).
+	 *
+	 * @return bool
+	 */
+	public static function owner_active() {
+		return class_exists( 'WC_Shipment_Tracking' )
+			|| class_exists( 'WC_Advanced_Shipment_Tracking_Actions' )
+			|| function_exists( 'ast_get_tracking_items' );
 	}
 
 	/**

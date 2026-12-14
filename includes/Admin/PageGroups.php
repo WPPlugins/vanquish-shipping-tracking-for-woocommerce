@@ -58,6 +58,11 @@ class PageGroups {
 
 		// Early: before anything else reads the page parameter.
 		add_action( 'admin_init', array( $this, 'redirect_old_pages' ), 1 );
+
+		// 1.5.7: WordPress 7.2 stops on an admin page that is not registered
+		// ("The requested page does not exist") before admin_init runs, so an
+		// old address is sent on from here first.
+		add_action( 'wp_admin_page_not_found', array( $this, 'redirect_old_pages' ), 1 );
 	}
 
 	/**

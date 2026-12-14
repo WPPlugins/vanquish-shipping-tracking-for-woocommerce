@@ -62,7 +62,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<p class="vanstr-tracking-form__actions">
-				<button type="submit" class="button vanstr-tracking-form__submit"><?php esc_html_e( 'Track', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
+				<button type="submit" class="button wp-element-button vanstr-tracking-form__submit"><?php esc_html_e( 'Track', 'vanquish-shipping-tracking-for-woocommerce' ); ?></button>
 			</p>
 		</form>
 
